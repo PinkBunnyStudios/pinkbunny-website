@@ -1,0 +1,41 @@
+.text-card {
+    border: 2px solid var(--neon-pink);
+    box-shadow: var(--neon-glow);
+    border-radius: 16px;
+    padding: 24px;
+    background: var(--panel-bg);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.text-card-title {
+    color: var(--neon-pink);
+    margin: 0;
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.text-card-content {
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+.text-card-btn {
+    align-self: flex-start;
+    background: transparent;
+    color: var(--text-main);
+    border: 1.5px solid var(--neon-pink);
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.text-card-btn:hover {
+    background: var(--neon-pink);
+    box-shadow: 0 0 15px var(--neon-pink);
+}

@@ -1,0 +1,45 @@
+:root {
+  --primary-pink: #ff007f;
+  --secondary-pink: #ff66b2;
+  --dark-bg: #1a1a1a;
+  --light-text: #f0f0f0;
+  --accent-color: #00e5ff;
+  --bg-color: var(--dark-bg);
+  --panel-bg: #111115;
+  --neon-pink: var(--primary-pink);
+  --neon-purple: #b026ff;
+  --text-main: var(--light-text);
+  --text-muted: #a0a0b0;
+  --neon-glow: 0 0 10px rgba(255, 0, 127, 0.45), inset 0 0 5px rgba(255, 0, 127, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--dark-bg);
+  color: var(--light-text);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--primary-pink);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+a {
+  color: var(--accent-color);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+a:hover {
+  opacity: 0.8;
+}

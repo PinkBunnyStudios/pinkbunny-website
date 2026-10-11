@@ -1,0 +1,64 @@
+# =============================================================================
+# --- Build Artifacts & Virtual Environments ---
+# =============================================================================
+
+# --- Python virtual environment and compilation files
+/.venv/
+/__pycache__/
+**/__pycache__/
+/build/
+**/build/
+/.pytest_cache/
+*.py[cod]
+*$py.class
+
+# --- Docker build context ---
+/dist/
+**/dist/
+/public/
+**/public/
+/node_modules/
+**/node_modules/
+/site/
+**/site/
+
+# =============================================================================
+# --- Local IDE and Debugging ---
+# =============================================================================
+
+# --- VS Code/IDE files ---
+/.vscode/
+.DS_Store
+
+# --- Logs and Debugging ---
+/debug/
+**/debug/
+npm-debug.log
+yarn-debug.log
+yarn-error.log*
+lerna-debug.log
+pnpm-debug.log*
+
+###################################
+# --- Tooling and AI Artifacts
+###################################
+
+# --- Gemini-cli files and context ---
+!/.gemini/
+!/.gemini/debug/
+!/.gemini/prompts/
+!/.gemini/examples/
+!/.gemini/reports/
+!/.gemini/planning/
+
+###################################
+# --- Secrets, Environment, and Credentials
+###################################
+
+# --- Secrets, Environment, and Credentials ---
+/config/
+/config/credentials/
+!/config/.env.example.localdev
+
+# --- Images and Static Content ---
+/images/

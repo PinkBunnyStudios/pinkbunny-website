@@ -1,0 +1,31 @@
+{
+    "printWidth": 120,
+    "singleQuote": false,
+    "tabWidth": 4,
+    "trailingComma": "es5",
+    "overrides": [
+        {
+            "files": "*.md",
+            "options": {
+                "proseWrap": "never",
+                "tabWidth": 4
+            }
+        },
+        {
+            "files": "*.json",
+            "options": {
+                "proseWrap": "never",
+                "tabWidth": 4,
+                "trailingComma": "none"
+            }
+        },
+        {
+            "files": "*.jsonc",
+            "options": {
+                "proseWrap": "never",
+                "tabWidth": 4,
+                "trailingComma": "none"
+            }
+        }
+    ]
+}

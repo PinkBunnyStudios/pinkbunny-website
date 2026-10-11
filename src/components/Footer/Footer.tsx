@@ -1,0 +1,49 @@
+import React, { useEffect, useState } from 'react';
+import './Footer.css';
+
+interface FooterProps {
+    copyrightName: string;
+}
+
+export default function Footer({ copyrightName }: FooterProps) {
+    const [apiMessage, setApiMessage] = useState<string>('Loading API message...');
+
+    useEffect(() => {
+        // Nginx configuration maps /api to pinkbunny-api service
+        fetch('/api/')
+            .then((res) => {
+                if (!res.ok) {
+                    throw new Error(`HTTP error! status: ${res.status}`);
+                }
+                return res.text();
+            })
+            .then((data) => {
+                setApiMessage(data);
+            })
+            .catch((err) => {
+                console.error('Error fetching API message:', err);
+                setApiMessage('Error loading message from server.');
+            });
+    }, []);
+
+    return (
+        <footer className="footer">
+            <div className="container">
+                <img
+                    src="/images/LOGOPink Bunny.png"
+                    alt="Pink Bunny Studios"
+                    style={{ height: '48px', margin: '0 auto 15px auto', display: 'block' }}
+                />
+                <p>
+                    Copyright © {new Date().getFullYear()} {copyrightName}. All rights reserved.
+                </p>
+                <p style={{ fontSize: '0.8em', color: '#888888' }}>
+                    Aesthetics and engineering coexisting harmoniously.
+                </p>
+                <div className="api-message" style={{ marginTop: '0.75rem', opacity: 0.9, fontSize: '0.85em', color: '#ff69b4' }}>
+                    {apiMessage}
+                </div>
+            </div>
+        </footer>
+    );
+}

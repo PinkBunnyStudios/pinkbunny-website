@@ -1,0 +1,40 @@
+.gitlab-card {
+    border: 1.5px solid rgba(255, 20, 147, 0.4);
+    background: #111116;
+    border-radius: 12px;
+    padding: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.gitlab-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.graph-container {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 6px;
+    height: 100px;
+    align-items: flex-end;
+}
+
+.graph-bar-wrapper {
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+}
+
+.graph-bar {
+    width: 100%;
+    background: #00ffcc;
+    /* Bright synth/cyberpunk teal contrast */
+    box-shadow: 0 0 8px rgba(0, 255, 204, 0.6);
+    border-radius: 2px;
+    transition: height 0.5s ease;
+}

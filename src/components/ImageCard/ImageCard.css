@@ -1,0 +1,24 @@
+.image-card-container {
+    padding: 8px;
+    border-radius: 16px;
+    background: var(--panel-bg);
+    display: inline-block;
+    line-height: 0;
+}
+
+.image-card-container.pink {
+    border: 2px solid var(--neon-pink);
+    box-shadow: var(--neon-glow);
+}
+
+.image-card-container.purple {
+    border: 2px solid var(--neon-purple);
+    box-shadow: 0 0 10px rgba(176, 38, 255, 0.45);
+}
+
+.card-image {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    object-fit: cover;
+}
