@@ -33,10 +33,8 @@ function App() {
 
   return (
     <div
-      className={`app-container flex flex-col bg-black ${
-        isViewportLocked
-          ? 'min-h-screen xl:h-dvh xl:overflow-hidden'
-          : 'min-h-screen'
+      className={`app-container flex flex-col bg-black min-h-svh ${
+        isViewportLocked ? 'team-profile-app-locked' : ''
       }`}
     >
       {/* Corporate Header component (hidden on TeamProfile) */}
@@ -50,8 +48,8 @@ function App() {
       )}
 
       <main
-        className={`flex-1 ${
-          isViewportLocked ? 'xl:min-h-0 xl:overflow-hidden' : ''
+        className={`flex-1 min-h-0 min-w-0 ${
+          isViewportLocked ? 'team-profile-main-locked' : ''
         }`}
       >
         {currentPage === 'home' && <Home />}

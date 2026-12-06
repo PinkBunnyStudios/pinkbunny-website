@@ -74,13 +74,43 @@
   outline-offset: 2px;
 }
 
+/* --- Responsive Single-Viewport Shell (R1-R4) --- */
+@media (min-width: 1024px) and (min-height: 640px) {
+  .team-profile-app-locked {
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  .team-profile-main-locked,
+  .team-profile-shell {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .team-profile__sider-scroll,
+  .team-profile__center-pane {
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    padding-inline: 4px;
+  }
+}
+
+.team-profile__center-pane {
+  gap: clamp(1rem, 2.2svh, 2.25rem);
+}
+
 /* --- Hero (65% / 35%) --- */
 .team-profile__hero {
   display: grid;
   grid-template-columns: 65fr 35fr;
   align-items: center;
-  gap: 40px;
-  margin-bottom: 80px;
+  gap: clamp(16px, 3vw, 40px);
+  margin-bottom: 0;
 }
 
 .team-profile__hero-copy {
@@ -127,7 +157,7 @@
 
 .team-profile__headline {
   font-family: "Inter", system-ui, -apple-system, sans-serif;
-  font-size: 3.35rem;
+  font-size: clamp(1.75rem, min(3vw, 4.5svh), 3.1rem);
   font-weight: 800;
   letter-spacing: -0.02em;
   text-transform: none;
@@ -143,8 +173,8 @@
 }
 
 .team-profile__portrait-ring {
-  width: 220px;
-  height: 220px;
+  width: clamp(120px, 18svh, 200px);
+  height: clamp(120px, 18svh, 200px);
   border-radius: 9999px;
   border: 2px solid #ff69b4;
   box-shadow: 0 0 40px rgba(255, 105, 180, 0.25);

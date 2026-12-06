@@ -87,8 +87,8 @@ export function TeamProfile({ member, slug, onBack }: TeamProfileProps) {
     Boolean(activeMember.spokenLanguages?.length);
 
   return (
-    <div className="bg-black px-4 py-4 text-[#cccccc] md:px-6 xl:h-full xl:overflow-hidden">
-      <div className="mx-auto flex max-w-[1760px] flex-col gap-4 xl:h-full">
+    <div className="team-profile-shell bg-black px-4 py-4 text-[#cccccc] md:px-6">
+      <div className="mx-auto flex h-full min-h-0 max-w-[1760px] flex-col gap-3">
         <div className="shrink-0">
           <button
             type="button"
@@ -100,10 +100,10 @@ export function TeamProfile({ member, slug, onBack }: TeamProfileProps) {
           </button>
         </div>
 
-        <div className="grid grid-cols-1 items-start gap-6 xl:min-h-0 xl:flex-1 xl:grid-cols-[300px_minmax(0,1fr)_300px]">
+        <div className="team-profile__grid grid min-h-0 flex-1 grid-cols-1 items-start gap-6 xl:grid-cols-[300px_minmax(0,1fr)_300px]">
           {/* Left Sider: Combined Credentials & Languages + Experience */}
           <aside
-            className="order-2 flex min-w-0 flex-col gap-5 xl:order-1 xl:h-full xl:overflow-y-auto xl:pr-1"
+            className="team-profile__sider-scroll order-2 flex min-h-0 min-w-0 flex-col gap-5 xl:order-1"
             aria-label="Credentials and experience"
           >
             {hasCredentials && (
@@ -193,7 +193,7 @@ export function TeamProfile({ member, slug, onBack }: TeamProfileProps) {
           </aside>
 
           {/* Center Main: Hero, Featured Projects Carousel, Developer Telemetry */}
-          <div className="order-1 mx-auto flex w-full max-w-[1120px] min-w-0 flex-col gap-10 overflow-x-hidden xl:order-2 xl:h-full xl:overflow-y-auto xl:px-2">
+          <div className="team-profile__center-pane order-1 mx-auto flex w-full max-w-[1120px] min-h-0 min-w-0 flex-col xl:order-2">
             {/* Minimalist Editorial Hero (65% / 35%) */}
             <section className="team-profile__hero" aria-label="Member overview">
               <div className="team-profile__hero-copy">
@@ -244,7 +244,7 @@ export function TeamProfile({ member, slug, onBack }: TeamProfileProps) {
 
           {/* Right Sider: About + Contact (with Icon + Text Download CV) */}
           <aside
-            className="order-3 flex min-w-0 flex-col gap-5 xl:h-full xl:overflow-y-auto xl:pl-1"
+            className="team-profile__sider-scroll order-3 flex min-h-0 min-w-0 flex-col gap-5"
             aria-label="About and contact"
           >
             <div id="about">

@@ -85,7 +85,12 @@ export function ContributionHeatmap({
         </span>
       </div>
 
-      <div className="heatmap-card__scroll">
+      <div
+        className="heatmap-card__scroll"
+        tabIndex={0}
+        role="region"
+        aria-label="52-week contribution heatmap"
+      >
         <div className="heatmap-card__canvas">
           <div className="heatmap-card__months" aria-hidden="true">
             {monthLabels.map((item) => (

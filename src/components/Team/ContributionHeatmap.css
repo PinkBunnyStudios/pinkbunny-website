@@ -41,9 +41,17 @@
 }
 
 .heatmap-card__scroll {
+  min-width: 0;
   overflow-x: auto;
+  overscroll-behavior: contain;
   padding-top: 28px;
   padding-bottom: 4px;
+  border-radius: 6px;
+}
+
+.heatmap-card__scroll:focus-visible {
+  outline: 2px solid #ff69b4;
+  outline-offset: 2px;
 }
 
 .heatmap-card__canvas {
