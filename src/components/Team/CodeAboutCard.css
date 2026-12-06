@@ -1,0 +1,136 @@
+.code-about {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.code-about__heading {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 16px 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #262626;
+  text-align: left;
+}
+
+.code-about__window {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #121212;
+  border: 1px solid #262626;
+  border-radius: 12px;
+  overflow: hidden;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.code-about__window:hover {
+  border-color: #ff69b4;
+  box-shadow: 0 0 20px rgba(255, 105, 180, 0.15);
+}
+
+.code-about__chrome {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background-color: #1a1a1a;
+  border-bottom: 1px solid #262626;
+}
+
+.code-about__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.code-about__dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+}
+
+.code-about__dot--red {
+  background-color: #ff5f56;
+}
+
+.code-about__dot--yellow {
+  background-color: #ffbd2e;
+}
+
+.code-about__dot--green {
+  background-color: #27c93f;
+}
+
+.code-about__tab {
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.75rem;
+  color: #cccccc;
+  background-color: #121212;
+  border: 1px solid #262626;
+  border-radius: 6px;
+  padding: 3px 10px;
+}
+
+.code-about__pre {
+  margin: 0;
+  padding: 18px 16px;
+  overflow-x: auto;
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+}
+
+.code-about__code {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  width: 100%;
+}
+
+.code-about__line {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  white-space: pre;
+}
+
+.code-about__ln {
+  width: 18px;
+  text-align: right;
+  color: #7a7a7a;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.code-about__text {
+  color: #e5e5e5;
+}
+
+.code-about__kw {
+  color: #ff69b4;
+  font-weight: 600;
+}
+
+.code-about__var {
+  color: #ffffff;
+}
+
+.code-about__prop {
+  color: #f9a8d4;
+}
+
+.code-about__str {
+  color: #e5e5e5;
+}
+
+.code-about__punct {
+  color: #9ca3af;
+}

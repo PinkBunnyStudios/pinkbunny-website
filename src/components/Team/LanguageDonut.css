@@ -1,0 +1,169 @@
+.donut-card {
+  background-color: #121212;
+  border: 1px solid #262626;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.donut-card:hover {
+  border-color: #ff69b4;
+  box-shadow: 0 0 20px rgba(255, 105, 180, 0.15);
+}
+
+.donut-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.donut-card__title {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+  text-align: left;
+}
+
+.donut-card__chart-wrap {
+  position: relative;
+  width: 152px;
+  height: 152px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.donut-card__svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.donut-card__segment {
+  cursor: pointer;
+  transition:
+    stroke-width 0.2s ease,
+    opacity 0.2s ease;
+  outline: none;
+}
+
+.donut-card__segment:focus-visible {
+  stroke-width: 21;
+}
+
+.donut-card__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.donut-card__center-pct {
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.donut-card__center-name {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 0.6875rem;
+  color: #ff69b4;
+  margin-top: 2px;
+  max-width: 82px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.donut-card__legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+}
+
+.donut-card__legend-item {
+  min-width: 0;
+}
+
+.donut-card__legend-btn {
+  width: 100%;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 4px 6px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.donut-card__legend-btn:hover,
+.donut-card__legend-btn.is-active {
+  background-color: #1a1a1a;
+  border-color: rgba(255, 105, 180, 0.35);
+}
+
+.donut-card__legend-btn:focus-visible {
+  outline: 2px solid #ff69b4;
+  outline-offset: 2px;
+}
+
+.donut-card__legend-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.donut-card__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.donut-card__name {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 0.75rem;
+  color: #cccccc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.donut-card__pct {
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.75rem;
+  color: #a3a3a3;
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+  .donut-card__legend-btn {
+    min-height: 44px;
+  }
+}

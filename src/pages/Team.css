@@ -1,0 +1,207 @@
+.team-page {
+  background-color: #000000;
+  color: #cccccc;
+  padding: 64px 24px 80px;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+.team-page__container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.team-page__header {
+  max-width: 680px;
+  margin-bottom: 48px;
+  text-align: left;
+}
+
+.team-page__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background-color: rgba(255, 105, 180, 0.12);
+  border: 1px solid rgba(255, 105, 180, 0.4);
+  color: #ff69b4;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-bottom: 16px;
+}
+
+.team-page__title {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: #ffffff;
+  margin: 0 0 14px 0;
+  text-align: left;
+  line-height: 1.1;
+}
+
+.team-page__subtitle {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: #cccccc;
+  margin: 0;
+}
+
+.team-page__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.team-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #121212;
+  border: 1px solid #262626;
+  border-radius: 12px;
+  padding: 28px 24px;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.team-card:hover {
+  border-color: #ff69b4;
+  box-shadow: 0 0 20px rgba(255, 105, 180, 0.15);
+  transform: translateY(-2px);
+}
+
+.team-card__top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.team-card__avatar-ring {
+  width: 104px;
+  height: 104px;
+  border-radius: 9999px;
+  border: 2px solid #ff69b4;
+  box-shadow: 0 0 28px rgba(255, 105, 180, 0.25);
+  background-color: #1a1a1a;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.team-card__avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.06);
+  display: block;
+}
+
+.team-card__avatar-fallback {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #ff69b4;
+  letter-spacing: 0.04em;
+}
+
+.team-card__role {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background-color: rgba(255, 105, 180, 0.12);
+  border: 1px solid rgba(255, 105, 180, 0.4);
+  color: #ff69b4;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.team-card__body {
+  flex: 1;
+  margin-bottom: 24px;
+}
+
+.team-card__name {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 1.375rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 10px 0;
+  text-align: left;
+  line-height: 1.25;
+}
+
+.team-card__headline {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: #b3b3b3;
+  margin: 0;
+}
+
+.team-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background-color: transparent;
+  border: 1px solid #ff69b4;
+  color: #ff69b4;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.team-card__cta:hover {
+  background-color: #ff69b4;
+  color: #000000;
+}
+
+.team-card__cta:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.team-card__cta-arrow {
+  transition: transform 0.2s ease;
+}
+
+.team-card__cta:hover .team-card__cta-arrow {
+  transform: translateX(4px);
+}
+
+@media (max-width: 1023px) {
+  .team-page__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .team-page {
+    padding: 40px 16px 56px;
+  }
+
+  .team-page__title {
+    font-size: 2.25rem;
+  }
+
+  .team-page__grid {
+    grid-template-columns: 1fr;
+  }
+}

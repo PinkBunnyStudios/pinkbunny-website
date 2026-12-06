@@ -4,7 +4,7 @@ import './Header.css';
 interface HeaderProps {
     logoText?: string;
     menuItems: string[];
-    activePage: 'home' | 'portfolio';
+    activePage: 'home' | 'portfolio' | 'team';
     onNavigate: (item: string) => void;
 }
 
@@ -19,11 +19,13 @@ export default function Header({ menuItems, activePage, onNavigate }: HeaderProp
             <nav className="navbar">
                 <ul>
                     {menuItems.map((item, index) => {
-                        const isActive = item.toLowerCase() === activePage;
+                        const normalized = item.toLowerCase();
+                        const pageKey = normalized === 'the team' ? 'team' : normalized;
+                        const isActive = pageKey === activePage;
                         return (
                             <li key={index}>
                                 <a
-                                    href={`#${item.toLowerCase()}`}
+                                    href={`#${normalized.replace(/\s+/g, '-')}`}
                                     onClick={(e) => {
                                         e.preventDefault();
                                         onNavigate(item);

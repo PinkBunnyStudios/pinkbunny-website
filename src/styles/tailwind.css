@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pb-black: #000000;
+  --color-pb-section: #0d0d0d;
+  --color-pb-surface: #121212;
+  --color-pb-card: #1a1a1a;
+  --color-pb-border: #262626;
+  --color-pb-pink: #ff69b4;
+  --color-pb-neon: #ff1493;
+  --color-pb-text: #ffffff;
+  --color-pb-muted: #a3a3a3;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+}
