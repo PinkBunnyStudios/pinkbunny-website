@@ -17,9 +17,10 @@ body {
 
 /* A container to center main content and apply max-width */
 .container {
-    max-width: 1200px;
-    margin: 0 auto; /* Centers the container */
-    padding: 20px;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 20px 24px;
     flex-grow: 1; /* Allows container to grow and push footer down */
 }
 

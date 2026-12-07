@@ -29,8 +29,8 @@ const PROJECTS = [
 
 const Portfolio: React.FC = () => {
   return (
-    <section className="flex flex-col justify-center bg-[#0a0a0f] px-6 py-6 font-mono xl:h-full xl:overflow-hidden">
-      <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-5">
+    <section className="flex w-full flex-col justify-center bg-[#0a0a0f] px-6 py-6 font-mono xl:h-full xl:overflow-hidden">
+      <div className="flex w-full flex-col gap-5">
         <h2 className="m-0 text-center font-mono text-2xl font-extrabold tracking-tight text-[#e4007c] md:text-3xl">
           Projects Portfolio
         </h2>

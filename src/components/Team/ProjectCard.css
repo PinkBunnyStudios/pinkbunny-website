@@ -18,8 +18,9 @@
 }
 
 .project-card__preview {
-  aspect-ratio: 21 / 9;
-  max-height: 118px;
+  aspect-ratio: 16 / 9;
+  min-height: 110px;
+  max-height: clamp(118px, 20svh, 210px);
   width: 100%;
   border-radius: 8px;
   background:

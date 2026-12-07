@@ -87,8 +87,8 @@ export function TeamProfile({ member, slug, onBack }: TeamProfileProps) {
     Boolean(activeMember.spokenLanguages?.length);
 
   return (
-    <div className="team-profile-shell bg-[#0a0a0f] px-4 py-2.5 font-mono text-[#e2e4ec] md:px-6 xl:h-svh xl:overflow-hidden">
-      <div className="mx-auto flex h-full min-h-0 max-w-[1760px] flex-col gap-2">
+    <div className="team-profile-shell w-full bg-[#0a0a0f] px-4 py-3 font-mono text-[#e2e4ec] md:px-6 xl:h-svh xl:overflow-hidden">
+      <div className="flex h-full min-h-0 w-full flex-col gap-3">
         <div className="shrink-0">
           <button
             type="button"
@@ -100,7 +100,7 @@ export function TeamProfile({ member, slug, onBack }: TeamProfileProps) {
           </button>
         </div>
 
-        <div className="team-profile__grid grid min-h-0 flex-1 grid-cols-1 items-start gap-4 xl:h-full xl:grid-cols-[290px_minmax(0,1fr)_290px] xl:items-stretch">
+        <div className="team-profile__grid grid min-h-0 flex-1 grid-cols-1 items-start gap-5 xl:h-full xl:grid-cols-[minmax(280px,19%)_minmax(0,1fr)_minmax(280px,19%)] xl:items-stretch">
           {/* Left Sider: Combined Credentials & Languages + Experience */}
           <aside
             className="team-profile__sider-scroll order-2 flex min-h-0 min-w-0 flex-col gap-3 xl:order-1 xl:h-full xl:overflow-hidden"
@@ -193,7 +193,7 @@ export function TeamProfile({ member, slug, onBack }: TeamProfileProps) {
           </aside>
 
           {/* Center Main: Hero, Featured Projects Carousel, Developer Telemetry */}
-          <div className="team-profile__center-pane order-1 mx-auto flex w-full max-w-[1120px] min-h-0 min-w-0 flex-col xl:order-2 xl:h-full xl:justify-between">
+          <div className="team-profile__center-pane order-1 flex w-full min-h-0 min-w-0 flex-col gap-4 xl:order-2 xl:h-full">
             {/* Minimalist Editorial Hero (65% / 35%) */}
             <section className="team-profile__hero" aria-label="Member overview">
               <div className="team-profile__hero-copy">
@@ -223,7 +223,7 @@ export function TeamProfile({ member, slug, onBack }: TeamProfileProps) {
             </section>
 
             {/* Featured Projects Carousel */}
-            <section id="work" aria-labelledby="featured-projects-heading">
+            <section id="work" className="flex min-h-0 flex-1 flex-col justify-center" aria-labelledby="featured-projects-heading">
               <h2 id="featured-projects-heading" className="team-profile__h2">
                 Featured Projects
               </h2>
@@ -234,8 +234,8 @@ export function TeamProfile({ member, slug, onBack }: TeamProfileProps) {
             </section>
 
             {/* Developer Telemetry (2fr / 1fr) */}
-            <section id="telemetry" aria-label="Developer telemetry">
-              <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[2fr_1fr]">
+            <section id="telemetry" className="flex min-h-0 flex-1 flex-col" aria-label="Developer telemetry">
+              <div className="grid h-full min-h-0 grid-cols-1 items-stretch gap-5 lg:grid-cols-[2fr_1fr]">
                 <ContributionHeatmap contributions={activeMember.contributions} />
                 <LanguageDonut languages={activeMember.languageSplit} />
               </div>
