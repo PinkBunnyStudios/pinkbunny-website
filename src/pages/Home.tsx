@@ -1,6 +1,5 @@
 import React from 'react'
-import TextCard from '../components/TextCard/TextCard'
-import ImageCard from '../components/ImageCard/ImageCard'
+import { Image } from '@pinkbunny/design-system'
 import GitLabGraph from '../components/GitLabGraph/GitLabGraph'
 import '../styles/Home.css'
 
@@ -28,24 +27,42 @@ const Home: React.FC = () => {
           <h2>Our Services &amp; Story</h2>
           <div className="gallery-grid">
             <div className="gallery-item">
-              <img src="/images/pink_setup_desk.jpg" alt="Developer Setup" />
+              <Image
+                src="/images/pink_setup_desk.jpg"
+                alt="Developer Setup"
+                aspectRatio="16/9"
+                fit="cover"
+                rounded="none"
+                bordered={false}
+              />
               <div className="gallery-item-info">
                 <h3>Creative Engineering</h3>
                 <p>Aesthetics and engineering coexisting harmoniously in every software layer.</p>
               </div>
             </div>
             <div className="gallery-item">
-              <img src="/images/creative_workspace.jpg" alt="Creative Workspace" />
+              <Image
+                src="/images/creative_workspace.jpg"
+                alt="Creative Workspace"
+                aspectRatio="16/9"
+                fit="cover"
+                rounded="none"
+                bordered={false}
+              />
               <div className="gallery-item-info">
                 <h3>Visual Design</h3>
                 <p>Distinctive brand identities and high-impact UI/UX architectures.</p>
               </div>
             </div>
             <div className="gallery-item">
-              <img
+              <Image
                 src="/images/LOGOPink_Bunny.svg"
                 alt="Brand Logo"
-                style={{ objectFit: 'contain', background: '#0a0a0f', padding: '10px' }}
+                aspectRatio="16/9"
+                fit="contain"
+                rounded="none"
+                bordered={false}
+                className="bg-[#0a0a0f] p-3"
               />
               <div className="gallery-item-info">
                 <h3>Brand Identity</h3>

@@ -7,8 +7,8 @@
 body {
     margin: 0;
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-    background-color: #0a0a0f;
-    color: #e2e4ec;
+    background-color: var(--color-bg, #0a0a0f);
+    color: var(--color-text-primary, #e2e4ec);
     line-height: 1.6;
     display: flex;
     flex-direction: column; /* Allows footer to stick to bottom if content is short */
@@ -36,14 +36,14 @@ h1, h2, h3, h4, h5, h6 {
 h1 {
     font-family: "BWrath", "JetBrains Mono", monospace;
     font-size: 3.5em; /* Large for main title */
-    color: #e4007c; /* Pink for the main organization name */
+    color: var(--color-primary, #e4007c); /* Pink for the main organization name */
     text-transform: uppercase;
     letter-spacing: 2px;
 }
 
 h2 {
     font-size: 2.2em;
-    color: #e4007c; /* Pink for section titles */
+    color: var(--color-primary, #e4007c); /* Pink for section titles */
 }
 
 p {

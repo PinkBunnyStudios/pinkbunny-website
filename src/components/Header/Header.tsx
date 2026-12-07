@@ -1,4 +1,5 @@
 import React from 'react';
+import { Banner } from '@pinkbunny/design-system';
 import './Header.css';
 
 interface HeaderProps {
@@ -11,10 +12,12 @@ interface HeaderProps {
 export default function Header({ menuItems, activePage, onNavigate }: HeaderProps) {
     return (
         <header className="header">
-            <img
-                src="/images/BANNERPink_Bunny.jpg"
+            <Banner
+                src="/images/BANNERPink_Bunny.svg"
                 alt="Pink Bunny Studios"
-                className="logo"
+                variant="compact"
+                overlay={false}
+                className="logo border-0 bg-transparent min-h-0 p-1"
             />
             <nav className="navbar">
                 <ul>
