@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
+import App from '../App'
 import Home from './Home'
 
 describe('Home Component', () => {
@@ -11,5 +12,13 @@ describe('Home Component', () => {
   it('renders the tagline', () => {
     render(<Home />)
     expect(screen.getByText(/Innovation with a touch of Pink/i)).toBeInTheDocument()
+  })
+
+  it('renders reusable ErrorPage404 on unknown pathname', () => {
+    window.history.pushState({}, '', '/non-existent-sector')
+    render(<App />)
+    expect(screen.getByText('404')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /Page Not Found/i })).toBeInTheDocument()
+    window.history.pushState({}, '', '/')
   })
 })

@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { ErrorPage404 } from '@pinkbunny/design-system'
+import '@pinkbunny/design-system/styles.css'
 import Header from './components/Header/Header'
 import Footer from './components/Footer/Footer'
 import Home from './pages/Home'
@@ -11,6 +13,23 @@ import './styles/corporate_style.css'
 function App() {
   const [currentPage, setCurrentPage] = useState<'home' | 'portfolio' | 'team' | 'contact'>('home')
   const [selectedMemberSlug, setSelectedMemberSlug] = useState<string | null>(null)
+  const [isNotFound, setIsNotFound] = useState(() => {
+    if (typeof window === 'undefined') return false
+    return !['/', '/index.html'].includes(window.location.pathname)
+  })
+
+  if (isNotFound) {
+    return (
+      <ErrorPage404
+        actionLabel="Return Home"
+        onAction={() => {
+          window.history.replaceState(null, '', '/')
+          setIsNotFound(false)
+          setCurrentPage('home')
+        }}
+      />
+    )
+  }
 
   const handleNavigation = (item: string) => {
     const normalized = item.toLowerCase()
