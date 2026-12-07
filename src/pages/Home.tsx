@@ -8,15 +8,15 @@ const Home: React.FC = () => {
   const mockCommits = [4, 8, 15, 16, 23, 42, 8, 5, 12, 19, 25, 30, 14, 4];
 
   return (
-    <div className="homepage-wrapper">
+    <div className="homepage-wrapper flex h-full flex-col justify-between overflow-hidden">
       {/* Intro Section */}
       <section id="home" className="section intro">
         <div className="container">
-          <h1>PinkBunnyStudios</h1>
-          <p style={{ fontSize: '1.2em', color: '#e2e4ec', maxWidth: '820px', margin: '0 auto 25px auto' }}>
+          <h1 style={{ fontSize: 'clamp(1.75rem, 2.8vw, 2.6rem)', marginBottom: '10px' }}>PinkBunnyStudios</h1>
+          <p style={{ fontSize: '0.95rem', color: '#e2e4ec', maxWidth: '820px', margin: '0 auto 14px auto' }}>
             Innovation with a touch of Pink. We bridge the gap between creative visual artistry and complex technological execution.
           </p>
-          <a href="#services" className="btn-primary">
+          <a href="#services" className="btn-primary" style={{ marginTop: '4px', padding: '10px 22px' }}>
             EXPLORE SERVICES
           </a>
         </div>
@@ -59,8 +59,8 @@ const Home: React.FC = () => {
       {/* Skills Section */}
       <section id="skills" className="section contact">
         <div className="container">
-          <h2>Skills &amp; Contributions</h2>
-          <div style={{ maxWidth: '800px', margin: '0 auto' }}>
+          <h2 style={{ fontSize: '1.35rem', marginBottom: '12px' }}>Skills &amp; Contributions</h2>
+          <div style={{ width: '100%', maxWidth: '1120px', margin: '0 auto' }}>
             <GitLabGraph title="Commit Activity Dashboard" dataPoints={mockCommits} />
           </div>
         </div>

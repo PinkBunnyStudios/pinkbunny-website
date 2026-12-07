@@ -34,8 +34,8 @@
 
 .donut-card__chart-wrap {
   position: relative;
-  width: 116px;
-  height: 116px;
+  width: clamp(148px, 18svh, 210px);
+  height: clamp(148px, 18svh, 210px);
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -74,7 +74,7 @@
 
 .donut-card__center-pct {
   font-family: "JetBrains Mono", "Fira Code", monospace;
-  font-size: 1.375rem;
+  font-size: 1.625rem;
   font-weight: 700;
   color: #ffffff;
   line-height: 1.1;
@@ -82,10 +82,10 @@
 
 .donut-card__center-name {
   font-family: "JetBrains Mono", "Fira Code", monospace;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   color: #e4007c;
-  margin-top: 2px;
-  max-width: 82px;
+  margin-top: 3px;
+  max-width: 120px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

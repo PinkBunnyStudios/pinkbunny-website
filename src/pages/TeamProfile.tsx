@@ -100,7 +100,7 @@ export function TeamProfile({ member, slug, onBack }: TeamProfileProps) {
           </button>
         </div>
 
-        <div className="team-profile__grid grid min-h-0 flex-1 grid-cols-1 items-start gap-5 xl:h-full xl:grid-cols-[minmax(280px,19%)_minmax(0,1fr)_minmax(280px,19%)] xl:items-stretch">
+        <div className="team-profile__grid grid min-h-0 flex-1 grid-cols-1 items-start gap-5 xl:h-full xl:grid-cols-[minmax(250px,15%)_minmax(0,1fr)_minmax(250px,15%)] xl:items-stretch">
           {/* Left Sider: Combined Credentials & Languages + Experience */}
           <aside
             className="team-profile__sider-scroll order-2 flex min-h-0 min-w-0 flex-col gap-3 xl:order-1 xl:h-full xl:overflow-hidden"

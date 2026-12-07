@@ -29,7 +29,7 @@ function App() {
     : undefined
 
   const isProfileView = currentPage === 'team' && selectedMember !== undefined
-  const isViewportLocked = currentPage === 'portfolio'
+  const isViewportLocked = currentPage === 'portfolio' || currentPage === 'home'
 
   return (
     <div

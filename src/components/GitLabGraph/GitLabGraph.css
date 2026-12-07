@@ -20,7 +20,7 @@
     grid-auto-flow: column;
     grid-auto-columns: 1fr;
     gap: 6px;
-    height: 100px;
+    height: clamp(60px, 8.5svh, 92px);
     align-items: flex-end;
 }
 

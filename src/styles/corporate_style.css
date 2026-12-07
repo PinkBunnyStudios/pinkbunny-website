@@ -19,9 +19,10 @@ body {
 .container {
     width: 100%;
     box-sizing: border-box;
-    margin: 0;
-    padding: 20px 24px;
-    flex-grow: 1; /* Allows container to grow and push footer down */
+    margin: 0 auto;
+    padding: 12px 24px;
+    text-align: center;
+    flex-grow: 1;
 }
 
 /* --- Typography --- */
@@ -51,16 +52,18 @@ p {
 /* --- Header Section --- */
 .header {
     background-color: #0a0a0f;
-    padding: 30px 0;
+    padding: 12px 0 0 0;
     text-align: center;
     border-bottom: 2px solid #e4007c; /* Pink accent line */
 }
 
 .header .logo {
     display: block; /* Ensures the logo image takes its own line */
-    max-width: 600px; /* Adjust as needed */
+    max-width: 360px;
+    max-height: 54px;
+    object-fit: contain;
     height: auto;
-    margin: 0 auto 15px auto;
+    margin: 0 auto 10px auto;
 }
 
 /* Navigation Bar */
@@ -97,7 +100,7 @@ p {
 
 /* --- Main Content Sections --- */
 .section {
-    padding: 60px 0;
+    padding: clamp(12px, 1.8svh, 24px) 0;
     text-align: center;
 }
 
@@ -136,9 +139,9 @@ p {
 /* --- Image & Media Styles (e.g., for portfolio items) --- */
 .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsive grid */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
-    margin-top: 30px;
+    margin-top: 16px;
 }
 
 .gallery-item {
@@ -152,8 +155,8 @@ p {
 
 .gallery-item img {
     width: 100%;
-    height: 200px; /* Fixed height for consistency */
-    object-fit: cover; /* Ensures images cover the area without distortion */
+    height: clamp(110px, 14svh, 165px);
+    object-fit: cover;
     display: block;
 }
 
@@ -178,9 +181,9 @@ p {
     background-color: #16161f;
     color: #aaaaaa;
     text-align: center;
-    padding: 30px 0;
+    padding: 12px 0;
     border-top: 2px solid #e4007c; /* Pink accent line */
-    margin-top: 40px;
+    margin-top: 0;
 }
 
 .footer p {
