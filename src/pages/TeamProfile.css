@@ -95,7 +95,7 @@
 }
 
 .team-profile__center-pane {
-  gap: clamp(1rem, 2.2svh, 2.25rem);
+  gap: clamp(0.5rem, 1.2svh, 1.25rem);
 }
 
 /* --- Hero (65% / 35%) --- */
@@ -151,11 +151,11 @@
 
 .team-profile__headline {
   font-family: "JetBrains Mono", "Fira Code", monospace;
-  font-size: clamp(1.75rem, min(3vw, 4.5svh), 3.1rem);
+  font-size: clamp(1.25rem, min(2vw, 3svh), 2.05rem);
   font-weight: 800;
   letter-spacing: -0.02em;
   text-transform: none;
-  line-height: 1.12;
+  line-height: 1.15;
   color: #ffffff;
   margin: 0;
   text-align: left;
@@ -167,8 +167,8 @@
 }
 
 .team-profile__portrait-ring {
-  width: clamp(120px, 18svh, 200px);
-  height: clamp(120px, 18svh, 200px);
+  width: clamp(84px, 12svh, 136px);
+  height: clamp(84px, 12svh, 136px);
   border-radius: 9999px;
   border: 2px solid #e4007c;
   box-shadow: 0 0 40px rgba(228, 0, 124, 0.25);
@@ -202,11 +202,11 @@
 
 .team-profile__h2 {
   font-family: "JetBrains Mono", "Fira Code", monospace;
-  font-size: 1.75rem;
+  font-size: 1.25rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: #ffffff;
-  margin: 0 0 24px 0;
+  margin: 0 0 8px 0;
   text-align: left;
 }
 

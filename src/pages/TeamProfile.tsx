@@ -87,8 +87,8 @@ export function TeamProfile({ member, slug, onBack }: TeamProfileProps) {
     Boolean(activeMember.spokenLanguages?.length);
 
   return (
-    <div className="team-profile-shell bg-[#0a0a0f] px-4 py-4 font-mono text-[#e2e4ec] md:px-6">
-      <div className="mx-auto flex h-full min-h-0 max-w-[1760px] flex-col gap-3">
+    <div className="team-profile-shell bg-[#0a0a0f] px-4 py-2.5 font-mono text-[#e2e4ec] md:px-6 xl:h-svh xl:overflow-hidden">
+      <div className="mx-auto flex h-full min-h-0 max-w-[1760px] flex-col gap-2">
         <div className="shrink-0">
           <button
             type="button"
@@ -100,23 +100,23 @@ export function TeamProfile({ member, slug, onBack }: TeamProfileProps) {
           </button>
         </div>
 
-        <div className="team-profile__grid grid min-h-0 flex-1 grid-cols-1 items-start gap-6 xl:grid-cols-[300px_minmax(0,1fr)_300px]">
+        <div className="team-profile__grid grid min-h-0 flex-1 grid-cols-1 items-start gap-4 xl:h-full xl:grid-cols-[290px_minmax(0,1fr)_290px] xl:items-stretch">
           {/* Left Sider: Combined Credentials & Languages + Experience */}
           <aside
-            className="team-profile__sider-scroll order-2 flex min-h-0 min-w-0 flex-col gap-5 xl:order-1"
+            className="team-profile__sider-scroll order-2 flex min-h-0 min-w-0 flex-col gap-3 xl:order-1 xl:h-full xl:overflow-hidden"
             aria-label="Credentials and experience"
           >
             {hasCredentials && (
               <section
                 id="credentials"
                 aria-label="Credentials & Languages"
-                className="rounded-xl border border-[#2a2a38] bg-[#16161f] p-5"
+                className="shrink-0 rounded-xl border border-[#2a2a38] bg-[#16161f] p-3.5"
               >
-                <h3 className="m-0 mb-4 border-b border-[#2a2a38] pb-2.5 text-left font-mono text-lg font-bold text-white">
+                <h3 className="m-0 mb-2.5 border-b border-[#2a2a38] pb-1.5 text-left font-mono text-base font-bold text-white">
                   Credentials &amp; Languages
                 </h3>
 
-                <div className="flex flex-col gap-4">
+                <div className="flex flex-col gap-2.5">
                   {activeMember.education && activeMember.education.length > 0 && (
                     <div className="flex flex-col gap-1.5">
                       <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#e4007c]">
@@ -173,11 +173,11 @@ export function TeamProfile({ member, slug, onBack }: TeamProfileProps) {
               </section>
             )}
 
-            <div id="experience" className="rounded-xl border border-[#2a2a38] bg-[#16161f] p-5">
-              <h3 className="m-0 mb-4 border-b border-[#2a2a38] pb-2.5 text-left font-mono text-lg font-bold text-white">
+            <div id="experience" className="rounded-xl border border-[#2a2a38] bg-[#16161f] p-3.5 xl:flex xl:min-h-0 xl:flex-1 xl:flex-col">
+              <h3 className="m-0 mb-2.5 shrink-0 border-b border-[#2a2a38] pb-1.5 text-left font-mono text-base font-bold text-white">
                 Experience
               </h3>
-              <ol className="team-profile__timeline">
+              <ol className="team-profile__timeline xl:min-h-0 xl:flex-1 xl:overflow-y-auto xl:pr-1.5">
                 {activeMember.experience.map((entry) => (
                   <li
                     key={`${entry.year}-${entry.title}`}
@@ -193,7 +193,7 @@ export function TeamProfile({ member, slug, onBack }: TeamProfileProps) {
           </aside>
 
           {/* Center Main: Hero, Featured Projects Carousel, Developer Telemetry */}
-          <div className="team-profile__center-pane order-1 mx-auto flex w-full max-w-[1120px] min-h-0 min-w-0 flex-col xl:order-2">
+          <div className="team-profile__center-pane order-1 mx-auto flex w-full max-w-[1120px] min-h-0 min-w-0 flex-col xl:order-2 xl:h-full xl:justify-between">
             {/* Minimalist Editorial Hero (65% / 35%) */}
             <section className="team-profile__hero" aria-label="Member overview">
               <div className="team-profile__hero-copy">
@@ -244,18 +244,18 @@ export function TeamProfile({ member, slug, onBack }: TeamProfileProps) {
 
           {/* Right Sider: About + Contact (with Icon + Text Download CV) */}
           <aside
-            className="team-profile__sider-scroll order-3 flex min-h-0 min-w-0 flex-col gap-5"
+            className="team-profile__sider-scroll order-3 flex min-h-0 min-w-0 flex-col gap-3 xl:h-full xl:overflow-y-auto"
             aria-label="About and contact"
           >
             <div id="about">
               <CodeAboutCard about={activeMember.about} />
             </div>
 
-            <div id="contact" className="rounded-xl border border-[#2a2a38] bg-[#16161f] p-5">
-              <h3 className="m-0 mb-4 border-b border-[#2a2a38] pb-2.5 text-left font-mono text-lg font-bold text-white">
+            <div id="contact" className="rounded-xl border border-[#2a2a38] bg-[#16161f] p-3.5">
+              <h3 className="m-0 mb-2.5 border-b border-[#2a2a38] pb-1.5 text-left font-mono text-base font-bold text-white">
                 Contact
               </h3>
-              <ul className="m-0 flex list-none flex-col gap-2 p-0">
+              <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
                 {contact.github && (
                   <li>
                     <a
