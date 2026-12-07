@@ -9,7 +9,7 @@ import { getTeamMemberBySlug } from './data/team'
 import './styles/corporate_style.css'
 
 function App() {
-  const [currentPage, setCurrentPage] = useState<'home' | 'portfolio' | 'team'>('home')
+  const [currentPage, setCurrentPage] = useState<'home' | 'portfolio' | 'team' | 'contact'>('home')
   const [selectedMemberSlug, setSelectedMemberSlug] = useState<string | null>(null)
 
   const handleNavigation = (item: string) => {
@@ -19,6 +19,8 @@ function App() {
       setCurrentPage('portfolio')
     } else if (normalized === 'the team' || normalized === 'team') {
       setCurrentPage('team')
+    } else if (normalized === 'contact us' || normalized === 'contact') {
+      setCurrentPage('contact')
     } else {
       setCurrentPage('home')
     }
@@ -41,7 +43,7 @@ function App() {
       {!isProfileView && (
         <Header
           logoText="PinkBunnyStudios"
-          menuItems={['Home', 'Services', 'Portfolio', 'The Team', 'Skills']}
+          menuItems={['Home', 'Portfolio', 'The Team', 'Contact Us']}
           onNavigate={handleNavigation}
           activePage={currentPage}
         />
@@ -54,6 +56,9 @@ function App() {
       >
         {currentPage === 'home' && <Home />}
         {currentPage === 'portfolio' && <Portfolio />}
+        {currentPage === 'contact' && (
+          <section className="h-full min-h-[60svh] w-full bg-[#0a0a0f]" aria-label="Contact Us" />
+        )}
         {currentPage === 'team' &&
           (selectedMember ? (
             <TeamProfile

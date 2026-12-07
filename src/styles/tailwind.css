@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "BWrath";
+  src: url("/fonts/b_wrath.ttf") format("truetype");
+  font-display: swap;
+}
+
 @theme {
   --color-pb-black: #0a0a0f;
   --color-pb-section: #101018;
@@ -14,4 +20,5 @@
   --color-pb-muted: #e2e4ec;
   --font-sans: "JetBrains Mono", "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-title: "BWrath", "JetBrains Mono", monospace;
 }

@@ -80,29 +80,26 @@ export function Team({ onSelectMember }: TeamProps) {
 
         <div className="team-page__grid">
           {TEAM_MEMBERS.map((member) => (
-            <article key={member.id} className="team-card">
-              <div className="team-card__top">
-                <TeamAvatar member={member} />
-                <span className="team-card__role">{member.role}</span>
+            <button
+              key={member.id}
+              type="button"
+              className="team-card"
+              onClick={() => handleViewProfile(member.slug)}
+              aria-label={`View profile for ${member.name}`}
+            >
+              <div className="team-card__row">
+                <div className="team-card__info">
+                  <div className="team-card__heading-row">
+                    <h2 className="team-card__name">{member.name}</h2>
+                    <span className="team-card__role">{member.role}</span>
+                  </div>
+                  <p className="team-card__headline">{member.headline}</p>
+                </div>
+                <div className="team-card__media">
+                  <TeamAvatar member={member} />
+                </div>
               </div>
-
-              <div className="team-card__body">
-                <h2 className="team-card__name">{member.name}</h2>
-                <p className="team-card__headline">{member.headline}</p>
-              </div>
-
-              <button
-                type="button"
-                className="team-card__cta"
-                onClick={() => handleViewProfile(member.slug)}
-                aria-label={`View profile for ${member.name}`}
-              >
-                <span>View Profile</span>
-                <span className="team-card__cta-arrow" aria-hidden="true">
-                  →
-                </span>
-              </button>
-            </article>
+            </button>
           ))}
         </div>
       </div>

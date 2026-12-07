@@ -32,7 +32,7 @@
 }
 
 .team-page__title {
-  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-family: "BWrath", "JetBrains Mono", monospace;
   font-size: 3rem;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -59,15 +59,22 @@
 .team-card {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
   background-color: #16161f;
   border: 1px solid #2a2a38;
   border-radius: 12px;
-  padding: 28px 24px;
+  padding: 24px;
   transition:
     border-color 0.25s ease,
     box-shadow 0.25s ease,
     transform 0.25s ease;
+}
+
+.team-card:focus-visible {
+  outline: 2px solid #e4007c;
+  outline-offset: 2px;
 }
 
 .team-card:hover {
@@ -76,12 +83,29 @@
   transform: translateY(-2px);
 }
 
-.team-card__top {
+.team-card__row {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
-  margin-bottom: 18px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+}
+
+.team-card__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.team-card__heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.team-card__media {
+  flex-shrink: 0;
 }
 
 .team-card__avatar-ring {
@@ -114,21 +138,10 @@
 }
 
 .team-card__role {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 12px;
-  border-radius: 9999px;
-  background-color: rgba(228, 0, 124, 0.12);
-  border: 1px solid rgba(228, 0, 124, 0.4);
   color: #e4007c;
   font-family: "JetBrains Mono", "Fira Code", monospace;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-}
-
-.team-card__body {
-  flex: 1;
-  margin-bottom: 24px;
 }
 
 .team-card__name {
@@ -136,7 +149,7 @@
   font-size: 1.375rem;
   font-weight: 800;
   color: #ffffff;
-  margin: 0 0 10px 0;
+  margin: 0;
   text-align: left;
   line-height: 1.25;
 }
@@ -144,46 +157,8 @@
 .team-card__headline {
   font-size: 0.9375rem;
   line-height: 1.55;
-  color: #b3b3b3;
+  color: #e2e4ec;
   margin: 0;
-}
-
-.team-card__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  align-self: flex-start;
-  min-height: 44px;
-  padding: 10px 18px;
-  border-radius: 8px;
-  background-color: transparent;
-  border: 1px solid #e4007c;
-  color: #e4007c;
-  font-family: "JetBrains Mono", "Fira Code", monospace;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
-}
-
-.team-card__cta:hover {
-  background-color: #e4007c;
-  color: #0a0a0f;
-}
-
-.team-card__cta:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 2px;
-}
-
-.team-card__cta-arrow {
-  transition: transform 0.2s ease;
-}
-
-.team-card__cta:hover .team-card__cta-arrow {
-  transform: translateX(4px);
 }
 
 @media (max-width: 1023px) {

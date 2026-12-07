@@ -43,7 +43,7 @@ const Home: React.FC = () => {
             </div>
             <div className="gallery-item">
               <img
-                src="/images/LOGOPink Bunny.png"
+                src="/images/LOGOPink_Bunny.svg"
                 alt="Brand Logo"
                 style={{ objectFit: 'contain', background: '#0a0a0f', padding: '10px' }}
               />

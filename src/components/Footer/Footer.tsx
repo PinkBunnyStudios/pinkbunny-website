@@ -30,7 +30,7 @@ export default function Footer({ copyrightName }: FooterProps) {
         <footer className="footer">
             <div className="container">
                 <img
-                    src="/images/LOGOPink Bunny.png"
+                    src="/images/LOGOPink_Bunny.svg"
                     alt="Pink Bunny Studios"
                     style={{ height: '48px', margin: '0 auto 15px auto', display: 'block' }}
                 />

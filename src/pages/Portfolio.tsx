@@ -22,7 +22,7 @@ const PROJECTS = [
   {
     title: "Pink Bunny Brand System",
     tags: ["LIVE CODE", "GIT REPOS"],
-    img: "/images/LOGOPink Bunny.png",
+    img: "/images/LOGOPink_Bunny.svg",
     desc: "Design tokens and corporate styling architecture.",
   },
 ];
@@ -31,7 +31,7 @@ const Portfolio: React.FC = () => {
   return (
     <section className="flex w-full flex-col justify-center bg-[#0a0a0f] px-6 py-6 font-mono xl:h-full xl:overflow-hidden">
       <div className="flex w-full flex-col gap-5">
-        <h2 className="m-0 text-center font-mono text-2xl font-extrabold tracking-tight text-[#e4007c] md:text-3xl">
+        <h2 className="m-0 text-center font-[BWrath,'JetBrains_Mono',monospace] text-2xl font-extrabold tracking-tight text-[#e4007c] md:text-3xl">
           Projects Portfolio
         </h2>
 

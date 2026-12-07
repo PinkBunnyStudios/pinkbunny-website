@@ -34,6 +34,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h1 {
+    font-family: "BWrath", "JetBrains Mono", monospace;
     font-size: 3.5em; /* Large for main title */
     color: #e4007c; /* Pink for the main organization name */
     text-transform: uppercase;

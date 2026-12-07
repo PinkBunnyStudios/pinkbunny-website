@@ -34,9 +34,9 @@
 
 .donut-card__chart-wrap {
   position: relative;
-  width: clamp(148px, 18svh, 210px);
-  height: clamp(148px, 18svh, 210px);
-  margin: 0 auto;
+  width: clamp(190px, 26svh, 280px);
+  height: clamp(190px, 26svh, 280px);
+  margin: auto;
   display: flex;
   align-items: center;
   justify-content: center;
