@@ -12,7 +12,7 @@ export default function Header({ menuItems, activePage, onNavigate }: HeaderProp
     return (
         <header className="header">
             <img
-                src="/images/BANNERPink_Bunny.svg"
+                src="/images/BANNERPink_Bunny.jpg"
                 alt="Pink Bunny Studios"
                 className="logo"
             />
