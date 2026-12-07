@@ -1,8 +1,8 @@
 .team-profile {
-  background-color: #000000;
-  color: #cccccc;
+  background-color: #0a0a0f;
+  color: #e2e4ec;
   padding: 32px 24px 80px;
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
 }
 
 .team-profile__container {
@@ -28,8 +28,8 @@
 }
 
 .team-profile__sider-panel {
-  background-color: #121212;
-  border: 1px solid #262626;
+  background-color: #16161f;
+  border: 1px solid #2a2a38;
   border-radius: 12px;
   padding: 20px;
 }
@@ -52,10 +52,10 @@
   min-height: 44px;
   padding: 8px 14px;
   border-radius: 8px;
-  background-color: #121212;
-  border: 1px solid #262626;
-  color: #cccccc;
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background-color: #16161f;
+  border: 1px solid #2a2a38;
+  color: #e2e4ec;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: 0.9375rem;
   font-weight: 500;
   cursor: pointer;
@@ -65,24 +65,23 @@
 }
 
 .team-profile__back:hover {
-  border-color: #ff69b4;
-  color: #ff69b4;
+  border-color: #e4007c;
+  color: #e4007c;
 }
 
 .team-profile__back:focus-visible {
-  outline: 2px solid #ff69b4;
+  outline: 2px solid #e4007c;
   outline-offset: 2px;
 }
 
-/* --- Responsive Single-Viewport Shell (R1-R4) --- */
+/* --- Responsive Single-Viewport Shell (Portfolio only) --- */
 @media (min-width: 1024px) and (min-height: 640px) {
   .team-profile-app-locked {
     height: 100svh;
     overflow: hidden;
   }
 
-  .team-profile-main-locked,
-  .team-profile-shell {
+  .team-profile-main-locked {
     height: 100%;
     min-height: 0;
     overflow: hidden;
@@ -90,12 +89,7 @@
 
   .team-profile__sider-scroll,
   .team-profile__center-pane {
-    height: 100%;
-    min-height: 0;
-    overflow-y: auto;
-    overflow-x: hidden;
-    overscroll-behavior: contain;
-    scrollbar-gutter: stable;
+    min-width: 0;
     padding-inline: 4px;
   }
 }
@@ -126,10 +120,10 @@
   gap: 10px;
   padding: 6px 14px;
   border-radius: 9999px;
-  background-color: rgba(255, 105, 180, 0.12);
-  border: 1px solid rgba(255, 105, 180, 0.4);
-  color: #ff69b4;
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background-color: rgba(228, 0, 124, 0.12);
+  border: 1px solid rgba(228, 0, 124, 0.4);
+  color: #e4007c;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: 0.875rem;
   font-weight: 600;
 }
@@ -138,8 +132,8 @@
   width: 8px;
   height: 8px;
   border-radius: 9999px;
-  background-color: #ff69b4;
-  box-shadow: 0 0 8px #ff69b4;
+  background-color: #e4007c;
+  box-shadow: 0 0 8px #e4007c;
   animation: team-pulse 2s infinite ease-in-out;
 }
 
@@ -156,7 +150,7 @@
 }
 
 .team-profile__headline {
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: clamp(1.75rem, min(3vw, 4.5svh), 3.1rem);
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -176,9 +170,9 @@
   width: clamp(120px, 18svh, 200px);
   height: clamp(120px, 18svh, 200px);
   border-radius: 9999px;
-  border: 2px solid #ff69b4;
-  box-shadow: 0 0 40px rgba(255, 105, 180, 0.25);
-  background-color: #121212;
+  border: 2px solid #e4007c;
+  box-shadow: 0 0 40px rgba(228, 0, 124, 0.25);
+  background-color: #16161f;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -195,10 +189,10 @@
 }
 
 .team-profile__portrait-fallback {
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: 3rem;
   font-weight: 800;
-  color: #ff69b4;
+  color: #e4007c;
 }
 
 /* --- Sections --- */
@@ -207,7 +201,7 @@
 }
 
 .team-profile__h2 {
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: 1.75rem;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -244,8 +238,8 @@
   gap: 14px;
   padding: 20px;
   border-radius: 12px;
-  background-color: #121212;
-  border: 1px solid #262626;
+  background-color: #16161f;
+  border: 1px solid #2a2a38;
   transition:
     border-color 0.2s ease,
     box-shadow 0.2s ease,
@@ -253,19 +247,19 @@
 }
 
 .team-profile__credential-card:hover {
-  border-color: #ff69b4;
-  box-shadow: 0 0 20px rgba(255, 105, 180, 0.15);
+  border-color: #e4007c;
+  box-shadow: 0 0 20px rgba(228, 0, 124, 0.15);
   transform: translateY(-2px);
 }
 
 .team-profile__card-heading {
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: 1.0625rem;
   font-weight: 700;
   color: #ffffff;
   margin: 0;
   padding-bottom: 10px;
-  border-bottom: 1px solid #262626;
+  border-bottom: 1px solid #2a2a38;
   text-align: left;
 }
 
@@ -282,13 +276,13 @@
 }
 
 .team-profile__col-heading {
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: 1.125rem;
   font-weight: 700;
   color: #ffffff;
   margin: 0 0 16px 0;
   padding-bottom: 10px;
-  border-bottom: 1px solid #262626;
+  border-bottom: 1px solid #2a2a38;
   text-align: left;
 }
 
@@ -297,7 +291,7 @@
   list-style: none;
   margin: 0;
   padding: 4px 0 4px 20px;
-  border-left: 1px solid #3d1a2e;
+  border-left: 1px solid #b0005e;
   display: flex;
   flex-direction: column;
   gap: 22px;
@@ -318,15 +312,15 @@
   width: 9px;
   height: 9px;
   border-radius: 9999px;
-  background-color: #ff69b4;
-  box-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+  background-color: #e4007c;
+  box-shadow: 0 0 10px rgba(228, 0, 124, 0.5);
 }
 
 .team-profile__timeline-year {
   font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: 0.8125rem;
   font-weight: 600;
-  color: #ff69b4;
+  color: #e4007c;
 }
 
 .team-profile__timeline-role {
@@ -353,14 +347,14 @@
   gap: 3px;
   padding: 12px 14px;
   border-radius: 8px;
-  background-color: #121212;
-  border: 1px solid #262626;
+  background-color: #16161f;
+  border: 1px solid #2a2a38;
 }
 
 .team-profile__credential-id {
   font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: 0.75rem;
-  color: #ff69b4;
+  color: #e4007c;
   margin-top: 2px;
 }
 
@@ -372,9 +366,9 @@
 
 .team-profile__lang-pill {
   font-size: 0.8125rem;
-  color: #cccccc;
-  background-color: #121212;
-  border: 1px solid #262626;
+  color: #e2e4ec;
+  background-color: #16161f;
+  border: 1px solid #2a2a38;
   border-radius: 9999px;
   padding: 4px 12px;
 }
@@ -408,13 +402,13 @@
 }
 
 .team-profile__contact-link:hover {
-  color: #ff69b4;
-  background-color: rgba(255, 105, 180, 0.08);
+  color: #e4007c;
+  background-color: rgba(228, 0, 124, 0.08);
   transform: translateX(4px);
 }
 
 .team-profile__contact-link:focus-visible {
-  outline: 2px solid #ff69b4;
+  outline: 2px solid #e4007c;
   outline-offset: 2px;
 }
 
@@ -422,7 +416,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #ff69b4;
+  color: #e4007c;
 }
 
 .team-profile__cv-btn {
@@ -433,11 +427,11 @@
   min-height: 44px;
   padding: 12px 20px;
   box-sizing: border-box;
-  border: 1px solid #ff69b4;
+  border: 1px solid #e4007c;
   border-radius: 8px;
   background-color: transparent;
-  color: #ff69b4;
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  color: #e4007c;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: 0.9375rem;
   font-weight: 600;
   text-decoration: none;
@@ -447,8 +441,8 @@
 }
 
 .team-profile__cv-btn:hover {
-  background-color: #ff69b4;
-  color: #000000;
+  background-color: #e4007c;
+  color: #0a0a0f;
 }
 
 .team-profile__cv-btn:focus-visible {

@@ -15,14 +15,14 @@
   max-width: 640px;
   max-height: calc(100vh - 40px);
   overflow-y: auto;
-  background-color: #121212;
-  border: 1px solid #ff69b4;
+  background-color: #16161f;
+  border: 1px solid #e4007c;
   border-radius: 14px;
-  box-shadow: 0 0 36px rgba(255, 105, 180, 0.22);
+  box-shadow: 0 0 36px rgba(228, 0, 124, 0.22);
   padding: 28px;
   box-sizing: border-box;
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
-  color: #cccccc;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  color: #e2e4ec;
 }
 
 .project-modal__header {
@@ -40,12 +40,12 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #ff69b4;
+  color: #e4007c;
   margin-bottom: 6px;
 }
 
 .project-modal__title {
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: 1.5rem;
   font-weight: 800;
   color: #ffffff;
@@ -60,8 +60,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: #1a1a1a;
-  border: 1px solid #262626;
+  background-color: #1e1e2a;
+  border: 1px solid #2a2a38;
   border-radius: 8px;
   color: #ffffff;
   font-size: 1.125rem;
@@ -74,20 +74,20 @@
 }
 
 .project-modal__close:hover {
-  border-color: #ff69b4;
-  color: #ff69b4;
-  background-color: rgba(255, 105, 180, 0.1);
+  border-color: #e4007c;
+  color: #e4007c;
+  background-color: rgba(228, 0, 124, 0.1);
 }
 
 .project-modal__close:focus-visible {
-  outline: 2px solid #ff69b4;
+  outline: 2px solid #e4007c;
   outline-offset: 2px;
 }
 
 .project-modal__description {
   font-size: 1rem;
   line-height: 1.6;
-  color: #cccccc;
+  color: #e2e4ec;
   margin: 0 0 24px 0;
 }
 
@@ -96,7 +96,7 @@
 }
 
 .project-modal__section-title {
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: 0.8125rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -118,9 +118,9 @@
 .project-modal__tag {
   font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: 0.8125rem;
-  color: #ff69b4;
-  background-color: rgba(255, 105, 180, 0.12);
-  border: 1px solid rgba(255, 105, 180, 0.4);
+  color: #e4007c;
+  background-color: rgba(228, 0, 124, 0.12);
+  border: 1px solid rgba(228, 0, 124, 0.4);
   border-radius: 6px;
   padding: 4px 10px;
 }
@@ -140,7 +140,7 @@
 }
 
 .project-modal__highlight-item::marker {
-  color: #ff69b4;
+  color: #e4007c;
 }
 
 .project-modal__actions {
@@ -148,7 +148,7 @@
   flex-wrap: wrap;
   gap: 12px;
   padding-top: 8px;
-  border-top: 1px solid #262626;
+  border-top: 1px solid #2a2a38;
 }
 
 .project-modal__link {
@@ -168,24 +168,24 @@
 }
 
 .project-modal__link--primary {
-  background-color: #ff69b4;
-  color: #000000;
-  border: 1px solid #ff69b4;
+  background-color: #e4007c;
+  color: #ffffff;
+  border: 1px solid #e4007c;
 }
 
 .project-modal__link--primary:hover {
-  background-color: #ff1493;
-  border-color: #ff1493;
+  background-color: #ff2a9d;
+  border-color: #ff2a9d;
 }
 
 .project-modal__link--secondary {
   background-color: transparent;
-  color: #ff69b4;
-  border: 1px solid #ff69b4;
+  color: #e4007c;
+  border: 1px solid #e4007c;
 }
 
 .project-modal__link--secondary:hover {
-  background-color: rgba(255, 105, 180, 0.12);
+  background-color: rgba(228, 0, 124, 0.12);
 }
 
 .project-modal__link:focus-visible {

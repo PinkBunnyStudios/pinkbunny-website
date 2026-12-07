@@ -188,10 +188,10 @@ export const TEAM_MEMBERS: TeamMember[] = [
         ],
         contributions: generateContributions(42107, 1.05),
         languageSplit: [
-            { name: "Java / TypeScript", percentage: 38, color: "#FF69B4" },
-            { name: "Node.js & React", percentage: 28, color: "#D63384" },
-            { name: "Solidity & Web3", percentage: 20, color: "#9D174D" },
-            { name: "Python & Cloud", percentage: 14, color: "#581C87" },
+            { name: "Java / TypeScript", percentage: 38, color: "#E4007C" },
+            { name: "Node.js & React", percentage: 28, color: "#B0005E" },
+            { name: "Solidity & Web3", percentage: 20, color: "#00E4C8" },
+            { name: "Python & Cloud", percentage: 14, color: "#7C00E4" },
         ],
         about: {
             variableName: "alan",
@@ -317,10 +317,10 @@ export const TEAM_MEMBERS: TeamMember[] = [
         ],
         contributions: generateContributions(88319, 0.95),
         languageSplit: [
-            { name: "TypeScript", percentage: 52, color: "#FF69B4" },
-            { name: "CSS & Tailwind", percentage: 26, color: "#D63384" },
-            { name: "JavaScript", percentage: 14, color: "#9D174D" },
-            { name: "HTML & ARIA", percentage: 8, color: "#581C87" },
+            { name: "TypeScript", percentage: 52, color: "#E4007C" },
+            { name: "CSS & Tailwind", percentage: 26, color: "#B0005E" },
+            { name: "JavaScript", percentage: 14, color: "#00E4C8" },
+            { name: "HTML & ARIA", percentage: 8, color: "#7C00E4" },
         ],
         about: {
             variableName: "hector",
@@ -402,10 +402,10 @@ export const TEAM_MEMBERS: TeamMember[] = [
         ],
         contributions: generateContributions(55193, 0.85),
         languageSplit: [
-            { name: "Design Tokens", percentage: 46, color: "#FF69B4" },
-            { name: "CSS & Motion", percentage: 28, color: "#D63384" },
-            { name: "TypeScript", percentage: 16, color: "#9D174D" },
-            { name: "SVG & Assets", percentage: 10, color: "#581C87" },
+            { name: "Design Tokens", percentage: 46, color: "#E4007C" },
+            { name: "CSS & Motion", percentage: 28, color: "#B0005E" },
+            { name: "TypeScript", percentage: 16, color: "#00E4C8" },
+            { name: "SVG & Assets", percentage: 10, color: "#7C00E4" },
         ],
         about: {
             variableName: "sebastian",

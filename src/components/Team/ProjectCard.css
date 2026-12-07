@@ -1,8 +1,8 @@
 .project-card {
   display: flex;
   flex-direction: column;
-  background-color: #121212;
-  border: 1px solid #262626;
+  background-color: #16161f;
+  border: 1px solid #2a2a38;
   border-radius: 12px;
   padding: 16px;
   transition:
@@ -12,8 +12,8 @@
 }
 
 .project-card:hover {
-  border-color: #ff69b4;
-  box-shadow: 0 0 20px rgba(255, 105, 180, 0.15);
+  border-color: #e4007c;
+  box-shadow: 0 0 20px rgba(228, 0, 124, 0.15);
   transform: translateY(-2px);
 }
 
@@ -24,11 +24,11 @@
   background:
     radial-gradient(
       circle at top right,
-      rgba(255, 105, 180, 0.16),
+      rgba(228, 0, 124, 0.16),
       transparent 60%
     ),
-    #1a1a1a;
-  border: 1px solid #262626;
+    #1e1e2a;
+  border: 1px solid #2a2a38;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -48,7 +48,7 @@
   width: 8px;
   height: 8px;
   border-radius: 9999px;
-  background-color: rgba(255, 105, 180, 0.4);
+  background-color: rgba(228, 0, 124, 0.4);
 }
 
 .project-card__preview-body {
@@ -76,9 +76,9 @@
 .project-card__preview-tag {
   font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: 0.6875rem;
-  color: #ff69b4;
-  background-color: rgba(255, 105, 180, 0.12);
-  border: 1px solid rgba(255, 105, 180, 0.3);
+  color: #e4007c;
+  background-color: rgba(228, 0, 124, 0.12);
+  border: 1px solid rgba(228, 0, 124, 0.3);
   border-radius: 4px;
   padding: 2px 6px;
 }
@@ -90,7 +90,7 @@
 }
 
 .project-card__title {
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: 1.125rem;
   font-weight: 700;
   color: #ffffff;
@@ -100,7 +100,7 @@
 }
 
 .project-card__description {
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: 0.875rem;
   line-height: 1.5;
   color: #b3b3b3;
@@ -121,8 +121,8 @@
   padding: 8px 4px;
   background: transparent;
   border: none;
-  color: #ff69b4;
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  color: #e4007c;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: 0.9375rem;
   font-weight: 600;
   cursor: pointer;
@@ -130,13 +130,13 @@
 }
 
 .project-card__action:hover {
-  color: #ff1493;
+  color: #ff2a9d;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
 .project-card__action:focus-visible {
-  outline: 2px solid #ff69b4;
+  outline: 2px solid #e4007c;
   outline-offset: 3px;
   border-radius: 6px;
 }

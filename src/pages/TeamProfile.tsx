@@ -87,12 +87,12 @@ export function TeamProfile({ member, slug, onBack }: TeamProfileProps) {
     Boolean(activeMember.spokenLanguages?.length);
 
   return (
-    <div className="team-profile-shell bg-black px-4 py-4 text-[#cccccc] md:px-6">
+    <div className="team-profile-shell bg-[#0a0a0f] px-4 py-4 font-mono text-[#e2e4ec] md:px-6">
       <div className="mx-auto flex h-full min-h-0 max-w-[1760px] flex-col gap-3">
         <div className="shrink-0">
           <button
             type="button"
-            className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#262626] bg-[#121212] px-3.5 py-1.5 text-sm font-medium text-[#cccccc] transition hover:border-[#ff69b4] hover:text-[#ff69b4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff69b4]"
+            className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#2a2a38] bg-[#16161f] px-3.5 py-1.5 text-sm font-medium text-[#e2e4ec] transition hover:border-[#e4007c] hover:text-[#e4007c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e4007c]"
             onClick={() => onBack?.()}
           >
             <span aria-hidden="true">←</span>
@@ -110,16 +110,16 @@ export function TeamProfile({ member, slug, onBack }: TeamProfileProps) {
               <section
                 id="credentials"
                 aria-label="Credentials & Languages"
-                className="rounded-xl border border-[#262626] bg-[#121212] p-5"
+                className="rounded-xl border border-[#2a2a38] bg-[#16161f] p-5"
               >
-                <h3 className="m-0 mb-4 border-b border-[#262626] pb-2.5 text-left font-sans text-lg font-bold text-white">
+                <h3 className="m-0 mb-4 border-b border-[#2a2a38] pb-2.5 text-left font-mono text-lg font-bold text-white">
                   Credentials &amp; Languages
                 </h3>
 
                 <div className="flex flex-col gap-4">
                   {activeMember.education && activeMember.education.length > 0 && (
                     <div className="flex flex-col gap-1.5">
-                      <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#ff69b4]">
+                      <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#e4007c]">
                         Education
                       </span>
                       {activeMember.education.map((edu) => (
@@ -128,7 +128,7 @@ export function TeamProfile({ member, slug, onBack }: TeamProfileProps) {
                           <strong className="text-sm font-bold text-white">{edu.degree}</strong>
                           <span className="text-xs text-[#a3a3a3]">{edu.institution}</span>
                           {edu.credentialId && (
-                            <span className="font-mono text-xs text-[#ff69b4]">
+                            <span className="font-mono text-xs text-[#e4007c]">
                               {edu.credentialId}
                             </span>
                           )}
@@ -138,8 +138,8 @@ export function TeamProfile({ member, slug, onBack }: TeamProfileProps) {
                   )}
 
                   {activeMember.certifications && activeMember.certifications.length > 0 && (
-                    <div className="flex flex-col gap-1.5 border-t border-[#262626] pt-3">
-                      <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#ff69b4]">
+                    <div className="flex flex-col gap-1.5 border-t border-[#2a2a38] pt-3">
+                      <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#e4007c]">
                         Certifications
                       </span>
                       {activeMember.certifications.map((cert) => (
@@ -153,15 +153,15 @@ export function TeamProfile({ member, slug, onBack }: TeamProfileProps) {
                   )}
 
                   {activeMember.spokenLanguages && activeMember.spokenLanguages.length > 0 && (
-                    <div className="flex flex-col gap-2 border-t border-[#262626] pt-3">
-                      <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#ff69b4]">
+                    <div className="flex flex-col gap-2 border-t border-[#2a2a38] pt-3">
+                      <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#e4007c]">
                         Languages
                       </span>
                       <div className="flex flex-wrap gap-1.5">
                         {activeMember.spokenLanguages.map((lang) => (
                           <span
                             key={lang.language}
-                            className="rounded-full border border-[#262626] bg-[#1a1a1a] px-2.5 py-1 text-xs text-[#cccccc]"
+                            className="rounded-full border border-[#2a2a38] bg-[#1e1e2a] px-2.5 py-1 text-xs text-[#e2e4ec]"
                           >
                             {lang.language} · {lang.level}
                           </span>
@@ -173,8 +173,8 @@ export function TeamProfile({ member, slug, onBack }: TeamProfileProps) {
               </section>
             )}
 
-            <div id="experience" className="rounded-xl border border-[#262626] bg-[#121212] p-5">
-              <h3 className="m-0 mb-4 border-b border-[#262626] pb-2.5 text-left font-sans text-lg font-bold text-white">
+            <div id="experience" className="rounded-xl border border-[#2a2a38] bg-[#16161f] p-5">
+              <h3 className="m-0 mb-4 border-b border-[#2a2a38] pb-2.5 text-left font-mono text-lg font-bold text-white">
                 Experience
               </h3>
               <ol className="team-profile__timeline">
@@ -251,8 +251,8 @@ export function TeamProfile({ member, slug, onBack }: TeamProfileProps) {
               <CodeAboutCard about={activeMember.about} />
             </div>
 
-            <div id="contact" className="rounded-xl border border-[#262626] bg-[#121212] p-5">
-              <h3 className="m-0 mb-4 border-b border-[#262626] pb-2.5 text-left font-sans text-lg font-bold text-white">
+            <div id="contact" className="rounded-xl border border-[#2a2a38] bg-[#16161f] p-5">
+              <h3 className="m-0 mb-4 border-b border-[#2a2a38] pb-2.5 text-left font-mono text-lg font-bold text-white">
                 Contact
               </h3>
               <ul className="m-0 flex list-none flex-col gap-2 p-0">

@@ -1,6 +1,6 @@
 .heatmap-card {
-  background-color: #121212;
-  border: 1px solid #262626;
+  background-color: #16161f;
+  border: 1px solid #2a2a38;
   border-radius: 12px;
   padding: 20px;
   display: flex;
@@ -13,8 +13,8 @@
 }
 
 .heatmap-card:hover {
-  border-color: #ff69b4;
-  box-shadow: 0 0 20px rgba(255, 105, 180, 0.15);
+  border-color: #e4007c;
+  box-shadow: 0 0 20px rgba(228, 0, 124, 0.15);
 }
 
 .heatmap-card__header {
@@ -26,7 +26,7 @@
 }
 
 .heatmap-card__title {
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: 1rem;
   font-weight: 600;
   color: #ffffff;
@@ -50,7 +50,7 @@
 }
 
 .heatmap-card__scroll:focus-visible {
-  outline: 2px solid #ff69b4;
+  outline: 2px solid #e4007c;
   outline-offset: 2px;
 }
 
@@ -80,8 +80,8 @@
   position: absolute;
   top: -34px;
   transform: translateX(-50%);
-  background-color: #1a1a1a;
-  border: 1px solid #ff69b4;
+  background-color: #1e1e2a;
+  border: 1px solid #e4007c;
   border-radius: 6px;
   padding: 4px 10px;
   font-family: "JetBrains Mono", "Fira Code", monospace;
@@ -94,7 +94,7 @@
 }
 
 .heatmap-card__tooltip strong {
-  color: #ff69b4;
+  color: #e4007c;
 }
 
 .heatmap-card__grid {
@@ -126,7 +126,7 @@
 }
 
 .heatmap-card__cell:focus-visible {
-  outline: 2px solid #ff69b4;
+  outline: 2px solid #e4007c;
   outline-offset: 1px;
   z-index: 2;
 }
@@ -152,7 +152,7 @@
 }
 
 .heatmap-card__legend-label {
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: 0.75rem;
   color: #a3a3a3;
 }

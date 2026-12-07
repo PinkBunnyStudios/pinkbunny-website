@@ -22,11 +22,11 @@ const MONTH_NAMES = [
 ];
 
 const LEVEL_COLORS: Record<0 | 1 | 2 | 3 | 4, string> = {
-  0: "#1E1E1E",
+  0: "#1E1E2A",
   1: "#4A1533",
   2: "#8F2461",
-  3: "#D63384",
-  4: "#FF69B4",
+  3: "#B0005E",
+  4: "#E4007C",
 };
 
 interface MonthLabel {

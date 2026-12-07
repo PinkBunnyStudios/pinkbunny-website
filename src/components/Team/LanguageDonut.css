@@ -1,6 +1,6 @@
 .donut-card {
-  background-color: #121212;
-  border: 1px solid #262626;
+  background-color: #16161f;
+  border: 1px solid #2a2a38;
   border-radius: 12px;
   padding: 20px;
   display: flex;
@@ -13,8 +13,8 @@
 }
 
 .donut-card:hover {
-  border-color: #ff69b4;
-  box-shadow: 0 0 20px rgba(255, 105, 180, 0.15);
+  border-color: #e4007c;
+  box-shadow: 0 0 20px rgba(228, 0, 124, 0.15);
 }
 
 .donut-card__header {
@@ -24,7 +24,7 @@
 }
 
 .donut-card__title {
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: 1rem;
   font-weight: 600;
   color: #ffffff;
@@ -81,9 +81,9 @@
 }
 
 .donut-card__center-name {
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: 0.6875rem;
-  color: #ff69b4;
+  color: #e4007c;
   margin-top: 2px;
   max-width: 82px;
   white-space: nowrap;
@@ -123,12 +123,12 @@
 
 .donut-card__legend-btn:hover,
 .donut-card__legend-btn.is-active {
-  background-color: #1a1a1a;
-  border-color: rgba(255, 105, 180, 0.35);
+  background-color: #1e1e2a;
+  border-color: rgba(228, 0, 124, 0.35);
 }
 
 .donut-card__legend-btn:focus-visible {
-  outline: 2px solid #ff69b4;
+  outline: 2px solid #e4007c;
   outline-offset: 2px;
 }
 
@@ -147,9 +147,9 @@
 }
 
 .donut-card__name {
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: 0.75rem;
-  color: #cccccc;
+  color: #e2e4ec;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

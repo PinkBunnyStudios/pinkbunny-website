@@ -56,7 +56,7 @@ export function LanguageDonut({ languages }: LanguageDonutProps) {
             cy={CENTER}
             r={RADIUS}
             fill="none"
-            stroke="#1E1E1E"
+            stroke="#1E1E2A"
             strokeWidth={16}
           />
           {segments.map((segment, index) => {
