@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite'
 // https://vitejs.dev/config/
 export default defineConfig({
   root: './src',
+  publicDir: '../public',
   plugins: [react(), tailwindcss()],
   server: {
     host: true,
