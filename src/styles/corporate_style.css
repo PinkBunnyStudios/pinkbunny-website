@@ -105,17 +105,11 @@ p {
     text-align: center;
 }
 
-.section.intro {
-    background-color: #101018; /* Dark grey for a subtle section break */
-}
-
+.section.intro,
 .section.services,
-.section.portfolio {
-    background-color: #0a0a0f;
-}
-
+.section.portfolio,
 .section.contact {
-    background-color: #101018;
+    background-color: transparent;
 }
 
 /* Call to Action Button */
@@ -157,7 +151,6 @@ p {
 .gallery-item img {
     width: 100%;
     height: clamp(110px, 14svh, 165px);
-    object-fit: cover;
     display: block;
 }
 

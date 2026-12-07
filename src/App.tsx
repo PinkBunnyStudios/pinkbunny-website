@@ -54,7 +54,7 @@ function App() {
 
   return (
     <div
-      className={`app-container flex flex-col bg-black min-h-svh ${
+      className={`app-container flex flex-col bg-[#0a0a0f] min-h-svh ${
         isViewportLocked ? 'team-profile-app-locked' : ''
       }`}
     >

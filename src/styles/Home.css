@@ -20,7 +20,7 @@
 
 /* Base Styles */
 .homepage-wrapper {
-  background-color: var(--bg-pure-black);
+  background-color: transparent;
   color: var(--text-main);
   font-family: var(--font-sans);
   min-height: 100vh;

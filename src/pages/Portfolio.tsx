@@ -45,7 +45,7 @@ const Portfolio: React.FC = () => {
                 src={proj.img}
                 alt={proj.title}
                 className={`h-40 w-full ${
-                  proj.img.endsWith(".png")
+                  proj.img.endsWith(".png") || proj.img.endsWith(".svg")
                     ? "bg-[#0a0a0f] object-contain p-3"
                     : "object-cover"
                 }`}
