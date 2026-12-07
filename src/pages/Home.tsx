@@ -13,7 +13,7 @@ const Home: React.FC = () => {
       <section id="home" className="section intro">
         <div className="container">
           <h1>PinkBunnyStudios</h1>
-          <p style={{ fontSize: '1.2em', color: '#f0f0f0', maxWidth: '820px', margin: '0 auto 25px auto' }}>
+          <p style={{ fontSize: '1.2em', color: '#e2e4ec', maxWidth: '820px', margin: '0 auto 25px auto' }}>
             Innovation with a touch of Pink. We bridge the gap between creative visual artistry and complex technological execution.
           </p>
           <a href="#services" className="btn-primary">
@@ -45,7 +45,7 @@ const Home: React.FC = () => {
               <img
                 src="/images/LOGOPink Bunny.png"
                 alt="Brand Logo"
-                style={{ objectFit: 'contain', background: '#0a0a0c', padding: '10px' }}
+                style={{ objectFit: 'contain', background: '#0a0a0f', padding: '10px' }}
               />
               <div className="gallery-item-info">
                 <h3>Brand Identity</h3>

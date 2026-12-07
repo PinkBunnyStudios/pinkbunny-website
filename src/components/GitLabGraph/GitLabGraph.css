@@ -1,6 +1,6 @@
 .gitlab-card {
-    border: 1.5px solid rgba(255, 20, 147, 0.4);
-    background: #111116;
+    border: 1px solid #2a2a38;
+    background: #16161f;
     border-radius: 12px;
     padding: 16px;
     width: 100%;
@@ -32,9 +32,8 @@
 
 .graph-bar {
     width: 100%;
-    background: #00ffcc;
-    /* Bright synth/cyberpunk teal contrast */
-    box-shadow: 0 0 8px rgba(0, 255, 204, 0.6);
+    background: #e4007c;
+    box-shadow: 0 0 8px rgba(228, 0, 124, 0.55);
     border-radius: 2px;
     transition: height 0.5s ease;
 }

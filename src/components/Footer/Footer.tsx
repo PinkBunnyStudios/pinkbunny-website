@@ -37,10 +37,10 @@ export default function Footer({ copyrightName }: FooterProps) {
                 <p>
                     Copyright © {new Date().getFullYear()} {copyrightName}. All rights reserved.
                 </p>
-                <p style={{ fontSize: '0.8em', color: '#888888' }}>
+                <p style={{ fontSize: '0.8em', color: '#e2e4ec' }}>
                     Aesthetics and engineering coexisting harmoniously.
                 </p>
-                <div className="api-message" style={{ marginTop: '0.75rem', opacity: 0.9, fontSize: '0.85em', color: '#ff69b4' }}>
+                <div className="api-message" style={{ marginTop: '0.75rem', opacity: 0.9, fontSize: '0.85em', color: '#e4007c' }}>
                     {apiMessage}
                 </div>
             </div>

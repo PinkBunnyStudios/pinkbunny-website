@@ -6,9 +6,9 @@
 /* --- Base & Global Styles --- */
 body {
     margin: 0;
-    font-family: 'Arial', sans-serif; /* A clean, readable font */
-    background-color: #000000; /* Black background to match the logo */
-    color: #f0f0f0; /* Light text for contrast */
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    background-color: #0a0a0f;
+    color: #e2e4ec;
     line-height: 1.6;
     display: flex;
     flex-direction: column; /* Allows footer to stick to bottom if content is short */
@@ -25,22 +25,22 @@ body {
 
 /* --- Typography --- */
 h1, h2, h3, h4, h5, h6 {
-    font-family: 'Georgia', serif; /* A more distinct font for headings */
-    color: #FFFFFF; /* White for main headings to match logo text */
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    color: #FFFFFF;
     text-align: center;
     margin-bottom: 20px;
 }
 
 h1 {
     font-size: 3.5em; /* Large for main title */
-    color: #ff69b4; /* Pink for the main organization name */
+    color: #e4007c; /* Pink for the main organization name */
     text-transform: uppercase;
     letter-spacing: 2px;
 }
 
 h2 {
     font-size: 2.2em;
-    color: #ff69b4; /* Pink for section titles */
+    color: #e4007c; /* Pink for section titles */
 }
 
 p {
@@ -49,10 +49,10 @@ p {
 
 /* --- Header Section --- */
 .header {
-    background-color: #000000;
+    background-color: #0a0a0f;
     padding: 30px 0;
     text-align: center;
-    border-bottom: 2px solid #ff69b4; /* Pink accent line */
+    border-bottom: 2px solid #e4007c; /* Pink accent line */
 }
 
 .header .logo {
@@ -64,7 +64,7 @@ p {
 
 /* Navigation Bar */
 .navbar {
-    background-color: #1a1a1a; /* Slightly lighter black for nav */
+    background-color: #16161f; /* Slightly lighter black for nav */
     padding: 15px 0;
     text-align: center;
 }
@@ -80,7 +80,7 @@ p {
 
 .navbar a {
     text-decoration: none;
-    color: #ff69b4; /* Pink links */
+    color: #e4007c; /* Pink links */
     font-weight: bold;
     font-size: 1.1em;
     padding: 5px 10px;
@@ -90,7 +90,7 @@ p {
 .navbar a:hover,
 .navbar a.active {
     color: #FFFFFF; /* White on hover */
-    background-color: #ff69b4; /* Pink background on hover */
+    background-color: #e4007c; /* Pink background on hover */
     border-radius: 5px;
 }
 
@@ -101,34 +101,34 @@ p {
 }
 
 .section.intro {
-    background-color: #0d0d0d; /* Dark grey for a subtle section break */
+    background-color: #101018; /* Dark grey for a subtle section break */
 }
 
 .section.services,
 .section.portfolio {
-    background-color: #000000;
+    background-color: #0a0a0f;
 }
 
 .section.contact {
-    background-color: #0d0d0d;
+    background-color: #101018;
 }
 
 /* Call to Action Button */
 .btn-primary {
     display: inline-block;
-    background-color: #ff69b4;
-    color: #000000;
+    background-color: #e4007c;
+    color: #0a0a0f;
     padding: 12px 25px;
     text-decoration: none;
     border-radius: 30px;
     font-weight: bold;
     margin-top: 20px;
     transition: background-color 0.3s ease, transform 0.2s ease;
-    box-shadow: 0 4px 8px rgba(255, 105, 180, 0.3); /* Pink shadow */
+    box-shadow: 0 4px 8px rgba(228, 0, 124, 0.3); /* Pink shadow */
 }
 
 .btn-primary:hover {
-    background-color: #e04a99; /* Slightly darker pink on hover */
+    background-color: #ff2a9d; /* Slightly darker pink on hover */
     transform: translateY(-2px);
 }
 
@@ -141,8 +141,8 @@ p {
 }
 
 .gallery-item {
-    background-color: #1a1a1a;
-    border: 1px solid #333333;
+    background-color: #16161f;
+    border: 1px solid #2a2a38;
     border-radius: 8px;
     overflow: hidden;
     text-align: left;
@@ -162,23 +162,23 @@ p {
 
 .gallery-item-info h3 {
     margin-top: 0;
-    color: #ff69b4;
+    color: #e4007c;
     font-size: 1.3em;
 }
 
 .gallery-item-info p {
     font-size: 0.9em;
-    color: #cccccc;
+    color: #e2e4ec;
 }
 
 
 /* --- Footer Section --- */
 .footer {
-    background-color: #1a1a1a;
+    background-color: #16161f;
     color: #aaaaaa;
     text-align: center;
     padding: 30px 0;
-    border-top: 2px solid #ff69b4; /* Pink accent line */
+    border-top: 2px solid #e4007c; /* Pink accent line */
     margin-top: 40px;
 }
 
@@ -188,7 +188,7 @@ p {
 }
 
 .footer a {
-    color: #ff69b4;
+    color: #e4007c;
     text-decoration: none;
     transition: color 0.3s ease;
 }
