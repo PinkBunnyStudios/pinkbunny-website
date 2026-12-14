@@ -1,107 +1,30 @@
-.project-modal__backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  background-color: rgba(0, 0, 0, 0.82);
-  backdrop-filter: blur(4px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-.project-modal__dialog {
-  width: 100%;
-  max-width: 640px;
-  max-height: calc(100vh - 40px);
-  overflow-y: auto;
-  background-color: #16161f;
-  border: 1px solid #e4007c;
-  border-radius: 14px;
-  box-shadow: 0 0 36px rgba(228, 0, 124, 0.22);
-  padding: 28px;
-  box-sizing: border-box;
-  font-family: "JetBrains Mono", "Fira Code", monospace;
-  color: #e2e4ec;
-}
-
-.project-modal__header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 16px;
-}
-
-.project-modal__eyebrow {
-  display: inline-block;
-  font-family: "JetBrains Mono", "Fira Code", monospace;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #e4007c;
-  margin-bottom: 6px;
-}
-
-.project-modal__title {
-  font-family: "JetBrains Mono", "Fira Code", monospace;
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: #ffffff;
-  margin: 0;
-  text-align: left;
-  line-height: 1.25;
-}
-
-.project-modal__close {
-  min-width: 44px;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #1e1e2a;
-  border: 1px solid #2a2a38;
-  border-radius: 8px;
-  color: #ffffff;
-  font-size: 1.125rem;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition:
-    border-color 0.2s ease,
-    color 0.2s ease,
-    background-color 0.2s ease;
-}
-
-.project-modal__close:hover {
-  border-color: #e4007c;
-  color: #e4007c;
-  background-color: rgba(228, 0, 124, 0.1);
-}
-
-.project-modal__close:focus-visible {
-  outline: 2px solid #e4007c;
-  outline-offset: 2px;
+.project-modal__body {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  color: var(--color-text-secondary);
 }
 
 .project-modal__description {
-  font-size: 1rem;
+  font-size: 0.95rem;
   line-height: 1.6;
-  color: #e2e4ec;
-  margin: 0 0 24px 0;
+  color: var(--color-text-secondary);
+  margin: 0 0 20px 0;
 }
 
 .project-modal__section {
-  margin-bottom: 24px;
+  margin-bottom: 20px;
+}
+
+.project-modal__section:last-child {
+  margin-bottom: 0;
 }
 
 .project-modal__section-title {
-  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 0.8125rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #a3a3a3;
+  color: var(--color-text-muted);
   margin: 0 0 10px 0;
   text-align: left;
 }
@@ -115,16 +38,6 @@
   padding: 0;
 }
 
-.project-modal__tag {
-  font-family: "JetBrains Mono", "Fira Code", monospace;
-  font-size: 0.8125rem;
-  color: #e4007c;
-  background-color: rgba(228, 0, 124, 0.12);
-  border: 1px solid rgba(228, 0, 124, 0.4);
-  border-radius: 6px;
-  padding: 4px 10px;
-}
-
 .project-modal__highlights {
   margin: 0;
   padding-left: 20px;
@@ -134,76 +47,11 @@
 }
 
 .project-modal__highlight-item {
-  font-size: 0.9375rem;
+  font-size: 0.9rem;
   line-height: 1.55;
-  color: #e5e5e5;
+  color: var(--color-text-secondary);
 }
 
 .project-modal__highlight-item::marker {
-  color: #e4007c;
-}
-
-.project-modal__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding-top: 8px;
-  border-top: 1px solid #2a2a38;
-}
-
-.project-modal__link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 10px 18px;
-  border-radius: 8px;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease;
-}
-
-.project-modal__link--primary {
-  background-color: #e4007c;
-  color: #ffffff;
-  border: 1px solid #e4007c;
-}
-
-.project-modal__link--primary:hover {
-  background-color: #ff2a9d;
-  border-color: #ff2a9d;
-}
-
-.project-modal__link--secondary {
-  background-color: transparent;
-  color: #e4007c;
-  border: 1px solid #e4007c;
-}
-
-.project-modal__link--secondary:hover {
-  background-color: rgba(228, 0, 124, 0.12);
-}
-
-.project-modal__link:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 2px;
-}
-
-@media (max-width: 767px) {
-  .project-modal__dialog {
-    padding: 20px;
-  }
-
-  .project-modal__actions {
-    flex-direction: column;
-  }
-
-  .project-modal__link {
-    width: 100%;
-    box-sizing: border-box;
-  }
+  color: var(--color-primary);
 }

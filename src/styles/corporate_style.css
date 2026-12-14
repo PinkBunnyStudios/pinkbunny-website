@@ -3,16 +3,50 @@
  * Inspired by the logo's aesthetic.
  */
 
+:root {
+    --color-bg: #0a0a0f;
+    --color-surface: #16161f;
+    --color-elevated: #1e1e2a;
+    --color-border: #2a2a38;
+    --color-primary: #e4007c;
+    --color-primary-hover: #ff2a9d;
+    --color-secondary: #00e4c8;
+    --color-text-primary: #ffffff;
+    --color-text-secondary: #e2e4ec;
+    --color-text-muted: #9ca3af;
+    --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-secondary);
+}
+
 /* --- Base & Global Styles --- */
 body {
     margin: 0;
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-    background-color: var(--color-bg, #0a0a0f);
-    color: var(--color-text-primary, #e2e4ec);
+    background-color: var(--color-bg);
+    color: var(--color-text-secondary);
     line-height: 1.6;
     display: flex;
     flex-direction: column; /* Allows footer to stick to bottom if content is short */
     min-height: 100vh;
+}
+
+img[src$=".svg"] {
+    object-fit: contain;
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }
 
 /* A container to center main content and apply max-width */
@@ -28,7 +62,7 @@ body {
 /* --- Typography --- */
 h1, h2, h3, h4, h5, h6 {
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-    color: #FFFFFF;
+    color: var(--color-text-primary);
     text-align: center;
     margin-bottom: 20px;
 }
@@ -36,14 +70,14 @@ h1, h2, h3, h4, h5, h6 {
 h1 {
     font-family: "BWrath", "JetBrains Mono", monospace;
     font-size: 3.5em; /* Large for main title */
-    color: var(--color-primary, #e4007c); /* Pink for the main organization name */
+    color: var(--color-primary); /* Pink for the main organization name */
     text-transform: uppercase;
     letter-spacing: 2px;
 }
 
 h2 {
     font-size: 2.2em;
-    color: var(--color-primary, #e4007c); /* Pink for section titles */
+    color: var(--color-primary); /* Pink for section titles */
 }
 
 p {
@@ -52,10 +86,10 @@ p {
 
 /* --- Header Section --- */
 .header {
-    background-color: #0a0a0f;
+    background-color: var(--color-bg);
     padding: 12px 0 0 0;
     text-align: center;
-    border-bottom: 2px solid #e4007c; /* Pink accent line */
+    border-bottom: 2px solid var(--color-primary); /* Pink accent line */
 }
 
 .header .logo {
@@ -69,7 +103,7 @@ p {
 
 /* Navigation Bar */
 .navbar {
-    background-color: #16161f; /* Slightly lighter black for nav */
+    background-color: var(--color-surface); /* Slightly lighter black for nav */
     padding: 15px 0;
     text-align: center;
 }
@@ -85,18 +119,13 @@ p {
 
 .navbar a {
     text-decoration: none;
-    color: #e4007c; /* Pink links */
-    font-weight: bold;
-    font-size: 1.1em;
-    padding: 5px 10px;
-    transition: color 0.3s ease, background-color 0.3s ease;
-}
-
-.navbar a:hover,
-.navbar a.active {
-    color: #FFFFFF; /* White on hover */
-    background-color: #e4007c; /* Pink background on hover */
-    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0.45rem 1rem;
+    border-radius: 6px;
 }
 
 /* --- Main Content Sections --- */
@@ -112,23 +141,15 @@ p {
     background-color: transparent;
 }
 
-/* Call to Action Button */
+/* Call to Action Button (.pb-btn-surface aligned) */
 .btn-primary {
-    display: inline-block;
-    background-color: #e4007c;
-    color: #0a0a0f;
-    padding: 12px 25px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem 1.4rem;
     text-decoration: none;
-    border-radius: 30px;
-    font-weight: bold;
-    margin-top: 20px;
-    transition: background-color 0.3s ease, transform 0.2s ease;
-    box-shadow: 0 4px 8px rgba(228, 0, 124, 0.3); /* Pink shadow */
-}
-
-.btn-primary:hover {
-    background-color: #ff2a9d; /* Slightly darker pink on hover */
-    transform: translateY(-2px);
+    font-weight: 600;
+    border-radius: 6px;
 }
 
 /* --- Image & Media Styles (e.g., for portfolio items) --- */
@@ -140,17 +161,22 @@ p {
 }
 
 .gallery-item {
-    background-color: #16161f;
-    border: 1px solid #2a2a38;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
     border-radius: 8px;
     overflow: hidden;
     text-align: left;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
 }
 
+.gallery-item > :first-child {
+    max-height: clamp(110px, 14svh, 165px);
+}
+
 .gallery-item img {
     width: 100%;
     height: clamp(110px, 14svh, 165px);
+    object-fit: contain;
     display: block;
 }
 
@@ -160,23 +186,23 @@ p {
 
 .gallery-item-info h3 {
     margin-top: 0;
-    color: #e4007c;
+    color: var(--color-primary);
     font-size: 1.3em;
 }
 
 .gallery-item-info p {
     font-size: 0.9em;
-    color: #e2e4ec;
+    color: var(--color-text-secondary);
 }
 
 
 /* --- Footer Section --- */
 .footer {
-    background-color: #16161f;
-    color: #aaaaaa;
+    background-color: var(--color-surface);
+    color: var(--color-text-muted);
     text-align: center;
     padding: 12px 0;
-    border-top: 2px solid #e4007c; /* Pink accent line */
+    border-top: 2px solid var(--color-primary); /* Pink accent line */
     margin-top: 0;
 }
 
@@ -186,13 +212,13 @@ p {
 }
 
 .footer a {
-    color: #e4007c;
+    color: var(--color-primary);
     text-decoration: none;
     transition: color 0.3s ease;
 }
 
 .footer a:hover {
-    color: #FFFFFF;
+    color: var(--color-text-primary);
 }
 
 /* --- Responsive Adjustments --- */

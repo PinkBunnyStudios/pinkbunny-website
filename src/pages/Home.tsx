@@ -15,7 +15,7 @@ const Home: React.FC = () => {
           <p style={{ fontSize: '0.95rem', color: '#e2e4ec', maxWidth: '820px', margin: '0 auto 14px auto' }}>
             Innovation with a touch of Pink. We bridge the gap between creative visual artistry and complex technological execution.
           </p>
-          <a href="#services" className="btn-primary" style={{ marginTop: '4px', padding: '10px 22px' }}>
+          <a href="#services" className="btn-primary pb-btn-surface" style={{ marginTop: '4px' }}>
             EXPLORE SERVICES
           </a>
         </div>

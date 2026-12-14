@@ -55,7 +55,7 @@ export function ProjectsCarousel({
           type="button"
           onClick={goPrev}
           aria-label="Previous project"
-          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#2a2a38] bg-[#16161f] text-sm font-bold text-[#e2e4ec] transition hover:border-[#e4007c] hover:text-[#e4007c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e4007c]"
+          className="pb-btn-surface inline-flex h-9 w-9 items-center justify-center rounded-lg text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-secondary)]"
         >
           ←
         </button>
@@ -63,7 +63,7 @@ export function ProjectsCarousel({
           type="button"
           onClick={goNext}
           aria-label="Next project"
-          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#2a2a38] bg-[#16161f] text-sm font-bold text-[#e2e4ec] transition hover:border-[#e4007c] hover:text-[#e4007c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e4007c]"
+          className="pb-btn-surface inline-flex h-9 w-9 items-center justify-center rounded-lg text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-secondary)]"
         >
           →
         </button>
@@ -78,7 +78,7 @@ export function ProjectsCarousel({
         )}
       </div>
 
-      <div className="flex items-center justify-center gap-2 pt-1" role="tablist" aria-label="Project slides">
+      <div className="pb-carousel-dots pt-1" role="tablist" aria-label="Project slides">
         {projects.map((proj, idx) => {
           const isCurrent = idx === activeIndex;
           return (
@@ -89,9 +89,7 @@ export function ProjectsCarousel({
               aria-selected={isCurrent}
               aria-label={`Show project ${idx + 1}: ${proj.title}`}
               onClick={() => setActiveIndex(idx)}
-              className={`h-2.5 rounded-full transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e4007c] ${
-                isCurrent ? "w-6 bg-[#e4007c]" : "w-2.5 bg-[#2a2a38] hover:bg-[#555555]"
-              }`}
+              className={`pb-carousel-dot ${isCurrent ? "pb-carousel-dot--active" : ""}`}
             />
           );
         })}

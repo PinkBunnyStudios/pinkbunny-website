@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { ErrorPage404 } from '@pinkbunny/design-system'
+import { EmptyState, ErrorPage404 } from '@pinkbunny/design-system'
 import '@pinkbunny/design-system/styles.css'
 import Header from './components/Header/Header'
 import Footer from './components/Footer/Footer'
+import AnimatedGridBackground from './components/AnimatedGridBackground/AnimatedGridBackground'
 import Home from './pages/Home'
 import Portfolio from './pages/Portfolio'
 import Team from './pages/Team'
@@ -54,29 +55,47 @@ function App() {
 
   return (
     <div
-      className={`app-container flex flex-col bg-[#0a0a0f] min-h-svh ${
+      className={`app-container relative flex flex-col bg-[var(--color-bg)] min-h-svh ${
         isViewportLocked ? 'team-profile-app-locked' : ''
       }`}
     >
+      <AnimatedGridBackground />
+
       {/* Corporate Header component (hidden on TeamProfile) */}
       {!isProfileView && (
-        <Header
-          logoText="PinkBunnyStudios"
-          menuItems={['Home', 'Portfolio', 'The Team', 'Contact Us']}
-          onNavigate={handleNavigation}
-          activePage={currentPage}
-        />
+        <div className="relative z-10">
+          <Header
+            logoText="PinkBunnyStudios"
+            menuItems={['Home', 'Portfolio', 'The Team', 'Contact Us']}
+            onNavigate={handleNavigation}
+            activePage={currentPage}
+          />
+        </div>
       )}
 
       <main
-        className={`flex-1 min-h-0 min-w-0 ${
+        className={`relative z-10 flex-1 min-h-0 min-w-0 ${
           isViewportLocked ? 'team-profile-main-locked' : ''
         }`}
       >
         {currentPage === 'home' && <Home />}
         {currentPage === 'portfolio' && <Portfolio />}
         {currentPage === 'contact' && (
-          <section className="h-full min-h-[60svh] w-full bg-[#0a0a0f]" aria-label="Contact Us" />
+          <section
+            className="flex h-full min-h-[60svh] w-full items-center justify-center px-6 py-12"
+            aria-label="Contact Us"
+          >
+            <div className="w-full max-w-xl">
+              <EmptyState
+                title="Contact PinkBunnyStudios"
+                message="Ready to collaborate on web platforms, Web3 architecture, or AI tooling? Reach out to our engineering team."
+                actionLabel="Email Our Team"
+                onAction={() => {
+                  window.location.href = 'mailto:contact@pinkbunnystudios.com'
+                }}
+              />
+            </div>
+          </section>
         )}
         {currentPage === 'team' &&
           (selectedMember ? (
@@ -90,7 +109,11 @@ function App() {
       </main>
 
       {/* Global Corporate Footer component (hidden on TeamProfile) */}
-      {!isProfileView && <Footer copyrightName="PinkBunnyStudios" />}
+      {!isProfileView && (
+        <div className="relative z-10">
+          <Footer copyrightName="PinkBunnyStudios" />
+        </div>
+      )}
     </div>
   )
 }

@@ -37,7 +37,7 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
         <p className="project-card__description">{project.description}</p>
         <button
           type="button"
-          className="project-card__action"
+          className="project-card__action pb-btn-ghost rounded-md px-3 py-1.5"
           onClick={() => onSelect(project)}
           aria-label={`View project details for ${project.title}`}
         >

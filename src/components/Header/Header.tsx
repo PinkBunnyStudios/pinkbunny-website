@@ -38,7 +38,7 @@ export default function Header({ menuItems, activePage, onNavigate }: HeaderProp
                                         e.preventDefault();
                                         onNavigate(item);
                                     }}
-                                    className={isActive ? 'active' : ''}
+                                    className={isActive ? 'active pb-btn-surface' : 'pb-btn-ghost'}
                                 >
                                     {item.toUpperCase()}
                                 </a>

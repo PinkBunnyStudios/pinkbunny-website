@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@source "../../node_modules/@pinkbunny/design-system/dist-lib";
+@import "@pinkbunny/design-system/tokens.css";
 
 @font-face {
   font-family: "BWrath";

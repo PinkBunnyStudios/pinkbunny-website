@@ -8,13 +8,10 @@ describe('Team & TeamProfile', () => {
     render(<Team />)
 
     expect(screen.getByRole('heading', { name: 'The Team' })).toBeInTheDocument()
-
     expect(screen.getByRole('heading', { name: 'Alan Escudero' })).toBeInTheDocument()
     expect(screen.getByText('Technical Lead')).toBeInTheDocument()
-
     expect(screen.getByRole('heading', { name: 'Hector Balam' })).toBeInTheDocument()
     expect(screen.getByText('Frontend Sr')).toBeInTheDocument()
-
     expect(screen.getByRole('heading', { name: 'Sebastian Pineda' })).toBeInTheDocument()
     expect(screen.getByText('UX/UI')).toBeInTheDocument()
   })
@@ -46,7 +43,7 @@ describe('Team & TeamProfile', () => {
 
     expect(screen.getByRole('dialog')).toBeInTheDocument()
 
-    fireEvent.click(screen.getByRole('button', { name: 'Close project details' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Close modal' }))
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
 
     fireEvent.click(screen.getByRole('button', { name: /Back to The Team/i }))
@@ -92,16 +89,17 @@ describe('Team & TeamProfile', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
 
     // ContributionHeatmap focus/hover tooltip
-    const heatmapCells = document.querySelectorAll('.heatmap-card__cell')
+    const heatmapCells = screen.getAllByRole('button', { name: /contributions on/i })
     expect(heatmapCells.length).toBe(364)
     fireEvent.focus(heatmapCells[0])
-    expect(document.querySelector('.heatmap-card__tooltip')).toBeInTheDocument()
+    expect(screen.getByRole('status')).toHaveTextContent(/events on/i)
 
-    // LanguageDonut legend hover/focus readout
-    const legendButtons = document.querySelectorAll('.donut-card__legend-btn')
+    // LanguageDonut legend click readout
+    const donutRegion = screen.getByRole('region', { name: 'Language Split' })
+    const legendButtons = donutRegion.querySelectorAll('ul button')
     expect(legendButtons.length).toBeGreaterThan(1)
-    fireEvent.mouseEnter(legendButtons[1])
-    expect(document.querySelector('.donut-card__center-pct')).toBeInTheDocument()
+    fireEvent.click(legendButtons[1])
+    expect(donutRegion).toHaveTextContent('28%')
   })
 
   it('renders Alan Escudero verified photo, GitHub, CV Icon+Text link, swapped siders, and carousel controls', () => {
@@ -110,7 +108,6 @@ describe('Team & TeamProfile', () => {
 
     const avatar = screen.getByRole('img', { name: 'Alan Escudero portrait' })
     expect(avatar).toHaveAttribute('src', '/images/team/AlanEscudero.jpg')
-
     expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
       'href',
       'https://github.com/Genzan'
@@ -118,7 +115,6 @@ describe('Team & TeamProfile', () => {
     const cvLink = screen.getByRole('link', { name: 'Download CV' })
     expect(cvLink).toHaveAttribute('href', '/cv/CV_ALAN.pdf')
     expect(cvLink).toHaveClass('team-profile__contact-link')
-
     expect(screen.getByRole('link', { name: 'Email' })).toHaveAttribute(
       'href',
       'mailto:alan.escudero.caporal@gmail.com'

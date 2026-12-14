@@ -1,8 +1,8 @@
 .project-card {
   display: flex;
   flex-direction: column;
-  background-color: #16161f;
-  border: 1px solid #2a2a38;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 12px;
   padding: 12px;
   transition:
@@ -12,7 +12,7 @@
 }
 
 .project-card:hover {
-  border-color: #e4007c;
+  border-color: var(--color-primary);
   box-shadow: 0 0 20px rgba(228, 0, 124, 0.15);
   transform: translateY(-2px);
 }
@@ -29,8 +29,8 @@
       rgba(228, 0, 124, 0.16),
       transparent 60%
     ),
-    #1e1e2a;
-  border: 1px solid #2a2a38;
+    var(--color-elevated);
+  border: 1px solid var(--color-border);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -62,7 +62,7 @@
 .project-card__preview-title {
   font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: 0.75rem;
-  color: #e5e5e5;
+  color: var(--color-text-secondary);
   letter-spacing: 0.02em;
   white-space: nowrap;
   overflow: hidden;
@@ -78,7 +78,7 @@
 .project-card__preview-tag {
   font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: 0.6875rem;
-  color: #e4007c;
+  color: var(--color-primary);
   background-color: rgba(228, 0, 124, 0.12);
   border: 1px solid rgba(228, 0, 124, 0.3);
   border-radius: 4px;
@@ -95,7 +95,7 @@
   font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: 1.125rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--color-text-primary);
   margin: 0 0 8px 0;
   text-align: left;
   line-height: 1.3;
@@ -105,7 +105,7 @@
   font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: 0.875rem;
   line-height: 1.5;
-  color: #b3b3b3;
+  color: var(--color-text-muted);
   margin: 0 0 8px 0;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -123,7 +123,7 @@
   padding: 4px 2px;
   background: transparent;
   border: none;
-  color: #e4007c;
+  color: var(--color-primary);
   font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: 0.9375rem;
   font-weight: 600;
@@ -132,13 +132,13 @@
 }
 
 .project-card__action:hover {
-  color: #ff2a9d;
+  color: var(--color-primary-hover);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
 .project-card__action:focus-visible {
-  outline: 2px solid #e4007c;
+  outline: 2px solid var(--color-secondary);
   outline-offset: 3px;
   border-radius: 6px;
 }

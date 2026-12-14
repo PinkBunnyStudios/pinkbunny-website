@@ -1,6 +1,6 @@
 .team-profile {
-  background-color: #0a0a0f;
-  color: #e2e4ec;
+  background-color: transparent;
+  color: var(--color-text-secondary);
   padding: 32px 24px 80px;
   font-family: "JetBrains Mono", "Fira Code", monospace;
 }
@@ -28,8 +28,8 @@
 }
 
 .team-profile__sider-panel {
-  background-color: #16161f;
-  border: 1px solid #2a2a38;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 12px;
   padding: 20px;
 }
@@ -52,9 +52,9 @@
   min-height: 44px;
   padding: 8px 14px;
   border-radius: 8px;
-  background-color: #16161f;
-  border: 1px solid #2a2a38;
-  color: #e2e4ec;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
   font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: 0.9375rem;
   font-weight: 500;
@@ -65,12 +65,12 @@
 }
 
 .team-profile__back:hover {
-  border-color: #e4007c;
-  color: #e4007c;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
 }
 
 .team-profile__back:focus-visible {
-  outline: 2px solid #e4007c;
+  outline: 2px solid var(--color-secondary);
   outline-offset: 2px;
 }
 
@@ -122,7 +122,7 @@
   border-radius: 9999px;
   background-color: rgba(228, 0, 124, 0.12);
   border: 1px solid rgba(228, 0, 124, 0.4);
-  color: #e4007c;
+  color: var(--color-primary);
   font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: 0.875rem;
   font-weight: 600;
@@ -132,8 +132,8 @@
   width: 8px;
   height: 8px;
   border-radius: 9999px;
-  background-color: #e4007c;
-  box-shadow: 0 0 8px #e4007c;
+  background-color: var(--color-primary);
+  box-shadow: 0 0 8px var(--color-primary);
   animation: team-pulse 2s infinite ease-in-out;
 }
 
@@ -156,7 +156,7 @@
   letter-spacing: -0.02em;
   text-transform: none;
   line-height: 1.15;
-  color: #ffffff;
+  color: var(--color-text-primary);
   margin: 0;
   text-align: left;
 }
@@ -170,9 +170,9 @@
   width: clamp(84px, 12svh, 136px);
   height: clamp(84px, 12svh, 136px);
   border-radius: 9999px;
-  border: 2px solid #e4007c;
+  border: 2px solid var(--color-primary);
   box-shadow: 0 0 40px rgba(228, 0, 124, 0.25);
-  background-color: #16161f;
+  background-color: var(--color-surface);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -192,7 +192,7 @@
   font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: 3rem;
   font-weight: 800;
-  color: #e4007c;
+  color: var(--color-primary);
 }
 
 /* --- Sections --- */
@@ -205,7 +205,7 @@
   font-size: 1.25rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: #ffffff;
+  color: var(--color-text-primary);
   margin: 0 0 8px 0;
   text-align: left;
 }
@@ -291,7 +291,7 @@
   list-style: none;
   margin: 0;
   padding: 4px 0 4px 20px;
-  border-left: 1px solid #b0005e;
+  border-left: 1px solid var(--color-primary);
   display: flex;
   flex-direction: column;
   gap: 22px;
@@ -312,7 +312,7 @@
   width: 9px;
   height: 9px;
   border-radius: 9999px;
-  background-color: #e4007c;
+  background-color: var(--color-primary);
   box-shadow: 0 0 10px rgba(228, 0, 124, 0.5);
 }
 
@@ -320,18 +320,18 @@
   font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: 0.8125rem;
   font-weight: 600;
-  color: #e4007c;
+  color: var(--color-primary);
 }
 
 .team-profile__timeline-role {
   font-size: 1rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--color-text-primary);
 }
 
 .team-profile__timeline-company {
   font-size: 0.875rem;
-  color: #a3a3a3;
+  color: var(--color-text-muted);
 }
 
 .team-profile__credentials {
@@ -391,7 +391,7 @@
   padding: 6px 10px;
   margin-left: -10px;
   border-radius: 8px;
-  color: #ffffff;
+  color: var(--color-text-primary);
   text-decoration: none;
   font-size: 0.9375rem;
   font-weight: 500;
@@ -402,13 +402,13 @@
 }
 
 .team-profile__contact-link:hover {
-  color: #e4007c;
+  color: var(--color-primary);
   background-color: rgba(228, 0, 124, 0.08);
   transform: translateX(4px);
 }
 
 .team-profile__contact-link:focus-visible {
-  outline: 2px solid #e4007c;
+  outline: 2px solid var(--color-secondary);
   outline-offset: 2px;
 }
 
@@ -416,7 +416,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #e4007c;
+  color: var(--color-primary);
 }
 
 .team-profile__cv-btn {
@@ -427,10 +427,10 @@
   min-height: 44px;
   padding: 12px 20px;
   box-sizing: border-box;
-  border: 1px solid #e4007c;
+  border: 1px solid var(--color-primary);
   border-radius: 8px;
   background-color: transparent;
-  color: #e4007c;
+  color: var(--color-primary);
   font-family: "JetBrains Mono", "Fira Code", monospace;
   font-size: 0.9375rem;
   font-weight: 600;
@@ -441,19 +441,19 @@
 }
 
 .team-profile__cv-btn:hover {
-  background-color: #e4007c;
-  color: #0a0a0f;
+  background-color: var(--color-primary);
+  color: var(--color-bg);
 }
 
 .team-profile__cv-btn:focus-visible {
-  outline: 2px solid #ffffff;
+  outline: 2px solid var(--color-secondary);
   outline-offset: 2px;
 }
 
 .team-profile__tagline {
   margin: 14px 0 0 0;
   font-size: 0.875rem;
-  color: #999999;
+  color: var(--color-text-muted);
   text-align: center;
 }
 
