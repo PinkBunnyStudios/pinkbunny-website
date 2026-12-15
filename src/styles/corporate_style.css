@@ -20,10 +20,10 @@
 /* --- Base & Global Styles --- */
 body {
     margin: 0;
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-family: var(--font-sans);
     background-color: var(--color-bg);
     color: var(--color-text-secondary);
-    line-height: 1.6;
+    line-height: var(--leading-normal, 1.5);
     display: flex;
     flex-direction: column; /* Allows footer to stick to bottom if content is short */
     min-height: 100vh;
@@ -61,18 +61,23 @@ img[src$=".svg"] {
 
 /* --- Typography --- */
 h1, h2, h3, h4, h5, h6 {
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-family: var(--font-sans);
     color: var(--color-text-primary);
     text-align: center;
     margin-bottom: 20px;
 }
 
 h1 {
-    font-family: "BWrath", "JetBrains Mono", monospace;
+    font-family: var(--font-title);
     font-size: 3.5em; /* Large for main title */
     color: var(--color-primary); /* Pink for the main organization name */
     text-transform: uppercase;
     letter-spacing: 2px;
+}
+
+.pb-404__svg-code,
+.pb-404__svg-title {
+    font-family: var(--font-title);
 }
 
 h2 {
@@ -118,6 +123,7 @@ p {
 }
 
 .navbar a {
+    font-family: var(--font-mono);
     text-decoration: none;
     display: inline-flex;
     align-items: center;

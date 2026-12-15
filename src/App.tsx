@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import React, { useState } from 'react'
 import { EmptyState, ErrorPage404 } from '@pinkbunny/design-system'
 import '@pinkbunny/design-system/styles.css'
 import Header from './components/Header/Header'
@@ -11,22 +11,105 @@ import TeamProfile from './pages/TeamProfile'
 import { getTeamMemberBySlug } from './data/team'
 import './styles/corporate_style.css'
 
+type PageKey = 'home' | 'portfolio' | 'team' | 'contact'
+
+interface RouteState {
+  page: PageKey
+  memberSlug: string | null
+  isNotFound: boolean
+}
+
+const PAGE_PATHS: Record<PageKey, string> = {
+  home: '/',
+  portfolio: '/portfolio',
+  team: '/team',
+  contact: '/contact',
+}
+
+const PAGE_TITLES: Record<PageKey, string> = {
+  home: 'PinkBunnyStudios | Home',
+  portfolio: 'PinkBunnyStudios | Portfolio',
+  team: 'PinkBunnyStudios | The Team',
+  contact: 'PinkBunnyStudios | Contact Us',
+}
+
+function parseRoute(pathname: string): RouteState {
+  const normalized = pathname.replace(/\/+$/, '') || '/'
+
+  if (normalized === '/' || normalized === '/index.html') {
+    return { page: 'home', memberSlug: null, isNotFound: false }
+  }
+  if (normalized === '/portfolio') {
+    return { page: 'portfolio', memberSlug: null, isNotFound: false }
+  }
+  if (normalized === '/contact') {
+    return { page: 'contact', memberSlug: null, isNotFound: false }
+  }
+  if (normalized === '/team') {
+    return { page: 'team', memberSlug: null, isNotFound: false }
+  }
+  if (normalized.startsWith('/team/')) {
+    const slug = decodeURIComponent(normalized.slice('/team/'.length))
+    const member = getTeamMemberBySlug(slug)
+    if (member) {
+      return { page: 'team', memberSlug: member.slug, isNotFound: false }
+    }
+  }
+
+  return { page: 'home', memberSlug: null, isNotFound: true }
+}
+
 function App() {
-  const [currentPage, setCurrentPage] = useState<'home' | 'portfolio' | 'team' | 'contact'>('home')
-  const [selectedMemberSlug, setSelectedMemberSlug] = useState<string | null>(null)
-  const [isNotFound, setIsNotFound] = useState(() => {
-    if (typeof window === 'undefined') return false
-    return !['/', '/index.html'].includes(window.location.pathname)
-  })
+  const initialRoute =
+    typeof window === 'undefined'
+      ? { page: 'home' as PageKey, memberSlug: null, isNotFound: false }
+      : parseRoute(window.location.pathname)
+
+  const [currentPage, setCurrentPage] = useState<PageKey>(initialRoute.page)
+  const [selectedMemberSlug, setSelectedMemberSlug] = useState<string | null>(
+    initialRoute.memberSlug,
+  )
+  const [isNotFound, setIsNotFound] = useState(initialRoute.isNotFound)
+
+  React.useEffect(() => {
+    const handlePopState = () => {
+      const next = parseRoute(window.location.pathname)
+      setCurrentPage(next.page)
+      setSelectedMemberSlug(next.memberSlug)
+      setIsNotFound(next.isNotFound)
+    }
+
+    window.addEventListener('popstate', handlePopState)
+    return () => window.removeEventListener('popstate', handlePopState)
+  }, [])
+
+  React.useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.title = isNotFound
+        ? 'PinkBunnyStudios | 404'
+        : PAGE_TITLES[currentPage]
+    }
+  }, [currentPage, isNotFound])
+
+  const navigateTo = (page: PageKey, memberSlug: string | null = null) => {
+    const targetPath =
+      page === 'team' && memberSlug
+        ? `/team/${encodeURIComponent(memberSlug)}`
+        : PAGE_PATHS[page]
+    if (typeof window !== 'undefined' && window.location.pathname !== targetPath) {
+      window.history.pushState(null, '', targetPath)
+    }
+    setIsNotFound(false)
+    setCurrentPage(page)
+    setSelectedMemberSlug(memberSlug)
+  }
 
   if (isNotFound) {
     return (
       <ErrorPage404
         actionLabel="Return Home"
         onAction={() => {
-          window.history.replaceState(null, '', '/')
-          setIsNotFound(false)
-          setCurrentPage('home')
+          navigateTo('home')
         }}
       />
     )
@@ -34,15 +117,14 @@ function App() {
 
   const handleNavigation = (item: string) => {
     const normalized = item.toLowerCase()
-    setSelectedMemberSlug(null)
     if (normalized === 'portfolio') {
-      setCurrentPage('portfolio')
+      navigateTo('portfolio')
     } else if (normalized === 'the team' || normalized === 'team') {
-      setCurrentPage('team')
+      navigateTo('team')
     } else if (normalized === 'contact us' || normalized === 'contact') {
-      setCurrentPage('contact')
+      navigateTo('contact')
     } else {
-      setCurrentPage('home')
+      navigateTo('home')
     }
   }
 
@@ -101,10 +183,10 @@ function App() {
           (selectedMember ? (
             <TeamProfile
               member={selectedMember}
-              onBack={() => setSelectedMemberSlug(null)}
+              onBack={() => navigateTo('team')}
             />
           ) : (
-            <Team onSelectMember={setSelectedMemberSlug} />
+            <Team onSelectMember={(slug) => navigateTo('team', slug)} />
           ))}
       </main>
 

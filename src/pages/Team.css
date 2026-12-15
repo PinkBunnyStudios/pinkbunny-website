@@ -2,7 +2,7 @@
   background-color: transparent;
   color: #e2e4ec;
   padding: 64px 24px 80px;
-  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-family: var(--font-sans);
 }
 
 .team-page__container {
@@ -24,7 +24,7 @@
   background-color: rgba(228, 0, 124, 0.12);
   border: 1px solid rgba(228, 0, 124, 0.4);
   color: #e4007c;
-  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -32,7 +32,7 @@
 }
 
 .team-page__title {
-  font-family: "BWrath", "JetBrains Mono", monospace;
+  font-family: var(--font-title);
   font-size: 3rem;
   font-weight: 800;
   letter-spacing: -0.02em;

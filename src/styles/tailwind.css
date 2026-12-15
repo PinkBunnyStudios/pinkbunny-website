@@ -2,12 +2,6 @@
 @source "../../node_modules/@pinkbunny/design-system/dist-lib";
 @import "@pinkbunny/design-system/tokens.css";
 
-@font-face {
-  font-family: "BWrath";
-  src: url("/fonts/b_wrath.ttf") format("truetype");
-  font-display: swap;
-}
-
 @theme {
   --color-pb-black: #0a0a0f;
   --color-pb-section: #101018;
@@ -20,7 +14,7 @@
   --color-pb-cyan: #00e4c8;
   --color-pb-text: #ffffff;
   --color-pb-muted: #e2e4ec;
-  --font-sans: "JetBrains Mono", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: Inter, system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --font-title: "BWrath", "JetBrains Mono", monospace;
+  --font-title: "JetBrains Mono", ui-monospace, monospace;
 }

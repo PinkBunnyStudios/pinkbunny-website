@@ -29,9 +29,9 @@ const PROJECTS = [
 
 const Portfolio: React.FC = () => {
   return (
-    <section className="flex w-full flex-col justify-center bg-transparent px-6 py-6 font-mono xl:h-full xl:overflow-hidden">
+    <section className="flex w-full flex-col justify-center bg-transparent px-6 py-6 font-sans xl:h-full xl:overflow-hidden">
       <div className="flex w-full flex-col gap-5">
-        <h2 className="m-0 text-center font-[BWrath,'JetBrains_Mono',monospace] text-2xl font-extrabold tracking-tight text-[#e4007c] md:text-3xl">
+        <h2 className="m-0 text-center font-title text-2xl font-extrabold tracking-tight text-[#e4007c] md:text-3xl">
           Projects Portfolio
         </h2>
 
@@ -63,7 +63,7 @@ const Portfolio: React.FC = () => {
                   {proj.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded bg-[#e4007c] px-2 py-0.5 text-xs font-bold text-white"
+                      className="rounded bg-[#e4007c] px-2 py-0.5 font-mono text-xs font-bold text-white"
                     >
                       {tag}
                     </span>

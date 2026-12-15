@@ -2,7 +2,7 @@
   background-color: transparent;
   color: var(--color-text-secondary);
   padding: 32px 24px 80px;
-  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-family: var(--font-sans);
 }
 
 .team-profile__container {
@@ -150,7 +150,7 @@
 }
 
 .team-profile__headline {
-  font-family: "BWrath", "JetBrains Mono", monospace;
+  font-family: var(--font-title);
   font-size: clamp(1.25rem, min(2vw, 3svh), 2.05rem);
   font-weight: 800;
   letter-spacing: -0.02em;

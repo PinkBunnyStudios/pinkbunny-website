@@ -23,10 +23,27 @@ describe('Home Component', () => {
   })
 
   it('renders Contact Us EmptyState with CTA when navigating to contact', () => {
+    window.history.pushState({}, '', '/')
     render(<App />)
     fireEvent.click(screen.getByRole('link', { name: /CONTACT US/i }))
+    expect(window.location.pathname).toBe('/contact')
     expect(screen.getByRole('region', { name: 'Contact Us' })).toBeInTheDocument()
     expect(screen.getByText('Contact PinkBunnyStudios')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Email Our Team' })).toBeInTheDocument()
+    window.history.pushState({}, '', '/')
+  })
+
+  it('renders Portfolio directly when loading /portfolio', () => {
+    window.history.pushState({}, '', '/portfolio')
+    render(<App />)
+    expect(screen.getByRole('heading', { name: /Projects Portfolio/i })).toBeInTheDocument()
+    window.history.pushState({}, '', '/')
+  })
+
+  it('renders The Team directly when loading /team', () => {
+    window.history.pushState({}, '', '/team')
+    render(<App />)
+    expect(screen.getByRole('heading', { name: /The Team/i })).toBeInTheDocument()
+    window.history.pushState({}, '', '/')
   })
 })

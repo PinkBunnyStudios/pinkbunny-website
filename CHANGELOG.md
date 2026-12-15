@@ -1,0 +1,24 @@
+# Changelog
+
+All notable changes to `pinkbunny-website` will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.2.0] - 2026-12-14
+
+### Added
+
+- Animated grid background (`AnimatedGridBackground`) with seamless upward loop and violet-magenta horizon glow.
+- Client-side SPA URL routing (`/`, `/portfolio`, `/team`, `/team/<slug>`, `/contact`, and `404` fallback) with `pushState` and `popstate` support.
+- Design-system `HorizontalNav` header bar (`AnimatedNavHorizontal` layout with sliding radial glow and active bottom indicator).
+
+### Changed
+
+- Aligned typography to Design System tokens (`Inter` body, `JetBrains Mono` display/mono), removing `BWrath`.
+- Corrected package version from `1.0.0` (which should have been `0.1.0`) to `0.2.0`.
+
+## [0.1.0] - 2026-12-13
+
+### Added
+
+- Initial corporate website release with Home, Portfolio, and The Team views.

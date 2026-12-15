@@ -57,7 +57,7 @@ describe('Team & TeamProfile', () => {
     try {
       render(<App />)
 
-      const teamNavLink = screen.getByRole('link', { name: 'THE TEAM' })
+      const teamNavLink = screen.getByRole('link', { name: /the team/i })
       fireEvent.click(teamNavLink)
 
       expect(teamNavLink).toHaveClass('active')
@@ -72,7 +72,7 @@ describe('Team & TeamProfile', () => {
 
       fireEvent.click(screen.getByRole('button', { name: /Back to The Team/i }))
       expect(screen.getByRole('heading', { name: 'The Team' })).toBeInTheDocument()
-      expect(screen.getByRole('link', { name: 'THE TEAM' })).toBeInTheDocument()
+      expect(screen.getByRole('link', { name: /the team/i })).toBeInTheDocument()
     } finally {
       fetchSpy.mockRestore()
     }
