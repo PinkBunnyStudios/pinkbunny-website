@@ -80,6 +80,11 @@ h1 {
     font-family: var(--font-title);
 }
 
+/* Neutralize Tailwind v4 pb-404 utility (padding-bottom: calc(var(--spacing) * 404)) */
+.pb-404 {
+    padding: 0;
+}
+
 h2 {
     font-size: 2.2em;
     color: var(--color-primary); /* Pink for section titles */
