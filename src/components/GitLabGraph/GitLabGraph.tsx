@@ -1,4 +1,4 @@
-import React from 'react';
+import { BasicCard } from '@pinkbunny/design-system';
 import './GitLabGraph.css';
 
 interface GitLabGraphProps {
@@ -10,11 +10,14 @@ export default function GitLabGraph({ title, dataPoints }: GitLabGraphProps) {
     const maxVal = Math.max(...dataPoints, 1);
 
     return (
-        <div className="gitlab-card">
-            <div className="gitlab-header">
-                <span>{title}</span>
-                <span className="gitlab-sub">GitLab/GitHub</span>
-            </div>
+        <BasicCard
+            title={
+                <div className="flex w-full items-center justify-between">
+                    <span>{title}</span>
+                    <span className="gitlab-sub">GitLab/GitHub</span>
+                </div>
+            }
+        >
             <div className="graph-container">
                 {dataPoints.map((val, idx) => (
                     <div key={idx} className="graph-bar-wrapper">
@@ -26,6 +29,6 @@ export default function GitLabGraph({ title, dataPoints }: GitLabGraphProps) {
                     </div>
                 ))}
             </div>
-        </div>
+        </BasicCard>
     );
 }

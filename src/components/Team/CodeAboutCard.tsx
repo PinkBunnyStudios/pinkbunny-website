@@ -1,3 +1,4 @@
+import { BasicCard } from "@pinkbunny/design-system";
 import type { AboutCode } from "../../data/team";
 
 export interface CodeAboutCardProps {
@@ -17,23 +18,20 @@ export function CodeAboutCard({ about }: CodeAboutCardProps) {
   ];
 
   return (
-    <div className="rounded-xl border border-[#2a2a38] bg-[#16161f] p-3.5">
-      <h3 className="m-0 mb-2.5 border-b border-[#2a2a38] pb-1.5 text-left font-mono text-base font-bold text-white">
-        About
-      </h3>
+    <BasicCard title="About" className="text-left">
       <dl className="m-0 flex flex-col gap-2">
         {entries.map((item) => (
           <div key={item.label} className="flex flex-col gap-0.5">
-            <dt className="font-mono text-xs font-semibold text-[#e4007c]">
+            <dt className="font-mono text-xs font-semibold text-[var(--color-primary)]">
               {item.label}
             </dt>
-            <dd className="m-0 text-sm leading-snug text-[#e2e4ec]">
+            <dd className="m-0 text-sm leading-snug text-[var(--color-text-secondary)]">
               {item.value}
             </dd>
           </div>
         ))}
       </dl>
-    </div>
+    </BasicCard>
   );
 }
 

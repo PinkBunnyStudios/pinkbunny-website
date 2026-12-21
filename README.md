@@ -136,17 +136,17 @@ When submitting a pull request:
   --color-primary: #ff006e;
   --color-primary-dark: #e60063;
   --color-primary-light: #ff4da6;
-  
+
   /* Secondary Colors */
   --color-secondary: #2a9d8f;
   --color-secondary-dark: #227f75;
   --color-secondary-light: #38b8a6;
-  
+
   /* Accent Colors */
   --color-accent-purple: #a855f7;
   --color-accent-orange: #f59e0b;
   --color-accent-teal: #14b8a6;
-  
+
   /* Neutral Colors */
   --color-text-primary: #1a1a2e;
   --color-text-secondary: #4a5568;
@@ -237,3 +237,37 @@ The website is designed with internationalization (i18n) in mind. All user-facin
    ```
 
 4. Update the language switcher component to include the
+
+## ✍️ Authors
+
+Research and Development by the Pinkbunny Studios team:
+
+<table align="center">
+  <tr>
+    <td align="center" valign="top">
+      <a href="https://github.com/Genzan">
+        <img
+          src="https://avatars.githubusercontent.com/u/58860247?v=4"
+          width="100px; "
+          alt="Alan Escudero"
+        />
+        <br />
+        <sub><b>Alan Enrique Escudero Caporal</b></sub>
+      </a>
+      <br />
+      <sub>Tech Lead</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🕑 Changelog
+
+All notable changes are tracked in [CHANGELOG.md](CHANGELOG.md).
+
+<p align="center">
+  <small>Copyright © 2026 — All rights reserved. Pinkbunny Studios.</small>
+</p>
+
+<p align="center"><img src="/images/BANNERPink_Bunny.jpg" alt="Pink Bunny Studios Banner"></p>

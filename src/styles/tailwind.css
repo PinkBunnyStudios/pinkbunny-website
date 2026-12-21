@@ -1,6 +1,30 @@
 @import "tailwindcss";
-@source "../../node_modules/@pinkbunny/design-system/dist-lib";
-@import "@pinkbunny/design-system/tokens.css";
+@source "../../node_modules/@pinkbunny/design-system/temp/dist_lib";
+
+@theme inline {
+  --color-bg: var(--color-bg);
+  --color-bg-alt: var(--color-bg-alt);
+  --color-surface: var(--color-surface);
+  --color-elevated: var(--color-elevated);
+  --color-border: var(--color-border);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-deep: var(--color-primary-deep);
+  --color-on-primary: var(--color-on-primary);
+  --color-secondary: var(--color-secondary);
+  --color-cobalt: var(--color-cobalt);
+  --color-violet: var(--color-violet);
+  --color-on-secondary: var(--color-on-secondary);
+  --color-status-success: var(--color-status-success);
+  --color-status-warning: var(--color-status-warning);
+  --color-status-error: var(--color-status-error);
+  --color-status-info: var(--color-status-info);
+  --shadow-glow-pink: 0 0 20px rgba(228, 0, 124, 0.25);
+  --shadow-glow-cyan: 0 0 20px rgba(0, 228, 200, 0.25);
+}
 
 @theme {
   --color-pb-black: #0a0a0f;

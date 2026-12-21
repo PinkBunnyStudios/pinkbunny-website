@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { Image } from '@pinkbunny/design-system';
 import './Footer.css';
 
 interface FooterProps {
@@ -29,10 +30,13 @@ export default function Footer({ copyrightName }: FooterProps) {
     return (
         <footer className="footer">
             <div className="container">
-                <img
+                <Image
                     src="/images/LOGOPink_Bunny.svg"
                     alt="Pink Bunny Studios"
-                    style={{ height: '48px', margin: '0 auto 15px auto', display: 'block' }}
+                    fit="contain"
+                    rounded="none"
+                    bordered={false}
+                    className="mx-auto mb-4 h-12 w-auto"
                 />
                 <p>
                     Copyright © {new Date().getFullYear()} {copyrightName}. All rights reserved.

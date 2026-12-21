@@ -1,7 +1,7 @@
 {
   "name": "pinkbunny-website",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.3.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@pinkbunny/design-system": "file:vendor/pinkbunny-design-system.tgz",
+    "lucide-react": "^0.475.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

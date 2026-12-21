@@ -25,7 +25,7 @@ describe('Home Component', () => {
   it('renders Contact Us EmptyState with CTA when navigating to contact', () => {
     window.history.pushState({}, '', '/')
     render(<App />)
-    fireEvent.click(screen.getByRole('link', { name: /CONTACT US/i }))
+    fireEvent.click(screen.getByRole('button', { name: /CONTACT US/i }))
     expect(window.location.pathname).toBe('/contact')
     expect(screen.getByRole('region', { name: 'Contact Us' })).toBeInTheDocument()
     expect(screen.getByText('Contact PinkBunnyStudios')).toBeInTheDocument()

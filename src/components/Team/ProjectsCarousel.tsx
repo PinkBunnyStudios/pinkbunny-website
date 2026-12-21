@@ -1,6 +1,9 @@
-import { useState, type KeyboardEvent } from "react";
+import { useMemo } from "react";
+import {
+  ProjectsCarousel as DsProjectsCarousel,
+  type CarouselItem,
+} from "@pinkbunny/design-system";
 import type { ProjectItem } from "../../data/team";
-import { ProjectCard } from "./ProjectCard";
 
 export interface ProjectsCarouselProps {
   projects: ProjectItem[];
@@ -8,93 +11,38 @@ export interface ProjectsCarouselProps {
 }
 
 /**
- * Interactive carousel displaying featured projects with keyboard and dot controls.
+ * Interactive carousel displaying featured projects via @pinkbunny/design-system.
  */
 export function ProjectsCarousel({
   projects,
   onSelectProject,
 }: ProjectsCarouselProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const total = projects.length;
+  const carouselProjects = useMemo<CarouselItem[]>(
+    () =>
+      projects.map((proj) => ({
+        id: proj.id,
+        title: proj.title,
+        summary: proj.description,
+        tags: proj.techStack.slice(0, 3),
+      })),
+    [projects],
+  );
 
-  if (total === 0) {
+  if (projects.length === 0) {
     return null;
   }
 
-  const goPrev = () => {
-    setActiveIndex((prev) => (prev - 1 + total) % total);
-  };
-
-  const goNext = () => {
-    setActiveIndex((prev) => (prev + 1) % total);
-  };
-
-  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      goPrev();
-    } else if (event.key === "ArrowRight") {
-      event.preventDefault();
-      goNext();
-    }
-  };
-
-  const primaryProject = projects[activeIndex];
-  const secondaryProject = total > 1 ? projects[(activeIndex + 1) % total] : null;
-
   return (
-    <div
-      className="flex flex-col gap-3"
-      role="region"
-      aria-roledescription="carousel"
-      aria-label="Featured Projects Carousel"
-      onKeyDown={handleKeyDown}
-    >
-      <div className="flex items-center justify-end gap-2">
-        <button
-          type="button"
-          onClick={goPrev}
-          aria-label="Previous project"
-          className="pb-btn-surface inline-flex h-9 w-9 items-center justify-center rounded-lg text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-secondary)]"
-        >
-          ←
-        </button>
-        <button
-          type="button"
-          onClick={goNext}
-          aria-label="Next project"
-          className="pb-btn-surface inline-flex h-9 w-9 items-center justify-center rounded-lg text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-secondary)]"
-        >
-          →
-        </button>
-      </div>
-
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <ProjectCard project={primaryProject} onSelect={onSelectProject} />
-        {secondaryProject && (
-          <div className="hidden md:block">
-            <ProjectCard project={secondaryProject} onSelect={onSelectProject} />
-          </div>
-        )}
-      </div>
-
-      <div className="pb-carousel-dots pt-1" role="tablist" aria-label="Project slides">
-        {projects.map((proj, idx) => {
-          const isCurrent = idx === activeIndex;
-          return (
-            <button
-              key={proj.id}
-              type="button"
-              role="tab"
-              aria-selected={isCurrent}
-              aria-label={`Show project ${idx + 1}: ${proj.title}`}
-              onClick={() => setActiveIndex(idx)}
-              className={`pb-carousel-dot ${isCurrent ? "pb-carousel-dot--active" : ""}`}
-            />
-          );
-        })}
-      </div>
-    </div>
+    <DsProjectsCarousel
+      projects={carouselProjects}
+      actionLabel="View Project"
+      onSelectProject={(item) => {
+        const matched = projects.find((proj) => proj.id === item.id);
+        if (matched) {
+          onSelectProject(matched);
+        }
+      }}
+    />
   );
 }
 

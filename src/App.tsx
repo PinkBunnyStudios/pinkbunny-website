@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import { EmptyState, ErrorPage404 } from '@pinkbunny/design-system'
-import '@pinkbunny/design-system/styles.css'
 import Header from './components/Header/Header'
 import Footer from './components/Footer/Footer'
 import AnimatedGridBackground from './components/AnimatedGridBackground/AnimatedGridBackground'

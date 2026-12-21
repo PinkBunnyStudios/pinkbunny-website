@@ -4,6 +4,23 @@ All notable changes to `pinkbunny-website` will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.1] - 2026-12-21
+
+### Changed
+
+- Upgraded `@pinkbunny/design-system` to `0.3.0` (`vendor/pinkbunny-design-system.tgz`) with `lucide-react@^0.475.0`.
+- Wrapped root application in `I18nProvider` (`defaultLocale="en"`) and `ThemeProvider` (`defaultTheme="dark"`), importing `@pinkbunny/design-system/styles.css` in `src/main.tsx`.
+- Migrated all UI elements (`Header`, `Footer`, `Home`, `GitLabGraph`, `Portfolio`, `Team`, `TeamProfile`, and `components/Team/*`) to `@pinkbunny/design-system` `v0.3.0` components (`Navbar`, `Banner`, `BasicCard`, `Card`, `Image`, `Badge`, `Button`, `ProfileCard`, `Avatar`, `Timeline`, `ProjectsCarousel`, `ContributionHeatmap`, `DonutChart`, `Modal`, `EmptyState`, `ErrorPage404`).
+
+### Fixed
+
+- Registered semantic `--color-*` and `--shadow-glow-*` tokens in `@theme inline` inside `src/styles/tailwind.css` so Tailwind v4 generates `.bg-surface`, `.text-primary`, `.border-primary`, `.border-border`, and `.shadow-glow-pink`.
+- Aligned `ProfileCard` and `BasicCard` borders to default `border-border` (`#2a2a38`) frames.
+
+### Removed
+
+- Legacy custom components `HorizontalNav`, `ImageCard`, `TextCard`, and `ProjectCard`.
+
 ## [0.3.0] - 2026-12-16
 
 ### Added

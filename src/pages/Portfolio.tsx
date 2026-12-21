@@ -1,4 +1,5 @@
 import React from "react";
+import { Badge, Card, Image } from "@pinkbunny/design-system";
 
 const PROJECTS = [
   {
@@ -31,47 +32,49 @@ const Portfolio: React.FC = () => {
   return (
     <section className="flex w-full flex-col justify-center bg-transparent px-6 py-6 font-sans xl:h-full xl:overflow-hidden">
       <div className="flex w-full flex-col gap-5">
-        <h2 className="m-0 text-center font-title text-2xl font-extrabold tracking-tight text-[#e4007c] md:text-3xl">
+        <h2 className="m-0 text-center font-title text-2xl font-extrabold tracking-tight text-[var(--color-primary)] md:text-3xl">
           Projects Portfolio
         </h2>
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
-          {PROJECTS.map((proj) => (
-            <article
-              key={proj.title}
-              className="flex flex-col overflow-hidden rounded-xl border border-[#2a2a38] bg-[#16161f] transition hover:border-[#e4007c] hover:shadow-[0_0_20px_rgba(228,0,124,0.15)]"
-            >
-              <img
-                src={proj.img}
-                alt={proj.title}
-                className={`h-40 w-full ${
-                  proj.img.endsWith(".png") || proj.img.endsWith(".svg")
-                    ? "bg-[#0a0a0f] object-contain p-3"
-                    : "object-cover"
-                }`}
-              />
-              <div className="flex flex-1 flex-col justify-between gap-3 p-4 text-left">
-                <div>
-                  <h3 className="m-0 mb-1.5 text-base font-bold text-[#e4007c]">
-                    {proj.title}
-                  </h3>
-                  <p className="m-0 text-sm leading-snug text-[#e2e4ec]">
-                    {proj.desc}
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {proj.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded bg-[#e4007c] px-2 py-0.5 font-mono text-xs font-bold text-white"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </article>
-          ))}
+          {PROJECTS.map((proj) => {
+            const isVector =
+              proj.img.endsWith(".png") || proj.img.endsWith(".svg");
+            return (
+              <Card
+                key={proj.title}
+                variant="interactive"
+                header={
+                  <Image
+                    src={proj.img}
+                    alt={proj.title}
+                    aspectRatio="16/9"
+                    fit={isVector ? "contain" : "cover"}
+                    rounded="md"
+                    bordered={false}
+                    className={isVector ? "bg-[var(--color-bg)] p-3" : ""}
+                  />
+                }
+                footer={
+                  <div className="flex flex-wrap gap-2">
+                    {proj.tags.map((tag) => (
+                      <Badge key={tag} variant="pink" size="sm">
+                        {tag}
+                      </Badge>
+                    ))}
+                  </div>
+                }
+                className="text-left"
+              >
+                <h3 className="m-0 mb-1.5 text-base font-bold text-[var(--color-primary)]">
+                  {proj.title}
+                </h3>
+                <p className="m-0 text-sm leading-snug text-[var(--color-text-secondary)]">
+                  {proj.desc}
+                </p>
+              </Card>
+            );
+          })}
         </div>
       </div>
     </section>

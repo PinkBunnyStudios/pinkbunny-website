@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { Avatar, Badge, Button } from "@pinkbunny/design-system";
+import { ArrowLeft } from "lucide-react";
 import {
   TEAM_MEMBERS,
   getTeamMemberBySlug,
@@ -38,7 +40,6 @@ export function TeamProfile({ member, slug, onBack }: TeamProfileProps) {
     member ?? (slug ? getTeamMemberBySlug(slug) : undefined) ?? TEAM_MEMBERS[0];
 
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
-  const [avatarError, setAvatarError] = useState(false);
 
   const hasCredentials =
     Boolean(activeMember.education?.length) ||
@@ -49,14 +50,14 @@ export function TeamProfile({ member, slug, onBack }: TeamProfileProps) {
     <div className="team-profile-shell w-full bg-[var(--color-bg)] px-4 py-3 font-mono text-[var(--color-text-secondary)] md:px-6 xl:h-svh xl:overflow-hidden">
       <div className="flex h-full min-h-0 w-full flex-col gap-3">
         <div className="shrink-0">
-          <button
-            type="button"
-            className="pb-btn-surface inline-flex min-h-[40px] items-center gap-2 rounded-lg px-3.5 py-1.5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-secondary)]"
+          <Button
+            variant="secondary"
+            size="sm"
+            leftIcon={<ArrowLeft className="h-4 w-4" aria-hidden="true" />}
             onClick={() => onBack?.()}
           >
-            <span aria-hidden="true">←</span>
-            <span>Back to The Team</span>
-          </button>
+            Back to The Team
+          </Button>
         </div>
 
         <div className="team-profile__grid grid min-h-0 flex-1 grid-cols-1 items-start gap-5 xl:h-full xl:grid-cols-[minmax(250px,15%)_minmax(0,1fr)_minmax(250px,15%)] xl:items-stretch">
@@ -71,28 +72,20 @@ export function TeamProfile({ member, slug, onBack }: TeamProfileProps) {
           <div className="team-profile__center-pane order-1 flex w-full min-h-0 min-w-0 flex-col gap-4 xl:order-2 xl:h-full">
             <section className="team-profile__hero" aria-label="Member overview">
               <div className="team-profile__hero-copy">
-                <span className="team-profile__status">
-                  <span className="team-profile__status-dot" aria-hidden="true" />
-                  <span>{activeMember.statusLabel}</span>
-                </span>
+                <Badge variant="status" size="sm">
+                  {activeMember.statusLabel}
+                </Badge>
                 <h1 className="team-profile__headline">{activeMember.headline}</h1>
               </div>
 
               <div className="team-profile__hero-media">
-                <div className="team-profile__portrait-ring">
-                  {avatarError ? (
-                    <span className="team-profile__portrait-fallback" aria-hidden="true">
-                      {getInitials(activeMember.name)}
-                    </span>
-                  ) : (
-                    <img
-                      src={activeMember.avatar}
-                      alt={`${activeMember.name} portrait`}
-                      className="team-profile__portrait-img"
-                      onError={() => setAvatarError(true)}
-                    />
-                  )}
-                </div>
+                <Avatar
+                  src={activeMember.avatar}
+                  alt={`${activeMember.name} portrait`}
+                  initials={getInitials(activeMember.name)}
+                  size="lg"
+                  shape="rounded"
+                />
               </div>
             </section>
 

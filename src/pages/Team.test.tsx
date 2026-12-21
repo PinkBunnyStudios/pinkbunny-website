@@ -8,18 +8,18 @@ describe('Team & TeamProfile', () => {
     render(<Team />)
 
     expect(screen.getByRole('heading', { name: 'The Team' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Alan Escudero' })).toBeInTheDocument()
+    expect(screen.getByText('Alan Escudero')).toBeInTheDocument()
     expect(screen.getByText('Technical Lead')).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Hector Balam' })).toBeInTheDocument()
+    expect(screen.getByText('Hector Balam')).toBeInTheDocument()
     expect(screen.getByText('Frontend Sr')).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Sebastian Pineda' })).toBeInTheDocument()
+    expect(screen.getByText('Sebastian Pineda')).toBeInTheDocument()
     expect(screen.getByText('UX/UI')).toBeInTheDocument()
   })
 
   it('opens TeamProfile with all sections when clicking a member', () => {
     render(<Team />)
 
-    fireEvent.click(screen.getByRole('button', { name: 'View profile for Alan Escudero' }))
+    fireEvent.click(screen.getByRole('button', { name: /Alan Escudero/i }))
 
     expect(screen.getByRole('region', { name: 'Member overview' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Featured Projects' })).toBeInTheDocument()
@@ -34,10 +34,10 @@ describe('Team & TeamProfile', () => {
   it('opens and closes ProjectModal, and returns to the Team grid via Back to The Team', () => {
     render(<Team />)
 
-    fireEvent.click(screen.getByRole('button', { name: 'View profile for Hector Balam' }))
+    fireEvent.click(screen.getByRole('button', { name: /Hector Balam/i }))
 
     const viewProjectButtons = screen.getAllByRole('button', {
-      name: /View project details for/i,
+      name: /View Project/i,
     })
     fireEvent.click(viewProjectButtons[0])
 
@@ -57,22 +57,22 @@ describe('Team & TeamProfile', () => {
     try {
       render(<App />)
 
-      const teamNavLink = screen.getByRole('link', { name: /the team/i })
-      fireEvent.click(teamNavLink)
+      const teamNavButton = screen.getByRole('button', { name: /the team/i })
+      fireEvent.click(teamNavButton)
 
-      expect(teamNavLink).toHaveClass('active')
+      expect(teamNavButton).toHaveAttribute('aria-current', 'page')
       expect(screen.getByRole('heading', { name: 'The Team' })).toBeInTheDocument()
 
-      fireEvent.click(screen.getByRole('button', { name: 'View profile for Sebastian Pineda' }))
+      fireEvent.click(screen.getByRole('button', { name: /Sebastian Pineda/i }))
       expect(screen.getByRole('region', { name: 'Member overview' })).toBeInTheDocument()
 
       // Header and Footer are hidden on TeamProfile
-      expect(screen.queryByRole('link', { name: 'THE TEAM' })).not.toBeInTheDocument()
+      expect(screen.queryByRole('button', { name: 'The Team' })).not.toBeInTheDocument()
       expect(screen.queryByRole('contentinfo')).not.toBeInTheDocument()
 
       fireEvent.click(screen.getByRole('button', { name: /Back to The Team/i }))
       expect(screen.getByRole('heading', { name: 'The Team' })).toBeInTheDocument()
-      expect(screen.getByRole('link', { name: /the team/i })).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: /the team/i })).toBeInTheDocument()
     } finally {
       fetchSpy.mockRestore()
     }
@@ -80,7 +80,7 @@ describe('Team & TeamProfile', () => {
 
   it('supports Escape modal close and telemetry hover interactions', () => {
     render(<Team />)
-    fireEvent.click(screen.getByRole('button', { name: 'View profile for Alan Escudero' }))
+    fireEvent.click(screen.getByRole('button', { name: /Alan Escudero/i }))
 
     // ProjectModal Escape key dismissal
     fireEvent.click(screen.getAllByRole('button', { name: /View Project/i })[0])
@@ -104,7 +104,7 @@ describe('Team & TeamProfile', () => {
 
   it('renders Alan Escudero verified photo, GitHub, CV Icon+Text link, swapped siders, and carousel controls', () => {
     render(<Team />)
-    fireEvent.click(screen.getByRole('button', { name: 'View profile for Alan Escudero' }))
+    fireEvent.click(screen.getByRole('button', { name: /Alan Escudero/i }))
 
     const avatar = screen.getByRole('img', { name: 'Alan Escudero portrait' })
     expect(avatar).toHaveAttribute('src', '/images/team/AlanEscudero.jpg')
@@ -137,14 +137,11 @@ describe('Team & TeamProfile', () => {
     expect(rightSider).toHaveTextContent('Contact')
     expect(rightSider).toHaveTextContent('Download CV')
 
-    // Featured Projects Carousel controls (no 1 / 3 counter)
-    expect(screen.queryByText('1 / 3')).not.toBeInTheDocument()
-    const firstSlideTab = screen.getByRole('tab', { name: /Show project 1:/i })
-    const secondSlideTab = screen.getByRole('tab', { name: /Show project 2:/i })
-    expect(firstSlideTab).toHaveAttribute('aria-selected', 'true')
-    fireEvent.click(screen.getByRole('button', { name: 'Next project' }))
-    expect(secondSlideTab).toHaveAttribute('aria-selected', 'true')
-    fireEvent.click(screen.getByRole('button', { name: 'Previous project' }))
-    expect(firstSlideTab).toHaveAttribute('aria-selected', 'true')
+    // Featured Projects Carousel controls
+    expect(screen.getByText('Slide 1 / 2')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Next projects' }))
+    expect(screen.getByText('Slide 2 / 2')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Previous projects' }))
+    expect(screen.getByText('Slide 1 / 2')).toBeInTheDocument()
   })
 })

@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { TEAM_MEMBERS, type TeamMember } from "../data/team";
+import { ProfileCard } from "@pinkbunny/design-system";
+import { TEAM_MEMBERS } from "../data/team";
 import TeamProfile from "./TeamProfile";
 import "./Team.css";
 
@@ -14,31 +15,6 @@ function getInitials(name: string): string {
     .slice(0, 2)
     .map((part) => part[0]?.toUpperCase() ?? "")
     .join("");
-}
-
-interface TeamAvatarProps {
-  member: TeamMember;
-}
-
-function TeamAvatar({ member }: TeamAvatarProps) {
-  const [hasError, setHasError] = useState(false);
-
-  return (
-    <div className="team-card__avatar-ring">
-      {hasError ? (
-        <span className="team-card__avatar-fallback" aria-hidden="true">
-          {getInitials(member.name)}
-        </span>
-      ) : (
-        <img
-          src={member.avatar}
-          alt={`${member.name}, ${member.role}`}
-          className="team-card__avatar-img"
-          onError={() => setHasError(true)}
-        />
-      )}
-    </div>
-  );
 }
 
 /**
@@ -80,26 +56,16 @@ export function Team({ onSelectMember }: TeamProps) {
 
         <div className="team-page__grid">
           {TEAM_MEMBERS.map((member) => (
-            <button
+            <ProfileCard
               key={member.id}
-              type="button"
-              className="team-card"
+              name={member.name}
+              role={member.role}
+              description={member.headline}
+              avatarSrc={member.avatar}
+              avatarInitials={getInitials(member.name)}
+              avatarShape="circle"
               onClick={() => handleViewProfile(member.slug)}
-              aria-label={`View profile for ${member.name}`}
-            >
-              <div className="team-card__row">
-                <div className="team-card__info">
-                  <div className="team-card__heading-row">
-                    <h2 className="team-card__name">{member.name}</h2>
-                    <span className="team-card__role">{member.role}</span>
-                  </div>
-                  <p className="team-card__headline">{member.headline}</p>
-                </div>
-                <div className="team-card__media">
-                  <TeamAvatar member={member} />
-                </div>
-              </div>
-            </button>
+            />
           ))}
         </div>
       </div>
