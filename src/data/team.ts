@@ -33,6 +33,10 @@ export interface ExperienceEntry {
     year: string;
     title: string;
     company: string;
+    website?: string;
+    logoUrl?: string;
+    client?: string;
+    summary?: string;
 }
 
 export interface ContactInfo {
@@ -206,36 +210,59 @@ export const TEAM_MEMBERS: TeamMember[] = [
                 year: "Present",
                 title: "Tech Lead - R&D Department",
                 company: "Inter.mx",
+                website: "https://inter.mx/",
+                logoUrl: "https://www.google.com/s2/favicons?domain=inter.mx&sz=64",
+                summary: "Leading Google Cloud AI initiatives (VertexAI, DocumentAI, CloudRun, Firebase) to cut costs and boost precision.",
             },
             {
                 year: "2021–2023",
                 title: "Smart Contract Developer",
                 company: "Dicio.ai",
+                website: "https://dicio.com/",
+                logoUrl: "https://www.google.com/s2/favicons?domain=dicio.com&sz=64",
+                summary: "Designed Node.js, Docker, and Web3 architectures with ERC20, ERC712, and ERC1155 smart contracts for digital identity.",
             },
             {
                 year: "2019–2021",
                 title: "Blockchain Specialist",
                 company: "CustomSoft",
+                website: "https://www.customsoft.biz/",
+                logoUrl: "https://www.google.com/s2/favicons?domain=customsoft.biz&sz=64",
+                summary: "Built Solidity ERC721 contracts, oracles, private Hyperledger BESU networks, and DevOps CI/CD pipelines.",
             },
             {
                 year: "2018–2019",
                 title: "Development Lead",
                 company: "EmpowerData",
+                website: "https://www.empowerdata.mx/",
+                logoUrl: "https://www.google.com/s2/favicons?domain=empowerdata.mx&sz=64",
+                summary: "Led Mediadores Digitales (Ethereum, Azure, Angular) and built React/Solidity PoCs with Truffle and Ganache.",
             },
             {
                 year: "2016–2018",
                 title: "Infrastructure Project Manager",
                 company: "Singular México",
+                website: "https://www.sngular.com/",
+                logoUrl: "https://www.google.com/s2/favicons?domain=sngular.com&sz=64",
+                client: "BBVA Bancomer Seguros",
+                summary: "Managed infrastructure project plans, estimates, and budgets; contributed to Ethereum/Geth university points PoC.",
             },
             {
                 year: "2014–2016",
                 title: "Software Analyst & Developer",
                 company: "Estrategia Tecnológica",
+                website: "https://estrategiatec.com.mx/",
+                logoUrl: "https://www.google.com/s2/favicons?domain=estrategiatec.com.mx&sz=64",
+                summary: "Developed ColdFusion, stored procedures, triggers, and webservices for the Treasury & Budgets SAT model upgrade.",
             },
             {
                 year: "2011–2014",
                 title: "Systems Analyst",
-                company: "Everis México",
+                company: "Everis México (NTT DATA)",
+                website: "https://www.nttdata.com/",
+                logoUrl: "https://www.google.com/s2/favicons?domain=nttdata.com&sz=64",
+                client: "BBVA Bancomer Extranet",
+                summary: "Managed Webseal/WAS infrastructure, webservices, solution design, software factory coordination, and QA testing.",
             },
         ],
         education: [

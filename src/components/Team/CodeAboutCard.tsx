@@ -1,5 +1,6 @@
-import { BasicCard } from "@pinkbunny/design-system";
+import { BasicCard, useOptionalI18n } from "@pinkbunny/design-system";
 import type { AboutCode } from "../../data/team";
+import { SITE_TRANSLATIONS } from "../../i18n/siteTranslations";
 
 export interface CodeAboutCardProps {
   about: AboutCode;
@@ -9,16 +10,19 @@ export interface CodeAboutCardProps {
  * Renders the About panel styled consistently with Experience and Contact.
  */
 export function CodeAboutCard({ about }: CodeAboutCardProps) {
+  const i18n = useOptionalI18n();
+  const t = SITE_TRANSLATIONS[i18n?.locale ?? "en"].team;
+
   const entries = [
-    { label: "Studio", value: about.studio },
-    { label: "Roles", value: about.roles.join(" · ") },
-    { label: "Focus", value: about.focus },
-    { label: "Location", value: about.location },
-    { label: "Status", value: about.status },
+    { label: t.aboutLabels.studio, value: about.studio },
+    { label: t.aboutLabels.roles, value: about.roles.join(" · ") },
+    { label: t.aboutLabels.focus, value: about.focus },
+    { label: t.aboutLabels.location, value: about.location },
+    { label: t.aboutLabels.status, value: about.status },
   ];
 
   return (
-    <BasicCard title="About" className="text-left">
+    <BasicCard title={t.aboutHeading} className="text-left">
       <dl className="m-0 flex flex-col gap-2">
         {entries.map((item) => (
           <div key={item.label} className="flex flex-col gap-0.5">

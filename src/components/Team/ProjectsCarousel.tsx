@@ -1,9 +1,11 @@
 import { useMemo } from "react";
 import {
   ProjectsCarousel as DsProjectsCarousel,
+  useOptionalI18n,
   type CarouselItem,
 } from "@pinkbunny/design-system";
 import type { ProjectItem } from "../../data/team";
+import { SITE_TRANSLATIONS } from "../../i18n/siteTranslations";
 
 export interface ProjectsCarouselProps {
   projects: ProjectItem[];
@@ -17,6 +19,9 @@ export function ProjectsCarousel({
   projects,
   onSelectProject,
 }: ProjectsCarouselProps) {
+  const i18n = useOptionalI18n();
+  const t = SITE_TRANSLATIONS[i18n?.locale ?? "en"].team;
+
   const carouselProjects = useMemo<CarouselItem[]>(
     () =>
       projects.map((proj) => ({
@@ -35,7 +40,7 @@ export function ProjectsCarousel({
   return (
     <DsProjectsCarousel
       projects={carouselProjects}
-      actionLabel="View Project"
+      actionLabel={t.viewProject}
       onSelectProject={(item) => {
         const matched = projects.find((proj) => proj.id === item.id);
         if (matched) {

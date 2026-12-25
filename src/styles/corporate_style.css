@@ -4,23 +4,20 @@
  */
 
 :root {
-    --color-bg: #0a0a0f;
-    --color-surface: #16161f;
-    --color-elevated: #1e1e2a;
-    --color-border: #2a2a38;
-    --color-primary: #e4007c;
-    --color-primary-hover: #ff2a9d;
-    --color-secondary: #00e4c8;
-    --color-text-primary: #ffffff;
-    --color-text-secondary: #e2e4ec;
     --color-text-muted: #9ca3af;
     --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-secondary);
+}
+
+[data-theme="light"] {
+    --color-text-muted: #4b5563;
+    --color-violet: #7c00e4;
+    --color-cobalt: #007ce4;
 }
 
 /* --- Base & Global Styles --- */
 body {
     margin: 0;
-    font-family: var(--font-sans);
+    font-family: var(--font-mono);
     background-color: var(--color-bg);
     color: var(--color-text-secondary);
     line-height: var(--leading-normal, 1.5);
@@ -88,6 +85,11 @@ h1 {
 h2 {
     font-size: 2.2em;
     color: var(--color-primary); /* Pink for section titles */
+}
+
+[data-theme="light"] #services h2 {
+    color: #ffffff;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.22);
 }
 
 p {

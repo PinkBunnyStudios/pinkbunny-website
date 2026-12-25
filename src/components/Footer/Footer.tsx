@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Image } from '@pinkbunny/design-system';
+import { Image, useOptionalI18n } from '@pinkbunny/design-system';
+import { SITE_TRANSLATIONS } from '../../i18n/siteTranslations';
 import './Footer.css';
 
 interface FooterProps {
@@ -7,7 +8,11 @@ interface FooterProps {
 }
 
 export default function Footer({ copyrightName }: FooterProps) {
-    const [apiMessage, setApiMessage] = useState<string>('Loading API message...');
+    const i18n = useOptionalI18n();
+    const locale = i18n?.locale ?? 'en';
+    const t = SITE_TRANSLATIONS[locale].footer;
+    const [apiMessage, setApiMessage] = useState<string | null>(null);
+    const [hasError, setHasError] = useState(false);
 
     useEffect(() => {
         // Nginx configuration maps /api to pinkbunny-api service
@@ -20,33 +25,32 @@ export default function Footer({ copyrightName }: FooterProps) {
             })
             .then((data) => {
                 setApiMessage(data);
+                setHasError(false);
             })
             .catch((err) => {
                 console.error('Error fetching API message:', err);
-                setApiMessage('Error loading message from server.');
+                setHasError(true);
             });
     }, []);
 
     return (
-        <footer className="footer">
-            <div className="container">
-                <Image
-                    src="/images/LOGOPink_Bunny.svg"
-                    alt="Pink Bunny Studios"
-                    fit="contain"
-                    rounded="none"
-                    bordered={false}
-                    className="mx-auto mb-4 h-12 w-auto"
-                />
-                <p>
-                    Copyright © {new Date().getFullYear()} {copyrightName}. All rights reserved.
-                </p>
-                <p style={{ fontSize: '0.8em', color: '#e2e4ec' }}>
-                    Aesthetics and engineering coexisting harmoniously.
-                </p>
-                <div className="api-message" style={{ marginTop: '0.75rem', opacity: 0.9, fontSize: '0.85em', color: '#e4007c' }}>
-                    {apiMessage}
-                </div>
+        <footer className="border-t border-[var(--color-border)] pt-3 text-center text-xs text-[var(--color-text-muted)]">
+            <Image
+                src="/images/LOGOPink_Bunny.svg"
+                alt="Pink Bunny Studios"
+                fit="contain"
+                rounded="none"
+                bordered={false}
+                className="mx-auto mb-2 h-8 w-auto !bg-transparent"
+            />
+            <p className="m-0 text-[11px] leading-snug text-[var(--color-text-secondary)]">
+                © {new Date().getFullYear()} {copyrightName}. {t.rights}
+            </p>
+            <p className="mt-1 mb-0 text-[11px] leading-snug text-[var(--color-text-muted)]">
+                {t.tagline}
+            </p>
+            <div className="api-message mt-1.5 text-[11px] font-mono text-[var(--color-primary)]">
+                {apiMessage ?? (hasError ? t.errorApi : t.loadingApi)}
             </div>
         </footer>
     );

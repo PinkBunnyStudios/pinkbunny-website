@@ -4,6 +4,32 @@ All notable changes to `pinkbunny-website` will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-12-24
+
+### Added
+
+- Full `en`/`es` i18n coverage (`src/i18n/siteTranslations.ts`) wired through `@pinkbunny/design-system` `I18nProvider` and `Configuration`.
+- Enriched `Experience` timeline in `src/data/team.ts` and `TeamExperienceCard.tsx` from `CV_ALAN.pdf` with verified company websites, logos (with initials fallback), role summaries, and client tags (`BBVA Bancomer Seguros` on `Singular México`, `BBVA Bancomer Extranet` on `Everis México (NTT DATA)`).
+
+### Changed
+
+- Upgraded `@pinkbunny/design-system` to `0.3.7` (`vendor/pinkbunny-design-system.tgz`).
+- Refactored `Header.tsx` to use `@pinkbunny/design-system` `Navbar`'s native `header`, `footer`, and `onToggleCollapse` props with `bg-bg-alt` surface.
+- Refactored `TeamProfile` into a zero-scrollbar desktop 3-row CSS Grid (`xl:grid-rows-[auto_1fr_auto]`) aligning `Hero` === `About`, `Featured Projects` === `Contact`, `Year of Contributions` === `Language Split` === `Credentials & Languages`, and full-height `Experience` (`row-span-3`, items distributed via `justify-content: space-between`).
+- Scaled `TeamProfile` hero `Avatar` (`clamp(132px, 16svh, 176px)`) and `Language Split` `DonutChart` wheel (`clamp(220px, 24svh, 260px)`).
+- Placed `Configuration` (`EN`/`ES` + `Dark`/`Light`) at bottom-right (`placement="top-end"`), moved `Banner` to `Home` hero (`lightSrc="/images/BANNERPink_Bunny.svg"`), enabled `border="animated"` on `Home` cards, updated `Portfolio` to `Carousel` (`variant="hero"`), and updated `README.md` to Rosa Mexicano / `JetBrains Mono` / `v0.3.7`.
+- Replaced legacy `#ff69b4` values in `CodeAboutCard.css` and `Home.css` with canonical Rosa Mexicano (`#e4007c` / `var(--color-primary)`).
+
+### Fixed
+
+- Scoped `[data-theme="light"] .animated-grid-bg__svg rect` and `circle` selectors to `pattern rect` / `pattern circle` in `AnimatedGridBackground.css` so the full-viewport SVG pattern is not masked solid white in light mode.
+- Added `--color-violet: #7c00e4` and `--color-cobalt: #007ce4` to `[data-theme="light"]` in `corporate_style.css` so animated gradient card borders remain visible in light mode.
+- Set `[data-theme="light"] #services h2` to `#ffffff` for crisp contrast on the Rosa Mexicano light-mode grid.
+
+### Removed
+
+- Removed `Skills & Contributions` section (`GitLabGraph`) from `Home`.
+
 ## [0.3.1] - 2026-12-21
 
 ### Changed

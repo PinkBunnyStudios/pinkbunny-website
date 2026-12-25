@@ -1,5 +1,6 @@
-import { Badge, BasicCard } from "@pinkbunny/design-system";
+import { Badge, BasicCard, useOptionalI18n } from "@pinkbunny/design-system";
 import type { TeamMember } from "../../data/team";
+import { SITE_TRANSLATIONS } from "../../i18n/siteTranslations";
 
 export interface TeamCredentialsCardProps {
   member: TeamMember;
@@ -9,18 +10,21 @@ export interface TeamCredentialsCardProps {
  * Displays education, certifications, and spoken languages for a team member.
  */
 export function TeamCredentialsCard({ member }: TeamCredentialsCardProps) {
+  const i18n = useOptionalI18n();
+  const t = SITE_TRANSLATIONS[i18n?.locale ?? "en"].team;
+
   return (
     <section
       id="credentials"
-      aria-label="Credentials & Languages"
+      aria-label={t.credentialsHeading}
       className="shrink-0"
     >
-      <BasicCard title="Credentials & Languages" className="text-left">
+      <BasicCard title={t.credentialsHeading} className="text-left">
         <div className="flex flex-col gap-2.5">
           {member.education && member.education.length > 0 && (
             <div className="flex flex-col gap-1.5">
               <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--color-primary)]">
-                Education
+                {t.educationLabel}
               </span>
               {member.education.map((edu) => (
                 <div key={edu.degree} className="flex flex-col gap-0.5">
@@ -40,7 +44,7 @@ export function TeamCredentialsCard({ member }: TeamCredentialsCardProps) {
           {member.certifications && member.certifications.length > 0 && (
             <div className="flex flex-col gap-1.5 border-t border-[var(--color-border)] pt-3">
               <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--color-primary)]">
-                Certifications
+                {t.certificationsLabel}
               </span>
               {member.certifications.map((cert) => (
                 <div key={cert.name} className="flex flex-col gap-0.5">
@@ -55,7 +59,7 @@ export function TeamCredentialsCard({ member }: TeamCredentialsCardProps) {
           {member.spokenLanguages && member.spokenLanguages.length > 0 && (
             <div className="flex flex-col gap-2 border-t border-[var(--color-border)] pt-3">
               <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--color-primary)]">
-                Languages
+                {t.languagesLabel}
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {member.spokenLanguages.map((lang) => (

@@ -1,35 +1,34 @@
 import React, { useState } from 'react'
-import { EmptyState, ErrorPage404 } from '@pinkbunny/design-system'
-import Header from './components/Header/Header'
-import Footer from './components/Footer/Footer'
+import {
+  Configuration,
+  EmptyState,
+  ErrorPage404,
+  I18nProvider,
+  ThemeProvider,
+  useI18n,
+  useTheme,
+} from '@pinkbunny/design-system'
+import Header, { type NavPageKey } from './components/Header/Header'
 import AnimatedGridBackground from './components/AnimatedGridBackground/AnimatedGridBackground'
 import Home from './pages/Home'
 import Portfolio from './pages/Portfolio'
 import Team from './pages/Team'
 import TeamProfile from './pages/TeamProfile'
 import { getTeamMemberBySlug } from './data/team'
+import { SITE_TRANSLATIONS } from './i18n/siteTranslations'
 import './styles/corporate_style.css'
 
-type PageKey = 'home' | 'portfolio' | 'team' | 'contact'
-
 interface RouteState {
-  page: PageKey
+  page: NavPageKey
   memberSlug: string | null
   isNotFound: boolean
 }
 
-const PAGE_PATHS: Record<PageKey, string> = {
+const PAGE_PATHS: Record<NavPageKey, string> = {
   home: '/',
   portfolio: '/portfolio',
   team: '/team',
   contact: '/contact',
-}
-
-const PAGE_TITLES: Record<PageKey, string> = {
-  home: 'PinkBunnyStudios | Home',
-  portfolio: 'PinkBunnyStudios | Portfolio',
-  team: 'PinkBunnyStudios | The Team',
-  contact: 'PinkBunnyStudios | Contact Us',
 }
 
 function parseRoute(pathname: string): RouteState {
@@ -58,13 +57,17 @@ function parseRoute(pathname: string): RouteState {
   return { page: 'home', memberSlug: null, isNotFound: true }
 }
 
-function App() {
+function AppShell() {
+  const { locale, setLocale } = useI18n()
+  const { theme, toggleTheme } = useTheme()
+  const t = SITE_TRANSLATIONS[locale]
+
   const initialRoute =
     typeof window === 'undefined'
-      ? { page: 'home' as PageKey, memberSlug: null, isNotFound: false }
+      ? { page: 'home' as NavPageKey, memberSlug: null, isNotFound: false }
       : parseRoute(window.location.pathname)
 
-  const [currentPage, setCurrentPage] = useState<PageKey>(initialRoute.page)
+  const [currentPage, setCurrentPage] = useState<NavPageKey>(initialRoute.page)
   const [selectedMemberSlug, setSelectedMemberSlug] = useState<string | null>(
     initialRoute.memberSlug,
   )
@@ -84,13 +87,11 @@ function App() {
 
   React.useEffect(() => {
     if (typeof document !== 'undefined') {
-      document.title = isNotFound
-        ? 'PinkBunnyStudios | 404'
-        : PAGE_TITLES[currentPage]
+      document.title = isNotFound ? t.titles.notFound : t.titles[currentPage]
     }
-  }, [currentPage, isNotFound])
+  }, [currentPage, isNotFound, t])
 
-  const navigateTo = (page: PageKey, memberSlug: string | null = null) => {
+  const navigateTo = (page: NavPageKey, memberSlug: string | null = null) => {
     const targetPath =
       page === 'team' && memberSlug
         ? `/team/${encodeURIComponent(memberSlug)}`
@@ -106,7 +107,7 @@ function App() {
   if (isNotFound) {
     return (
       <ErrorPage404
-        actionLabel="Return Home"
+        actionLabel={t.notFound.actionLabel}
         onAction={() => {
           navigateTo('home')
         }}
@@ -114,88 +115,80 @@ function App() {
     )
   }
 
-  const handleNavigation = (item: string) => {
-    const normalized = item.toLowerCase()
-    if (normalized === 'portfolio') {
-      navigateTo('portfolio')
-    } else if (normalized === 'the team' || normalized === 'team') {
-      navigateTo('team')
-    } else if (normalized === 'contact us' || normalized === 'contact') {
-      navigateTo('contact')
-    } else {
-      navigateTo('home')
-    }
-  }
-
   const selectedMember = selectedMemberSlug
     ? getTeamMemberBySlug(selectedMemberSlug)
     : undefined
 
   const isProfileView = currentPage === 'team' && selectedMember !== undefined
-  const isViewportLocked = currentPage === 'portfolio' || currentPage === 'home'
 
   return (
-    <div
-      className={`app-container relative flex flex-col bg-[var(--color-bg)] min-h-svh ${
-        isViewportLocked ? 'team-profile-app-locked' : ''
-      }`}
-    >
+    <div className="app-container relative flex min-h-svh flex-col bg-[var(--color-bg)] md:flex-row">
       <AnimatedGridBackground />
 
-      {/* Corporate Header component (hidden on TeamProfile) */}
+      {/* Vertical Sidebar Navigation + Configuration (hidden on TeamProfile) */}
       {!isProfileView && (
-        <div className="relative z-10">
+        <div className="relative z-20 shrink-0">
           <Header
-            logoText="PinkBunnyStudios"
-            menuItems={['Home', 'Portfolio', 'The Team', 'Contact Us']}
-            onNavigate={handleNavigation}
             activePage={currentPage}
+            onNavigate={(page) => navigateTo(page)}
           />
         </div>
       )}
 
-      <main
-        className={`relative z-10 flex-1 min-h-0 min-w-0 ${
-          isViewportLocked ? 'team-profile-main-locked' : ''
-        }`}
-      >
-        {currentPage === 'home' && <Home />}
-        {currentPage === 'portfolio' && <Portfolio />}
-        {currentPage === 'contact' && (
-          <section
-            className="flex h-full min-h-[60svh] w-full items-center justify-center px-6 py-12"
-            aria-label="Contact Us"
-          >
-            <div className="w-full max-w-xl">
-              <EmptyState
-                title="Contact PinkBunnyStudios"
-                message="Ready to collaborate on web platforms, Web3 architecture, or AI tooling? Reach out to our engineering team."
-                actionLabel="Email Our Team"
-                onAction={() => {
-                  window.location.href = 'mailto:contact@pinkbunnystudios.com'
-                }}
+      <div className="relative z-10 flex min-w-0 flex-1 flex-col">
+        <main className="flex min-h-0 min-w-0 flex-1 flex-col justify-center">
+          {currentPage === 'home' && <Home />}
+          {currentPage === 'portfolio' && <Portfolio />}
+          {currentPage === 'contact' && (
+            <section
+              className="flex h-full min-h-[60svh] w-full items-center justify-center px-6 py-12"
+              aria-label={t.nav.contact}
+            >
+              <div className="w-full max-w-xl">
+                <EmptyState
+                  title={t.contact.title}
+                  message={t.contact.message}
+                  actionLabel={t.contact.actionLabel}
+                  onAction={() => {
+                    window.location.href = 'mailto:contact@pinkbunnystudios.com'
+                  }}
+                />
+              </div>
+            </section>
+          )}
+          {currentPage === 'team' &&
+            (selectedMember ? (
+              <TeamProfile
+                member={selectedMember}
+                onBack={() => navigateTo('team')}
               />
-            </div>
-          </section>
-        )}
-        {currentPage === 'team' &&
-          (selectedMember ? (
-            <TeamProfile
-              member={selectedMember}
-              onBack={() => navigateTo('team')}
-            />
-          ) : (
-            <Team onSelectMember={(slug) => navigateTo('team', slug)} />
-          ))}
-      </main>
+            ) : (
+              <Team onSelectMember={(slug) => navigateTo('team', slug)} />
+            ))}
+        </main>
+      </div>
 
-      {/* Global Corporate Footer component (hidden on TeamProfile) */}
-      {!isProfileView && (
-        <div className="relative z-10">
-          <Footer copyrightName="PinkBunnyStudios" />
-        </div>
-      )}
+      <div className="fixed right-4 bottom-4 z-40">
+        <Configuration
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          language={locale}
+          onChangeLanguage={setLocale}
+          languages={['en', 'es']}
+          placement="top-end"
+        />
+      </div>
     </div>
+  )
+}
+
+function App() {
+  return (
+    <I18nProvider defaultLocale="en">
+      <ThemeProvider defaultTheme="dark">
+        <AppShell />
+      </ThemeProvider>
+    </I18nProvider>
   )
 }
 

@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { ProfileCard } from "@pinkbunny/design-system";
+import { ProfileCard, useOptionalI18n } from "@pinkbunny/design-system";
 import { TEAM_MEMBERS } from "../data/team";
+import { SITE_TRANSLATIONS } from "../i18n/siteTranslations";
 import TeamProfile from "./TeamProfile";
 import "./Team.css";
 
@@ -21,6 +22,8 @@ function getInitials(name: string): string {
  * Renders "The Team" editorial header and 3-column member directory grid.
  */
 export function Team({ onSelectMember }: TeamProps) {
+  const i18n = useOptionalI18n();
+  const t = SITE_TRANSLATIONS[i18n?.locale ?? "en"].team;
   const [internalSlug, setInternalSlug] = useState<string | null>(null);
 
   if (!onSelectMember && internalSlug) {
@@ -44,14 +47,11 @@ export function Team({ onSelectMember }: TeamProps) {
     <section className="team-page" aria-labelledby="team-heading">
       <div className="team-page__container">
         <header className="team-page__header">
-          <span className="team-page__eyebrow">PinkBunnyStudios</span>
+          <span className="team-page__eyebrow">{t.eyebrow}</span>
           <h1 id="team-heading" className="team-page__title">
-            The Team
+            {t.heading}
           </h1>
-          <p className="team-page__subtitle">
-            Engineers and designers building reliable, high-impact digital
-            products with precision telemetry and craft.
-          </p>
+          <p className="team-page__subtitle">{t.subtitle}</p>
         </header>
 
         <div className="team-page__grid">
@@ -64,6 +64,7 @@ export function Team({ onSelectMember }: TeamProps) {
               avatarSrc={member.avatar}
               avatarInitials={getInitials(member.name)}
               avatarShape="circle"
+              className="team-profile-card-lg"
               onClick={() => handleViewProfile(member.slug)}
             />
           ))}

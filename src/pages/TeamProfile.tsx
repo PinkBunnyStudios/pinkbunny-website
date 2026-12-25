@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Avatar, Badge, Button } from "@pinkbunny/design-system";
+import { Avatar, Badge, Button, useOptionalI18n } from "@pinkbunny/design-system";
 import { ArrowLeft } from "lucide-react";
 import {
   TEAM_MEMBERS,
@@ -7,6 +7,7 @@ import {
   type ProjectItem,
   type TeamMember,
 } from "../data/team";
+import { SITE_TRANSLATIONS } from "../i18n/siteTranslations";
 import { CodeAboutCard } from "../components/Team/CodeAboutCard";
 import { ContributionHeatmap } from "../components/Team/ContributionHeatmap";
 import { LanguageDonut } from "../components/Team/LanguageDonut";
@@ -36,6 +37,9 @@ function getInitials(name: string): string {
  * Renders the 3-column zero-scrollbar desktop profile view for a team member.
  */
 export function TeamProfile({ member, slug, onBack }: TeamProfileProps) {
+  const i18n = useOptionalI18n();
+  const t = SITE_TRANSLATIONS[i18n?.locale ?? "en"].team;
+
   const activeMember =
     member ?? (slug ? getTeamMemberBySlug(slug) : undefined) ?? TEAM_MEMBERS[0];
 
@@ -47,8 +51,8 @@ export function TeamProfile({ member, slug, onBack }: TeamProfileProps) {
     Boolean(activeMember.spokenLanguages?.length);
 
   return (
-    <div className="team-profile-shell w-full bg-[var(--color-bg)] px-4 py-3 font-mono text-[var(--color-text-secondary)] md:px-6 xl:h-svh xl:overflow-hidden">
-      <div className="flex h-full min-h-0 w-full flex-col gap-3">
+    <div className="team-profile-shell min-h-svh w-full bg-[var(--color-bg)] px-4 py-3 font-mono text-[var(--color-text-secondary)] md:px-6 xl:h-svh xl:overflow-hidden">
+      <div className="mx-auto flex w-full max-w-[1800px] flex-col gap-3 xl:h-full xl:min-h-0">
         <div className="shrink-0">
           <Button
             variant="secondary"
@@ -56,66 +60,88 @@ export function TeamProfile({ member, slug, onBack }: TeamProfileProps) {
             leftIcon={<ArrowLeft className="h-4 w-4" aria-hidden="true" />}
             onClick={() => onBack?.()}
           >
-            Back to The Team
+            {t.backToTeam}
           </Button>
         </div>
 
-        <div className="team-profile__grid grid min-h-0 flex-1 grid-cols-1 items-start gap-5 xl:h-full xl:grid-cols-[minmax(250px,15%)_minmax(0,1fr)_minmax(250px,15%)] xl:items-stretch">
+        <div className="team-profile__grid grid grid-cols-1 items-start gap-4 xl:min-h-0 xl:flex-1 xl:grid-cols-[minmax(285px,330px)_minmax(0,1fr)_minmax(275px,310px)] xl:grid-rows-[auto_1fr_auto] xl:items-stretch">
           <aside
-            className="team-profile__sider-scroll order-2 flex min-h-0 min-w-0 flex-col gap-3 xl:order-1 xl:h-full xl:overflow-hidden"
-            aria-label="Credentials and experience"
+            className="order-5 flex min-w-0 flex-col xl:order-none xl:col-start-1 xl:row-start-1 xl:row-span-3 xl:h-full xl:min-h-0"
+            aria-label="Experience"
           >
-            {hasCredentials && <TeamCredentialsCard member={activeMember} />}
             <TeamExperienceCard experience={activeMember.experience} />
           </aside>
 
-          <div className="team-profile__center-pane order-1 flex w-full min-h-0 min-w-0 flex-col gap-4 xl:order-2 xl:h-full">
-            <section className="team-profile__hero" aria-label="Member overview">
-              <div className="team-profile__hero-copy">
-                <Badge variant="status" size="sm">
-                  {activeMember.statusLabel}
-                </Badge>
-                <h1 className="team-profile__headline">{activeMember.headline}</h1>
-              </div>
+          <section
+            className="team-profile__hero order-1 min-w-0 xl:order-none xl:col-start-2 xl:row-start-1"
+            aria-label="Member overview"
+          >
+            <div className="team-profile__hero-copy">
+              <Badge variant="status" size="sm">
+                {activeMember.statusLabel}
+              </Badge>
+              <h1 className="team-profile__headline">{activeMember.headline}</h1>
+            </div>
 
-              <div className="team-profile__hero-media">
-                <Avatar
-                  src={activeMember.avatar}
-                  alt={`${activeMember.name} portrait`}
-                  initials={getInitials(activeMember.name)}
-                  size="lg"
-                  shape="rounded"
-                />
-              </div>
-            </section>
-
-            <section id="work" className="flex min-h-0 flex-1 flex-col justify-center" aria-labelledby="featured-projects-heading">
-              <h2 id="featured-projects-heading" className="team-profile__h2">
-                Featured Projects
-              </h2>
-              <ProjectsCarousel
-                projects={activeMember.projects}
-                onSelectProject={setSelectedProject}
+            <div className="team-profile__hero-media">
+              <Avatar
+                src={activeMember.avatar}
+                alt={`${activeMember.name} portrait`}
+                initials={getInitials(activeMember.name)}
+                size="lg"
+                shape="rounded"
               />
-            </section>
+            </div>
+          </section>
 
-            <section id="telemetry" className="flex min-h-0 flex-1 flex-col" aria-label="Developer telemetry">
-              <div className="grid h-full min-h-0 grid-cols-1 items-stretch gap-5 lg:grid-cols-[2fr_1fr]">
-                <ContributionHeatmap contributions={activeMember.contributions} />
-                <LanguageDonut languages={activeMember.languageSplit} />
-              </div>
-            </section>
+          <div
+            id="about"
+            className="team-profile__aligned-card order-4 min-w-0 xl:order-none xl:col-start-3 xl:row-start-1 xl:flex xl:flex-col"
+          >
+            <CodeAboutCard about={activeMember.about} />
           </div>
 
-          <aside
-            className="team-profile__sider-scroll order-3 flex min-h-0 min-w-0 flex-col gap-3 xl:h-full xl:overflow-y-auto"
-            aria-label="About and contact"
+          <section
+            id="work"
+            className="team-profile__work order-2 flex min-w-0 flex-col gap-2 xl:order-none xl:col-start-2 xl:row-start-2 xl:min-h-0 xl:justify-center"
+            aria-labelledby="featured-projects-heading"
           >
-            <div id="about">
-              <CodeAboutCard about={activeMember.about} />
-            </div>
+            <h2 id="featured-projects-heading" className="team-profile__h2">
+              {t.featuredProjectsHeading}
+            </h2>
+            <ProjectsCarousel
+              projects={activeMember.projects}
+              onSelectProject={setSelectedProject}
+            />
+          </section>
+
+          <div
+            className="team-profile__aligned-card order-6 min-w-0 xl:order-none xl:col-start-3 xl:row-start-2 xl:flex xl:flex-col"
+            aria-label="Contact"
+          >
             <TeamContactCard contact={activeMember.contact} />
-          </aside>
+          </div>
+
+          <section
+            id="telemetry"
+            className="team-profile__telemetry order-3 min-w-0 xl:order-none xl:col-start-2 xl:row-start-3 xl:flex xl:flex-col"
+            aria-label="Developer telemetry"
+          >
+            <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(230px,1fr)] xl:flex-1">
+              <div className="team-profile__aligned-card flex min-w-0 flex-col overflow-hidden">
+                <ContributionHeatmap contributions={activeMember.contributions} />
+              </div>
+              <div className="team-profile__aligned-card flex min-w-0 flex-col overflow-hidden">
+                <LanguageDonut languages={activeMember.languageSplit} />
+              </div>
+            </div>
+          </section>
+
+          {hasCredentials && (
+            <div className="team-profile__aligned-card team-profile__credentials-slot order-7 min-w-0 xl:order-none xl:col-start-3 xl:row-start-3 xl:flex xl:flex-col">
+              <TeamCredentialsCard member={activeMember} />
+            </div>
+          )}
         </div>
       </div>
 

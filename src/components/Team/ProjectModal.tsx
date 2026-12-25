@@ -1,5 +1,6 @@
-import { Badge, Button, Modal } from "@pinkbunny/design-system";
+import { Badge, Button, Modal, useOptionalI18n } from "@pinkbunny/design-system";
 import type { ProjectItem } from "../../data/team";
+import { SITE_TRANSLATIONS } from "../../i18n/siteTranslations";
 import "./ProjectModal.css";
 
 export interface ProjectModalProps {
@@ -11,6 +12,9 @@ export interface ProjectModalProps {
  * Accessible case-study modal displaying project architecture and links.
  */
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
+  const i18n = useOptionalI18n();
+  const t = SITE_TRANSLATIONS[i18n?.locale ?? "en"].team;
+
   const footer = project ? (
     <div className="flex flex-wrap items-center justify-end gap-3">
       {project.liveUrl && (
@@ -21,7 +25,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             window.open(project.liveUrl, "_blank", "noopener,noreferrer")
           }
         >
-          Live Demo →
+          {t.modalLiveDemo}
         </Button>
       )}
       {project.repoUrl && (
@@ -32,11 +36,11 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             window.open(project.repoUrl, "_blank", "noopener,noreferrer")
           }
         >
-          View Repository →
+          {t.modalViewRepo}
         </Button>
       )}
       <Button variant="ghost" size="md" onClick={onClose}>
-        Close
+        {t.modalClose}
       </Button>
     </div>
   ) : undefined;
@@ -46,7 +50,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
       isOpen={Boolean(project)}
       onClose={onClose}
       title={project?.title ?? ""}
-      description="Case Study"
+      description={t.modalCaseStudy}
       size="lg"
       footer={footer}
     >
@@ -55,7 +59,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           <p className="project-modal__description">{project.description}</p>
 
           <div className="project-modal__section">
-            <h4 className="project-modal__section-title">Tech Stack</h4>
+            <h4 className="project-modal__section-title">{t.modalTechStack}</h4>
             <ul className="project-modal__tags" aria-label="Technologies used">
               {project.techStack.map((tech) => (
                 <li key={tech}>
@@ -69,7 +73,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
           <div className="project-modal__section">
             <h4 className="project-modal__section-title">
-              Architecture &amp; Highlights
+              {t.modalHighlights}
             </h4>
             <ul className="project-modal__highlights">
               {project.highlights.map((item) => (

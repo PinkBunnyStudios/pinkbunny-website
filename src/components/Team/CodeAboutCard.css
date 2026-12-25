@@ -29,8 +29,8 @@
 }
 
 .code-about__window:hover {
-  border-color: #ff69b4;
-  box-shadow: 0 0 20px rgba(255, 105, 180, 0.15);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 20px rgba(228, 0, 124, 0.18);
 }
 
 .code-about__chrome {
@@ -115,7 +115,7 @@
 }
 
 .code-about__kw {
-  color: #ff69b4;
+  color: var(--color-primary);
   font-weight: 600;
 }
 

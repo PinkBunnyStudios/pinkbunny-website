@@ -1,7 +1,7 @@
 .team-page {
   background-color: transparent;
-  color: #e2e4ec;
-  padding: 64px 24px 80px;
+  color: var(--color-text-secondary);
+  padding: 32px 24px;
   font-family: var(--font-sans);
 }
 
@@ -12,7 +12,7 @@
 
 .team-page__header {
   max-width: 680px;
-  margin-bottom: 48px;
+  margin-bottom: 32px;
   text-align: left;
 }
 
@@ -37,7 +37,7 @@
   font-weight: 800;
   letter-spacing: -0.02em;
   text-transform: none;
-  color: #ffffff;
+  color: var(--color-text-primary);
   margin: 0 0 14px 0;
   text-align: left;
   line-height: 1.1;
@@ -46,7 +46,7 @@
 .team-page__subtitle {
   font-size: 1.0625rem;
   line-height: 1.6;
-  color: #e2e4ec;
+  color: var(--color-text-secondary);
   margin: 0;
 }
 
@@ -54,6 +54,13 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
+}
+
+/* Double ProfileCard avatar size (80px -> 160px) */
+.team-profile-card-lg .aspect-square {
+  width: 10rem;
+  height: 10rem;
+  font-size: 3rem;
 }
 
 .team-card {

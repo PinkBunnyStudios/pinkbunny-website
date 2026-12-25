@@ -1,56 +1,55 @@
 import React from 'react'
-import { BasicCard, Button, Image } from '@pinkbunny/design-system'
-import GitLabGraph from '../components/GitLabGraph/GitLabGraph'
+import { Banner, BasicCard, Button, Image, useOptionalI18n } from '@pinkbunny/design-system'
+import { SITE_TRANSLATIONS } from '../i18n/siteTranslations'
 import '../styles/Home.css'
 
-const SERVICES = [
+const SERVICE_MEDIA = [
   {
-    title: 'Creative Engineering',
     src: '/images/pink_setup_desk.jpg',
     alt: 'Developer Setup',
     fit: 'cover' as const,
     className: '',
-    description:
-      'Aesthetics and engineering coexisting harmoniously in every software layer.',
   },
   {
-    title: 'Visual Design',
     src: '/images/creative_workspace.jpg',
     alt: 'Creative Workspace',
     fit: 'cover' as const,
     className: '',
-    description:
-      'Distinctive brand identities and high-impact UI/UX architectures.',
   },
   {
-    title: 'Brand Identity',
     src: '/images/LOGOPink_Bunny.svg',
     alt: 'Brand Logo',
     fit: 'contain' as const,
-    className: 'bg-[#0a0a0f] p-3',
-    description:
-      'Authentic and unapologetic cyberpunk and neon brand foundations.',
+    className: 'bg-[var(--color-bg)] p-3',
   },
 ]
 
 const Home: React.FC = () => {
-  const mockCommits = [4, 8, 15, 16, 23, 42, 8, 5, 12, 19, 25, 30, 14, 4];
+  const i18n = useOptionalI18n()
+  const t = SITE_TRANSLATIONS[i18n?.locale ?? 'en'].home
 
   const handleExploreClick = () => {
     document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <div className="homepage-wrapper flex h-full flex-col justify-between overflow-hidden">
+    <div className="flex w-full flex-col justify-center gap-10 py-8">
       {/* Intro Section */}
       <section id="home" className="section intro">
         <div className="container">
-          <h1 style={{ fontSize: 'clamp(1.75rem, 2.8vw, 2.6rem)', marginBottom: '10px' }}>PinkBunnyStudios</h1>
-          <p style={{ fontSize: '0.95rem', color: '#e2e4ec', maxWidth: '820px', margin: '0 auto 14px auto' }}>
-            Innovation with a touch of Pink. We bridge the gap between creative visual artistry and complex technological execution.
+          <Banner
+            src="/images/BANNERPink_Bunny.svg"
+            lightSrc="/images/BANNERPink_Bunny.svg"
+            alt={t.heroTitle}
+            variant="compact"
+            overlay={false}
+            className="mx-auto mb-3 max-w-xl border-0 bg-transparent min-h-0 p-1"
+          />
+          <p style={{ fontSize: '0.95rem', color: 'var(--color-text-secondary)', maxWidth: '820px', margin: '0 auto 14px auto' }}>
+            {t.heroTagline}
           </p>
           <Button variant="primary" size="md" onClick={handleExploreClick}>
-            EXPLORE SERVICES
+            {t.exploreCta}
           </Button>
         </div>
       </section>
@@ -58,40 +57,34 @@ const Home: React.FC = () => {
       {/* Services Section */}
       <section id="services" className="section services">
         <div className="container">
-          <h2>Our Services &amp; Story</h2>
+          <h2>{t.servicesHeading}</h2>
           <div className="gallery-grid">
-            {SERVICES.map((service) => (
-              <BasicCard
-                key={service.title}
-                title={service.title}
-                className="text-left"
-              >
-                <div className="flex flex-col gap-3">
-                  <Image
-                    src={service.src}
-                    alt={service.alt}
-                    aspectRatio="16/9"
-                    fit={service.fit}
-                    rounded="md"
-                    bordered={false}
-                    className={service.className}
-                  />
-                  <p className="m-0 text-sm text-[var(--color-text-secondary)]">
-                    {service.description}
-                  </p>
-                </div>
-              </BasicCard>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Skills Section */}
-      <section id="skills" className="section contact">
-        <div className="container">
-          <h2 style={{ fontSize: '1.35rem', marginBottom: '12px' }}>Skills &amp; Contributions</h2>
-          <div style={{ width: '100%', maxWidth: '1120px', margin: '0 auto' }}>
-            <GitLabGraph title="Commit Activity Dashboard" dataPoints={mockCommits} />
+            {t.services.map((service, idx) => {
+              const media = SERVICE_MEDIA[idx]
+              return (
+                <BasicCard
+                  key={service.title}
+                  title={service.title}
+                  border="animated"
+                  className="text-left"
+                >
+                  <div className="flex flex-col gap-3">
+                    <Image
+                      src={media.src}
+                      alt={media.alt}
+                      aspectRatio="16/9"
+                      fit={media.fit}
+                      rounded="md"
+                      bordered={false}
+                      className={media.className}
+                    />
+                    <p className="m-0 text-sm text-[var(--color-text-secondary)]">
+                      {service.description}
+                    </p>
+                  </div>
+                </BasicCard>
+              )
+            })}
           </div>
         </div>
       </section>

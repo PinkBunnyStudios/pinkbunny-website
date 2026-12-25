@@ -1,59 +1,68 @@
-import { Banner, Navbar, type NavbarItem } from '@pinkbunny/design-system';
-import { Home as HomeIcon, LayoutGrid, Mail, Users } from 'lucide-react';
+import { useState } from 'react';
+import {
+  Image,
+  Navbar,
+  useI18n,
+  type NavbarItem,
+} from '@pinkbunny/design-system';
+import {
+  Home as HomeIcon,
+  LayoutGrid,
+  Mail,
+  Users,
+} from 'lucide-react';
+import { SITE_TRANSLATIONS } from '../../i18n/siteTranslations';
+import Footer from '../Footer/Footer';
 import './Header.css';
 
+export type NavPageKey = 'home' | 'portfolio' | 'team' | 'contact';
+
 interface HeaderProps {
-    logoText?: string;
-    menuItems: string[];
-    activePage: 'home' | 'portfolio' | 'team' | 'contact';
-    onNavigate: (item: string) => void;
+  activePage: NavPageKey;
+  onNavigate: (page: NavPageKey) => void;
 }
 
-const NAV_ICONS: Record<string, NavbarItem['Icon']> = {
-    home: HomeIcon,
-    portfolio: LayoutGrid,
-    team: Users,
-    contact: Mail,
-};
+export default function Header({ activePage, onNavigate }: HeaderProps) {
+  const { locale } = useI18n();
+  const t = SITE_TRANSLATIONS[locale];
+  const [isCollapsed, setIsCollapsed] = useState(false);
 
-function toPageKey(item: string): string {
-    const normalized = item.toLowerCase();
-    if (normalized === 'the team') return 'team';
-    if (normalized === 'contact us') return 'contact';
-    return normalized;
-}
+  const navItems: NavbarItem<NavPageKey>[] = [
+    { id: 'home', label: t.nav.home, Icon: HomeIcon },
+    { id: 'portfolio', label: t.nav.portfolio, Icon: LayoutGrid },
+    { id: 'team', label: t.nav.team, Icon: Users },
+    { id: 'contact', label: t.nav.contact, Icon: Mail },
+  ];
 
-export default function Header({ menuItems, activePage, onNavigate }: HeaderProps) {
-    const navItems: NavbarItem[] = menuItems.map((item) => {
-        const pageKey = toPageKey(item);
-        return {
-            id: pageKey,
-            label: item,
-            Icon: NAV_ICONS[pageKey] ?? HomeIcon,
-        };
-    });
-
-    const handleSelect = (id: string) => {
-        const matched = menuItems.find((item) => toPageKey(item) === id);
-        onNavigate(matched ?? id);
-    };
-
-    return (
-        <header className="header px-6 pb-3">
-            <Banner
-                src="/images/BANNERPink_Bunny.svg"
-                alt="Pink Bunny Studios"
-                variant="compact"
-                overlay={false}
-                className="logo border-0 bg-transparent min-h-0 p-1"
+  return (
+    <aside
+      aria-label={t.nav.ariaLabel}
+      className={`header-sidebar flex w-full shrink-0 flex-col border-b border-border bg-bg-alt transition-[width,border-color] duration-200 hover:border-primary/60 md:sticky md:top-0 md:h-svh md:border-r md:border-b-0 ${
+        isCollapsed ? 'md:w-20' : 'md:w-64'
+      }`}
+    >
+      <Navbar<NavPageKey>
+        items={navItems}
+        activeId={activePage}
+        onSelect={(id) => onNavigate(id)}
+        collapsed={isCollapsed}
+        onToggleCollapse={() => setIsCollapsed((prev) => !prev)}
+        orientation="vertical"
+        ariaLabel={t.nav.ariaLabel}
+        header={
+          <div className="flex items-center gap-2">
+            <Image
+              src="/images/LOGOPink_Bunny.svg"
+              alt="Pink Bunny Studios"
+              fit="contain"
+              rounded="none"
+              bordered={false}
+              className="h-9 w-9 !bg-transparent"
             />
-            <Navbar
-                items={navItems}
-                activeId={activePage}
-                onSelect={handleSelect}
-                orientation="horizontal"
-                ariaLabel="Primary navigation"
-            />
-        </header>
-    );
+          </div>
+        }
+        footer={!isCollapsed ? <Footer copyrightName="PinkBunnyStudios" /> : undefined}
+      />
+    </aside>
+  );
 }

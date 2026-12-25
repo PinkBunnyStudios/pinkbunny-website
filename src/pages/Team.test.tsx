@@ -120,22 +120,17 @@ describe('Team & TeamProfile', () => {
       'mailto:alan.escudero.caporal@gmail.com'
     )
 
-    // Left Sider: Combined Credentials & Languages + Experience
-    const leftSider = screen.getByRole('complementary', { name: 'Credentials and experience' })
-    expect(leftSider).toHaveTextContent('Credentials & Languages')
-    expect(leftSider).toHaveTextContent('ITESM Campus Veracruz')
-    expect(leftSider).toHaveTextContent('SEP Cédula Profesional #7162565')
-    expect(leftSider).toHaveTextContent('Consensys Academy')
+    // Left Sider: Full-height Experience
+    const leftSider = screen.getByRole('complementary', { name: 'Experience' })
     expect(leftSider).toHaveTextContent('Experience')
     expect(leftSider).toHaveTextContent('Inter.mx')
     expect(screen.queryByText(/55-3334-7733/)).not.toBeInTheDocument()
 
-    // Right Sider: About (matching Experience/Contact style) + Contact
-    const rightSider = screen.getByRole('complementary', { name: 'About and contact' })
-    expect(rightSider).toHaveTextContent('About')
-    expect(rightSider).toHaveTextContent('PinkBunnyStudios')
-    expect(rightSider).toHaveTextContent('Contact')
-    expect(rightSider).toHaveTextContent('Download CV')
+    // Right Column: About + Contact + Credentials & Languages
+    expect(screen.getByText('PinkBunnyStudios')).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Credentials & Languages' })).toHaveTextContent('ITESM Campus Veracruz')
+    expect(screen.getByRole('region', { name: 'Credentials & Languages' })).toHaveTextContent('SEP Cédula Profesional #7162565')
+    expect(screen.getByRole('region', { name: 'Credentials & Languages' })).toHaveTextContent('Consensys Academy')
 
     // Featured Projects Carousel controls
     expect(screen.getByText('Slide 1 / 2')).toBeInTheDocument()

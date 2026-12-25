@@ -48,6 +48,41 @@
   );
 }
 
+[data-theme="light"] .animated-grid-bg {
+  background-color: #e4007c;
+}
+
+[data-theme="light"] .animated-grid-bg__glow {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 138, 198, 0.94) 0%,
+    rgba(244, 63, 158, 0.92) 45%,
+    rgba(228, 0, 124, 0.96) 80%,
+    rgba(176, 0, 94, 1) 100%
+  );
+}
+
+[data-theme="light"] .animated-grid-bg__svg {
+  opacity: 1;
+}
+
+[data-theme="light"] .animated-grid-bg__svg path {
+  stroke: rgba(255, 255, 255, 0.65);
+}
+
+[data-theme="light"] .animated-grid-bg__svg pattern rect {
+  stroke: #ffffff;
+  fill: rgba(255, 255, 255, 0.9);
+}
+
+[data-theme="light"] .animated-grid-bg__svg pattern circle {
+  fill: rgba(255, 255, 255, 0.85);
+}
+
+[data-theme="light"] .animated-grid-bg__vignette {
+  background: none;
+}
+
 @keyframes grid-rise-loop {
   0% {
     transform: translate3d(0, 0, 0);

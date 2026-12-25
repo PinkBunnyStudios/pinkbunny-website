@@ -1,15 +1,16 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
+import { I18nProvider, ThemeProvider } from '@pinkbunny/design-system'
 import Header from './Header'
 
 describe('Header', () => {
   it('marks the active navigation item with aria-current="page"', () => {
     render(
-      <Header
-        menuItems={['Home', 'Portfolio', 'The Team', 'Contact Us']}
-        activePage="portfolio"
-        onNavigate={vi.fn()}
-      />,
+      <I18nProvider defaultLocale="en">
+        <ThemeProvider defaultTheme="dark">
+          <Header activePage="portfolio" onNavigate={vi.fn()} />
+        </ThemeProvider>
+      </I18nProvider>,
     )
 
     expect(screen.getByRole('button', { name: 'Portfolio' })).toHaveAttribute(
@@ -21,17 +22,28 @@ describe('Header', () => {
     )
   })
 
-  it('calls onNavigate with the matched item when clicked', () => {
+  it('calls onNavigate and toggles footer visibility on minimize', () => {
     const onNavigate = vi.fn()
     render(
-      <Header
-        menuItems={['Home', 'Portfolio', 'The Team', 'Contact Us']}
-        activePage="home"
-        onNavigate={onNavigate}
-      />,
+      <I18nProvider defaultLocale="en">
+        <ThemeProvider defaultTheme="dark">
+          <Header activePage="home" onNavigate={onNavigate} />
+        </ThemeProvider>
+      </I18nProvider>,
     )
 
+    expect(screen.getByRole('contentinfo')).toBeInTheDocument()
+    expect(screen.getAllByRole('img', { name: 'Pink Bunny Studios' })).toHaveLength(2)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Collapse sidebar' }))
+    expect(screen.queryByRole('contentinfo')).not.toBeInTheDocument()
+    expect(screen.queryByRole('img', { name: 'Pink Bunny Studios' })).not.toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Expand sidebar' }))
+    expect(screen.getByRole('contentinfo')).toBeInTheDocument()
+    expect(screen.getAllByRole('img', { name: 'Pink Bunny Studios' })).toHaveLength(2)
+
     fireEvent.click(screen.getByRole('button', { name: 'The Team' }))
-    expect(onNavigate).toHaveBeenCalledWith('The Team')
+    expect(onNavigate).toHaveBeenCalledWith('team')
   })
 })

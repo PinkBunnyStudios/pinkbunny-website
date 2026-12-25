@@ -1,5 +1,6 @@
-import { BasicCard } from "@pinkbunny/design-system";
+import { BasicCard, useOptionalI18n } from "@pinkbunny/design-system";
 import type { ContactInfo } from "../../data/team";
+import { SITE_TRANSLATIONS } from "../../i18n/siteTranslations";
 import {
   DownloadIcon,
   EmailIcon,
@@ -16,10 +17,13 @@ export interface TeamContactCardProps {
  * Displays social links, direct email, and CV download action for a team member.
  */
 export function TeamContactCard({ contact }: TeamContactCardProps) {
+  const i18n = useOptionalI18n();
+  const t = SITE_TRANSLATIONS[i18n?.locale ?? "en"].team;
+
   return (
     <div id="contact">
-      <BasicCard title="Contact" className="text-left">
-        <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
+      <BasicCard title={t.contactHeading} className="text-left">
+        <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
           {contact.github && (
             <li>
               <a
@@ -84,13 +88,13 @@ export function TeamContactCard({ contact }: TeamContactCardProps) {
               <span className="team-profile__contact-icon">
                 <DownloadIcon />
               </span>
-              <span>Download CV</span>
+              <span>{t.downloadCv}</span>
             </a>
           </li>
         </ul>
 
-        <p className="mt-4 mb-0 text-center text-xs text-[var(--color-text-muted)]">
-          Let&rsquo;s build together
+        <p className="mt-2 mb-0 text-center text-xs text-[var(--color-text-muted)]">
+          {t.buildTogether}
         </p>
       </BasicCard>
     </div>

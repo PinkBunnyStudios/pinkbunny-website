@@ -25,8 +25,8 @@ Welcome to the **PinkBunnyStudios Oficial Website** repository! This project hos
 
 Ensure you have the following installed:
 
-- **Node.js** (v14.x or higher)
-- **npm** or **yarn** (package manager)
+- **Node.js** (v22.x recommended)
+- **npm** (package manager)
 
 ### Installation
 
@@ -128,67 +128,33 @@ When submitting a pull request:
 
 ## 🎨 Design System
 
-### Color Palette
+### Color Palette (`@pinkbunny/design-system` v0.3.7)
 
 ```css
 :root {
-  /* Primary Colors */
-  --color-primary: #ff006e;
-  --color-primary-dark: #e60063;
-  --color-primary-light: #ff4da6;
+  /* Canonical Rosa Mexicano Tokens */
+  --color-primary: #e4007c;
+  --color-primary-hover: #ff2a9d;
+  --color-primary-deep: #b0005e;
+  --color-secondary: #00e4c8;
+  --color-cobalt: #007ce4;
+  --color-violet: #7c00e4;
 
-  /* Secondary Colors */
-  --color-secondary: #2a9d8f;
-  --color-secondary-dark: #227f75;
-  --color-secondary-light: #38b8a6;
-
-  /* Accent Colors */
-  --color-accent-purple: #a855f7;
-  --color-accent-orange: #f59e0b;
-  --color-accent-teal: #14b8a6;
-
-  /* Neutral Colors */
-  --color-text-primary: #1a1a2e;
-  --color-text-secondary: #4a5568;
-  --color-text-muted: #718096;
-  --color-border: #e2e8f0;
-  --color-background: #f8fafc;
-  --color-white: #ffffff;
+  /* Dark Surface Defaults */
+  --color-bg: #000000;
+  --color-bg-alt: #050409;
+  --color-surface: #16161f;
+  --color-elevated: #1e1e2a;
+  --color-border: #2a2a38;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #e2e4ec;
 }
 ```
 
 ### Typography
 
-```css
-/* Fonts (from Google Fonts) */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
-
-body {
-  font-family: 'Inter', sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--color-text-primary);
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Poppins', sans-serif;
-  font-weight: 600;
-}
-
-/* Headings */
-h1 { font-size: 3rem; line-height: 1.1; }
-h2 { font-size: 2.5rem; line-height: 1.2; }
-h3 { font-size: 2rem; line-height: 1.3; }
-h4 { font-size: 1.5rem; line-height: 1.4; }
-h5 { font-size: 1.25rem; line-height: 1.4; }
-h6 { font-size: 1.125rem; line-height: 1.4; }
-
-/* Buttons */
-.btn {
-  font-family: 'Poppins', sans-serif;
-  font-weight: 600;
-}
-```
+- **Primary / Body / Titles:** `JetBrains Mono` (`var(--font-mono)` / `var(--font-title)`), bundled via `@pinkbunny/design-system` v0.3.7.
+- **Secondary UI Sans:** `Inter` (`var(--font-sans)`).
 
 ### Spacing System
 
@@ -213,8 +179,8 @@ The website is designed with internationalization (i18n) in mind. All user-facin
 
 ### Current Languages
 
-- **en** - English (default)
-- **es** - Spanish (partial)
+- **en** - English (default, full coverage)
+- **es** - Spanish (full coverage via `src/i18n/siteTranslations.ts` and `@pinkbunny/design-system` `I18nProvider` / `Configuration`)
 
 ### Adding a New Language
 
