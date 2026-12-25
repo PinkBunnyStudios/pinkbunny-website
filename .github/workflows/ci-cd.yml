@@ -3,7 +3,6 @@ name: Website CI/CD (Cloudflare Workers)
 on:
   push:
     branches: [main]
-    tags: ["v*"]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -69,7 +68,7 @@ jobs:
           command: versions upload --preview-alias pr-${{ github.event.pull_request.number }}
 
   deploy:
-    if: ${{ github.event_name == 'push' && !inputs.rollback }}
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && !inputs.rollback }}
     needs: ci
     runs-on: ubuntu-latest
     environment:
