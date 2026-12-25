@@ -14,27 +14,43 @@ export default function Footer({ copyrightName }: FooterProps) {
     const [apiMessage, setApiMessage] = useState<string | null>(null);
     const [hasError, setHasError] = useState(false);
 
+    const apiUrl = import.meta.env.VITE_API_URL || '/api/';
+
     useEffect(() => {
-        // Nginx configuration maps /api to pinkbunny-api service
-        fetch('/api/')
-            .then((res) => {
+        let active = true;
+        // Nginx maps /api to pinkbunny-api locally; on static Workers without /api,
+        // SPA fallback returns text/html which must not be rendered into the footer.
+        fetch(apiUrl)
+            .then(async (res) => {
                 if (!res.ok) {
                     throw new Error(`HTTP error! status: ${res.status}`);
                 }
-                return res.text();
-            })
-            .then((data) => {
-                setApiMessage(data);
+                const contentType = res.headers.get('content-type') || '';
+                const text = (await res.text()).trim();
+                if (!active) return;
+                if (
+                    contentType.includes('text/html') ||
+                    /^<!doctype|^<html/i.test(text)
+                ) {
+                    setApiMessage(null);
+                    setHasError(false);
+                    return;
+                }
+                setApiMessage(text || null);
                 setHasError(false);
             })
             .catch((err) => {
+                if (!active) return;
                 console.error('Error fetching API message:', err);
                 setHasError(true);
             });
-    }, []);
+        return () => {
+            active = false;
+        };
+    }, [apiUrl]);
 
     return (
-        <footer className="border-t border-[var(--color-border)] pt-3 text-center text-xs text-[var(--color-text-muted)]">
+        <footer className="text-center text-xs text-[var(--color-text-muted)]">
             <Image
                 src="/images/LOGOPink_Bunny.svg"
                 alt="Pink Bunny Studios"
@@ -49,9 +65,11 @@ export default function Footer({ copyrightName }: FooterProps) {
             <p className="mt-1 mb-0 text-[11px] leading-snug text-[var(--color-text-muted)]">
                 {t.tagline}
             </p>
-            <div className="api-message mt-1.5 text-[11px] font-mono text-[var(--color-primary)]">
-                {apiMessage ?? (hasError ? t.errorApi : t.loadingApi)}
-            </div>
+            {(apiMessage || hasError) && (
+                <div className="api-message mt-1.5 break-words text-[11px] font-mono text-[var(--color-primary)]">
+                    {apiMessage ?? t.errorApi}
+                </div>
+            )}
         </footer>
     );
 }
