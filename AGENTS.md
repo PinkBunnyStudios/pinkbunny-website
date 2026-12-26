@@ -4,29 +4,24 @@ Welcome to the central command for the PinkbunnyStudios Official Website. This f
 
 ## 1. Core Architecture
 
-- **Framework:** React 18+ (TypeScript)
+- **Framework:** React 19 (TypeScript), SPA estática
 - **Build Tool:** Vite
-- **Styling:** Vanilla CSS (Modular preferred). No TailwindCSS unless explicitly authorized.
-- **State Management:** React Context / Hooks for UI state; no heavy libraries unless needed.
+- **Styling:** Tailwind CSS 4 + `@pinkbunny/design-system`.
+- **State Management:** TanStack Query for server data; React hooks for UI state. Redux Toolkit only when global state appears.
 - **Production Server:** Nginx (for serving the static distribution bundle with SPA routing)
 - **Containerization:** Docker & Docker Compose for isolation, consistency, and dev-to-prod alignment.
 
 ## 2. Workspace Conventions
 
 - **Components:** Functional components only. Use PascalCase for filenames and directory names.
-- **File Structure:**
-    - `src/components/`: Reusable UI elements.
-    - `src/pages/`: Main view entries.
-    - `src/hooks/`: Custom React hooks.
-    - `src/styles/`: Global styles and CSS modules.
-    - `src/assets/`: Static assets (images, fonts).
+- **File Structure:** feature-based. See `CLAUDE.md` and `.claude/rules/`, the source of truth.
 - **Naming:** camelCase for variables/functions; PascalCase for Types/Interfaces/Components.
 
 ## 3. Engineering Mandates
 
 - **Type Safety:** 100% TypeScript coverage. No `any`.
 - **Testing:** Vitest for unit/integration tests.
-- **Performance:** Optimize for LCP and minimal bundle size. Use React.lazy for routes.
+- **Performance:** Optimize for LCP and minimal bundle size.
 
 ## 4. Containerization & Environment Orchestration
 

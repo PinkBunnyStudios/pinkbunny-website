@@ -1,0 +1,14 @@
+/*
+ * Única entrada de estilos del sitio. Los estilos globales van dentro de
+ * @layer para que las utilidades de Tailwind siempre puedan sobrescribirlos.
+ */
+@import 'tailwindcss';
+
+/*
+ * Genera también las utilidades que usa el design system, para que sus
+ * variantes (md:, hover:) queden en el orden correcto frente a las del sitio.
+ */
+@source '../../node_modules/@pinkbunny/design-system/temp/dist_lib';
+
+@import './theme.css';
+@import './base.css';

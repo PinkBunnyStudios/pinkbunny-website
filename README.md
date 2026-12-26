@@ -25,7 +25,7 @@ Welcome to the **PinkBunnyStudios Oficial Website** repository! This project hos
 
 Ensure you have the following installed:
 
-- **Node.js** (v22.x recommended)
+- **Node.js** >= 22.22
 - **npm** (package manager)
 
 ### Installation
@@ -53,40 +53,13 @@ Ensure you have the following installed:
    yarn dev
    ```
 
-4. Open your browser and navigate to: `http://localhost:3000`
+4. Open your browser and navigate to: `http://localhost:5173`
 
 ---
 
 ## 📂 Project Structure
 
-```bash
-pinkbunny-website/
-├── src/
-│   ├── pages/          # All website pages (Home, Projects, News, etc.)
-│   ├── components/     # Reusable UI components
-│   ├── assets/         # Images, fonts, and static files
-│   │   ├── images/     # Project screenshots, team photos
-│   │   └── fonts/      # Custom fonts
-│   ├── styles/         # Global styles and themes
-│   ├── layouts/        # Page layouts (header, footer, navigation)
-│   ├── services/       # API integrations and data fetching
-│   ├── utils/          # Utility functions and helpers
-│   └── store/          # State management (if applicable)
-├── public/             # Static assets served directly
-├── scripts/            # Build scripts and automation
-├── documentation/      # Project documentation
-│   ├── development/    # Development guidelines
-│   ├── api/            # API documentation
-│   └── user-guide.md   # User guide
-├── .github/            # GitHub configuration and workflows
-├── .vscode/            # VS Code settings
-├── .eslintrc.js        # ESLint configuration
-├── .prettierrc.js      # Prettier configuration
-├── tailwind.config.js  # Tailwind CSS configuration
-├── tsconfig.json       # TypeScript configuration
-├── package.json        # Project dependencies and scripts
-└── README.md           # This file
-```
+Vite + React 19 SPA with a feature-based layout under `src/`. See [CLAUDE.md](CLAUDE.md) for commands, folders and rules.
 
 ---
 
@@ -180,29 +153,11 @@ The website is designed with internationalization (i18n) in mind. All user-facin
 ### Current Languages
 
 - **en** - English (default, full coverage)
-- **es** - Spanish (full coverage via `src/i18n/siteTranslations.ts` and `@pinkbunny/design-system` `I18nProvider` / `Configuration`)
+- **es** - Spanish (full coverage via `src/shared/i18n/siteTranslations.ts` and `@pinkbunny/design-system` `I18nProvider` / `Configuration`)
 
 ### Adding a New Language
 
-1. Create a new language file in `src/locales/`:
-
-   ```bash
-   cp src/locales/en.json src/locales/fr.json
-   ```
-
-2. Translate all keys in the new file
-
-3. Register the new language in `src/i18n.js`:
-
-   ```javascript
-   const messages = {
-     en: require('./locales/en.json'),
-     es: require('./locales/es.json'),
-     fr: require('./locales/fr.json'), // Add new language here
-   };
-   ```
-
-4. Update the language switcher component to include the
+Add the locale to `src/shared/i18n/siteTranslations.ts` (the design system must support it too).
 
 ## ✍️ Authors
 
