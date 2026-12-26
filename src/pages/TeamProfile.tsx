@@ -16,6 +16,7 @@ import { ProjectsCarousel } from "../components/Team/ProjectsCarousel";
 import { TeamContactCard } from "../components/Team/TeamContactCard";
 import { TeamCredentialsCard } from "../components/Team/TeamCredentialsCard";
 import { TeamExperienceCard } from "../components/Team/TeamExperienceCard";
+import { useGitHubContributions } from "../hooks/useGitHubContributions";
 import "./TeamProfile.css";
 
 export interface TeamProfileProps {
@@ -44,6 +45,10 @@ export function TeamProfile({ member, slug, onBack }: TeamProfileProps) {
     member ?? (slug ? getTeamMemberBySlug(slug) : undefined) ?? TEAM_MEMBERS[0];
 
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const githubContributions = useGitHubContributions(
+    activeMember.githubUsername,
+    activeMember.contributions,
+  );
 
   const hasCredentials =
     Boolean(activeMember.education?.length) ||
@@ -129,7 +134,12 @@ export function TeamProfile({ member, slug, onBack }: TeamProfileProps) {
           >
             <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(230px,1fr)] xl:flex-1">
               <div className="team-profile__aligned-card flex min-w-0 flex-col overflow-hidden">
-                <ContributionHeatmap contributions={activeMember.contributions} />
+                <ContributionHeatmap
+                  contributions={githubContributions.days}
+                  totalContributionsOverride={
+                    githubContributions.totalContributions
+                  }
+                />
               </div>
               <div className="team-profile__aligned-card flex min-w-0 flex-col overflow-hidden">
                 <LanguageDonut languages={activeMember.languageSplit} />

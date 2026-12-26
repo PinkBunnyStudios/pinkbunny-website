@@ -70,6 +70,7 @@ export interface TeamMember {
     slug: string;
     name: string;
     fullName?: string;
+    githubUsername?: string;
     role: string;
     statusLabel: string;
     headline: string;
@@ -146,6 +147,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
         slug: "alan-escudero",
         name: "Alan Escudero",
         fullName: "Alan Enrique Escudero Caporal",
+        githubUsername: "Genzan",
         role: "Technical Lead",
         statusLabel: "Open to Opportunities",
         headline: "Hey, I'm Alan. I build reliable, high-impact digital products.",
