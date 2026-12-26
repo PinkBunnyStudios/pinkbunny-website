@@ -15,8 +15,6 @@
 # --- Docker build context ---
 /dist/
 **/dist/
-/public/
-**/public/
 /node_modules/
 **/node_modules/
 /site/
