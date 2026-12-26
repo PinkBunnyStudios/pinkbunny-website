@@ -94,7 +94,7 @@ export function TeamProfile({ member, slug, onBack }: TeamProfileProps) {
                 alt={`${activeMember.name} portrait`}
                 initials={getInitials(activeMember.name)}
                 size="lg"
-                shape="rounded"
+                shape="square"
               />
             </div>
           </section>
