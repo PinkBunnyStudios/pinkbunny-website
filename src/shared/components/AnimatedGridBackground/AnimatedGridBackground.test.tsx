@@ -20,6 +20,6 @@ describe('AnimatedGridBackground', () => {
     render(<AnimatedGridBackground className="custom-bg-layer" />)
 
     const bg = screen.getByTestId('animated-grid-bg')
-    expect(bg).toHaveClass('animated-grid-bg', 'custom-bg-layer')
+    expect(bg).toHaveClass('custom-bg-layer')
   })
 })

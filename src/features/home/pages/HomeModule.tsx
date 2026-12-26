@@ -32,8 +32,11 @@ const HomeModule = () => {
   return (
     <div className="flex w-full flex-col justify-center gap-10 py-8">
       {/* Intro Section */}
-      <section id="home" className="section intro">
-        <div className="container">
+      <section
+        id="home"
+        className="py-[clamp(12px,1.8svh,24px)] text-center max-[769px]:py-10"
+      >
+        <div className="container mx-auto w-full grow px-6 py-3 text-center max-[769px]:p-[15px]">
           <Banner
             src="/images/BANNERPink_Bunny.svg"
             lightSrc="/images/BANNERPink_Bunny.svg"
@@ -59,10 +62,15 @@ const HomeModule = () => {
       </section>
 
       {/* Services Section */}
-      <section id="services" className="section services">
-        <div className="container">
-          <h2>{t.servicesHeading}</h2>
-          <div className="gallery-grid">
+      <section
+        id="services"
+        className="py-[clamp(12px,1.8svh,24px)] text-center max-[769px]:py-10"
+      >
+        <div className="container mx-auto w-full grow px-6 py-3 text-center max-[769px]:p-[15px]">
+          <h2 className="light:text-white light:[text-shadow:0_2px_12px_rgba(0,0,0,0.22)]">
+            {t.servicesHeading}
+          </h2>
+          <div className="mt-4 grid grid-cols-3 gap-5 max-md:grid-cols-1">
             {t.services.map((service, idx) => {
               const media = SERVICE_MEDIA[idx]
               return (
@@ -70,7 +78,7 @@ const HomeModule = () => {
                   key={service.title}
                   title={service.title}
                   border="animated"
-                  className="text-left"
+                  className="text-left [&>h3]:text-text-primary!"
                 >
                   <div className="flex flex-col gap-3">
                     <Image

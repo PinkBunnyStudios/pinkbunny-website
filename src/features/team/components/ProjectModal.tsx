@@ -1,7 +1,6 @@
 import { Badge, Button, Modal } from '@pinkbunny/design-system'
 import type { ProjectItem } from '../interfaces/team.interface'
 import useTranslations from '~/shared/hooks/useTranslations'
-import '../styles/ProjectModal.css'
 
 export interface ProjectModalProps {
   project: ProjectItem | null
@@ -54,12 +53,19 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
       footer={footer}
     >
       {project && (
-        <div className="project-modal__body">
-          <p className="project-modal__description">{project.description}</p>
+        <div className="font-mono text-text-secondary">
+          <p className="m-0 mb-5 text-[0.95rem] leading-[1.6] text-text-secondary">
+            {project.description}
+          </p>
 
-          <div className="project-modal__section">
-            <h4 className="project-modal__section-title">{t.modalTechStack}</h4>
-            <ul className="project-modal__tags" aria-label="Technologies used">
+          <div className="mb-5 last:mb-0">
+            <h4 className="m-0 mb-2.5 text-left font-mono text-[0.8125rem] font-bold tracking-[0.06em] text-text-muted uppercase">
+              {t.modalTechStack}
+            </h4>
+            <ul
+              className="m-0 flex list-none flex-wrap gap-2 p-0"
+              aria-label="Technologies used"
+            >
               {project.techStack.map((tech) => (
                 <li key={tech}>
                   <Badge variant="pink" size="sm">
@@ -70,13 +76,16 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
             </ul>
           </div>
 
-          <div className="project-modal__section">
-            <h4 className="project-modal__section-title">
+          <div className="mb-5 last:mb-0">
+            <h4 className="m-0 mb-2.5 text-left font-mono text-[0.8125rem] font-bold tracking-[0.06em] text-text-muted uppercase">
               {t.modalHighlights}
             </h4>
-            <ul className="project-modal__highlights">
+            <ul className="m-0 flex flex-col gap-2 pl-5">
               {project.highlights.map((item) => (
-                <li key={item} className="project-modal__highlight-item">
+                <li
+                  key={item}
+                  className="text-[0.9rem] leading-[1.55] text-text-secondary marker:text-primary"
+                >
                   {item}
                 </li>
               ))}

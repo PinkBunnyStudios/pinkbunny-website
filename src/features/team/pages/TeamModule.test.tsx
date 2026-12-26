@@ -136,7 +136,6 @@ describe('Team & TeamProfile', () => {
     )
     const cvLink = screen.getByRole('link', { name: 'Download CV' })
     expect(cvLink).toHaveAttribute('href', '/cv/CV_ALAN.pdf')
-    expect(cvLink).toHaveClass('team-profile__contact-link')
     expect(screen.getByRole('link', { name: 'Email' })).toHaveAttribute(
       'href',
       'mailto:alan.escudero.caporal@gmail.com',

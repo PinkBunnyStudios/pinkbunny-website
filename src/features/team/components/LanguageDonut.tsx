@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { DonutChart } from '@pinkbunny/design-system'
 import type { LanguageSlice } from '../interfaces/team.interface'
+import { TELEMETRY_PANEL } from './profile.styles'
 import useTranslations from '~/shared/hooks/useTranslations'
 
 export interface LanguageDonutProps {
@@ -26,7 +27,7 @@ function LanguageDonut({ languages }: LanguageDonutProps) {
   return (
     <section
       aria-label={t.languageSplitHeading}
-      className="flex h-full min-h-0 flex-1 flex-col"
+      className={`${TELEMETRY_PANEL} xl:[&_.h-48.w-48]:size-[clamp(220px,24svh,260px)]! xl:[&_svg]:size-[clamp(220px,24svh,260px)]!`}
     >
       <DonutChart title={t.languageSplitHeading} slices={slices} />
     </section>

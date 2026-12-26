@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { ContributionHeatmap as DsContributionHeatmap } from '@pinkbunny/design-system'
 import type { ContributionCell } from '../interfaces/team.interface'
+import { TELEMETRY_PANEL } from './profile.styles'
 import useTranslations from '~/shared/hooks/useTranslations'
 
 export interface ContributionHeatmapProps {
@@ -24,10 +25,7 @@ function ContributionHeatmap({
   const totalContributions = totalContributionsOverride ?? computedTotal
 
   return (
-    <section
-      aria-label={t.contributionsHeading}
-      className="flex h-full min-h-0 flex-1 flex-col"
-    >
+    <section aria-label={t.contributionsHeading} className={TELEMETRY_PANEL}>
       <DsContributionHeatmap
         days={contributions}
         title={t.contributionsHeading}

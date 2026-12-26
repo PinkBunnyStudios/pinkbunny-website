@@ -45,10 +45,10 @@ function TeamExperienceCard({ experience }: TeamExperienceCardProps) {
     <div id="experience" className="xl:flex xl:min-h-0 xl:flex-1 xl:flex-col">
       <BasicCard
         title={t.experienceHeading}
-        className="text-left xl:flex xl:min-h-0 xl:flex-1 xl:flex-col"
+        className="text-left [&>h3]:text-text-primary! xl:flex! xl:h-full xl:min-h-0 xl:flex-1 xl:flex-col xl:[&>div]:flex xl:[&>div]:min-h-0 xl:[&>div]:flex-1 xl:[&>div]:flex-col"
       >
         <div className="xl:flex xl:min-h-0 xl:flex-1 xl:flex-col xl:overflow-y-auto xl:pr-1.5">
-          <ol className="relative m-0 flex list-none flex-col gap-3 border-l border-primary-deep pl-5">
+          <ol className="relative m-0 flex list-none flex-col gap-3 border-l border-primary-deep pl-5 xl:h-full xl:flex-[1_1_100%] xl:justify-between">
             {experience.map((entry) => (
               <li
                 key={`${entry.year}-${entry.title}`}

@@ -18,7 +18,10 @@ function TeamCredentialsCard({ member }: TeamCredentialsCardProps) {
       aria-label={t.credentialsHeading}
       className="shrink-0"
     >
-      <BasicCard title={t.credentialsHeading} className="text-left">
+      <BasicCard
+        title={t.credentialsHeading}
+        className="text-left [&>h3]:text-text-primary!"
+      >
         <div className="flex flex-col gap-2.5">
           {member.education && member.education.length > 0 && (
             <div className="flex flex-col gap-1.5">

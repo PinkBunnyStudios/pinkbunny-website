@@ -1,5 +1,4 @@
 import React, { useId } from 'react'
-import './AnimatedGridBackground.css'
 
 export interface AnimatedGridBackgroundProps {
   /** Optional additional CSS class name. */
@@ -18,17 +17,17 @@ const AnimatedGridBackground: React.FC<AnimatedGridBackgroundProps> = ({
 
   return (
     <div
-      className={`animated-grid-bg ${className}`.trim()}
+      className={`pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[var(--color-bg,#0a0a0f)] light:bg-[#e4007c] ${className}`.trim()}
       aria-hidden="true"
       data-testid="animated-grid-bg"
     >
       {/* Ambient bottom glow matching the reference violet-magenta horizon */}
-      <div className="animated-grid-bg__glow" />
+      <div className="absolute inset-0 bg-grid-glow light:bg-grid-glow-light" />
 
       {/* Seamless upward-scrolling SVG grid layer */}
-      <div className="animated-grid-bg__track">
+      <div className="absolute top-0 left-0 h-[calc(100%+160px)] w-full animate-grid-rise will-change-transform motion-reduce:animate-none">
         <svg
-          className="animated-grid-bg__svg"
+          className="block size-full light:[&_path]:stroke-[rgba(255,255,255,0.65)] light:[&_pattern_circle]:fill-[rgba(255,255,255,0.85)] light:[&_pattern_rect]:fill-[rgba(255,255,255,0.9)] light:[&_pattern_rect]:stroke-white"
           xmlns="http://www.w3.org/2000/svg"
           width="100%"
           height="100%"
@@ -117,7 +116,7 @@ const AnimatedGridBackground: React.FC<AnimatedGridBackgroundProps> = ({
       </div>
 
       {/* Top darkness fade so upper content stays crisp and readable */}
-      <div className="animated-grid-bg__vignette" />
+      <div className="absolute inset-0 bg-grid-vignette light:bg-none" />
     </div>
   )
 }

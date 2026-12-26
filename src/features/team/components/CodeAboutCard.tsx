@@ -21,8 +21,11 @@ function CodeAboutCard({ about }: CodeAboutCardProps) {
   ]
 
   return (
-    <BasicCard title={t.aboutHeading} className="text-left">
-      <dl className="m-0 flex flex-col gap-2">
+    <BasicCard
+      title={t.aboutHeading}
+      className="text-left [&>h3]:text-text-primary!"
+    >
+      <dl className="m-0 flex flex-col gap-2 xl:gap-1">
         {entries.map((item) => (
           <div key={item.label} className="flex flex-col gap-0.5">
             <dt className="font-mono text-xs font-semibold text-[var(--color-primary)]">

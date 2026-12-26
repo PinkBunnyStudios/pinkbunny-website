@@ -26,7 +26,7 @@ src/
   features/<feature>/  api/ hooks/ pages/ components/ interfaces/ data/
   shared/              api/ components/ hooks/ http/ i18n/ routes/ utils/
   interfaces/          Tipos globales (IBaseApi<T>)
-  styles/              index.css (única entrada), theme.css, base.css
+  styles/              index.css (único CSS: entrada y tokens de Tailwind)
   test/                setup, utilidades y tests de la app
 ```
 

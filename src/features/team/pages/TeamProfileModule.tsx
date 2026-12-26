@@ -10,8 +10,8 @@ import ProjectsCarousel from '../components/ProjectsCarousel'
 import TeamContactCard from '../components/TeamContactCard'
 import TeamCredentialsCard from '../components/TeamCredentialsCard'
 import TeamExperienceCard from '../components/TeamExperienceCard'
+import { ALIGNED_CARD } from '../components/profile.styles'
 import useTeamProfile from '../hooks/useTeamProfile'
-import '../styles/TeamProfile.css'
 
 const TeamProfileModule = () => {
   const t = useTranslations().team
@@ -48,17 +48,19 @@ const TeamProfileModule = () => {
           </aside>
 
           <section
-            className="team-profile__hero order-1 min-w-0 xl:order-none xl:col-start-2 xl:row-start-1"
+            className="order-1 mb-0 grid min-w-0 grid-cols-[65fr_35fr] items-center gap-[clamp(16px,3vw,40px)] max-lg:mb-16 max-lg:grid-cols-1 max-lg:gap-8 xl:order-none xl:col-start-2 xl:row-start-1"
             aria-label="Member overview"
           >
-            <div className="team-profile__hero-copy">
+            <div className="flex flex-col items-start gap-5">
               <Badge variant="status" size="sm">
                 {member.statusLabel}
               </Badge>
-              <h1 className="team-profile__headline">{member.headline}</h1>
+              <h1 className="m-0 text-left font-title text-[length:clamp(1.25rem,min(2vw,3svh),2.05rem)] leading-[1.15] font-extrabold tracking-[-0.02em] text-text-primary normal-case max-md:text-[2.25rem]">
+                {member.headline}
+              </h1>
             </div>
 
-            <div className="team-profile__hero-media">
+            <div className="flex justify-end max-lg:justify-start xl:[&>div]:size-[clamp(132px,16svh,176px)]!">
               <Avatar
                 src={member.avatar}
                 alt={`${member.name} portrait`}
@@ -71,17 +73,20 @@ const TeamProfileModule = () => {
 
           <div
             id="about"
-            className="team-profile__aligned-card order-4 min-w-0 xl:order-none xl:col-start-3 xl:row-start-1 xl:flex xl:flex-col"
+            className={`${ALIGNED_CARD} order-4 xl:order-none xl:col-start-3 xl:row-start-1 xl:flex xl:flex-col`}
           >
             <CodeAboutCard about={member.about} />
           </div>
 
           <section
             id="work"
-            className="team-profile__work order-2 flex min-w-0 flex-col gap-2 xl:order-none xl:col-start-2 xl:row-start-2 xl:min-h-0 xl:justify-center"
+            className="order-2 flex min-w-0 flex-col gap-2 xl:order-none xl:col-start-2 xl:row-start-2 xl:min-h-0 xl:justify-center xl:[&_.aspect-video]:aspect-auto! xl:[&_.aspect-video]:h-[clamp(115px,21svh,210px)]!"
             aria-labelledby="featured-projects-heading"
           >
-            <h2 id="featured-projects-heading" className="team-profile__h2">
+            <h2
+              id="featured-projects-heading"
+              className="m-0 mb-2 text-left font-code text-[1.25rem] font-extrabold tracking-[-0.02em] text-text-primary"
+            >
               {t.featuredProjectsHeading}
             </h2>
             <ProjectsCarousel
@@ -91,7 +96,7 @@ const TeamProfileModule = () => {
           </section>
 
           <div
-            className="team-profile__aligned-card order-6 min-w-0 xl:order-none xl:col-start-3 xl:row-start-2 xl:flex xl:flex-col"
+            className={`${ALIGNED_CARD} order-6 xl:order-none xl:col-start-3 xl:row-start-2 xl:flex xl:flex-col`}
             aria-label="Contact"
           >
             <TeamContactCard contact={member.contact} />
@@ -103,20 +108,22 @@ const TeamProfileModule = () => {
             aria-label="Developer telemetry"
           >
             <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(230px,1fr)] xl:flex-1">
-              <div className="team-profile__aligned-card flex min-w-0 flex-col overflow-hidden">
+              <div className={`${ALIGNED_CARD} flex flex-col overflow-hidden`}>
                 <ContributionHeatmap
                   contributions={contributions.days}
                   totalContributionsOverride={contributions.totalContributions}
                 />
               </div>
-              <div className="team-profile__aligned-card flex min-w-0 flex-col overflow-hidden">
+              <div className={`${ALIGNED_CARD} flex flex-col overflow-hidden`}>
                 <LanguageDonut languages={member.languageSplit} />
               </div>
             </div>
           </section>
 
           {hasCredentials && (
-            <div className="team-profile__aligned-card order-7 min-w-0 xl:order-none xl:col-start-3 xl:row-start-3 xl:flex xl:flex-col">
+            <div
+              className={`${ALIGNED_CARD} order-7 xl:order-none xl:col-start-3 xl:row-start-3 xl:flex xl:flex-col`}
+            >
               <TeamCredentialsCard member={member} />
             </div>
           )}

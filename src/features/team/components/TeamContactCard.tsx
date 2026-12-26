@@ -9,6 +9,10 @@ import {
   LinkedInIcon,
 } from './TeamSocialIcons'
 
+const LINK_CLASS =
+  'inline-flex min-h-11 items-center gap-3 rounded-lg -ml-2.5 px-2.5 py-1.5 text-[0.9375rem] font-medium text-text-primary no-underline transition-[color,transform,background-color] duration-200 ease-[ease] hover:[transform:translateX(4px)] hover:bg-[rgba(228,0,124,0.08)] hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary xl:min-h-[34px] xl:py-1 xl:text-[0.875rem]'
+const ICON_CLASS = 'inline-flex items-center justify-center text-primary'
+
 export interface TeamContactCardProps {
   contact: ContactInfo
 }
@@ -21,7 +25,10 @@ function TeamContactCard({ contact }: TeamContactCardProps) {
 
   return (
     <div id="contact">
-      <BasicCard title={t.contactHeading} className="text-left">
+      <BasicCard
+        title={t.contactHeading}
+        className="text-left [&>h3]:text-text-primary!"
+      >
         <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
           {contact.github && (
             <li>
@@ -29,9 +36,9 @@ function TeamContactCard({ contact }: TeamContactCardProps) {
                 href={contact.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="team-profile__contact-link"
+                className={LINK_CLASS}
               >
-                <span className="team-profile__contact-icon">
+                <span className={ICON_CLASS}>
                   <GitHubIcon />
                 </span>
                 <span>GitHub</span>
@@ -44,9 +51,9 @@ function TeamContactCard({ contact }: TeamContactCardProps) {
                 href={contact.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="team-profile__contact-link"
+                className={LINK_CLASS}
               >
-                <span className="team-profile__contact-icon">
+                <span className={ICON_CLASS}>
                   <LinkedInIcon />
                 </span>
                 <span>LinkedIn</span>
@@ -59,9 +66,9 @@ function TeamContactCard({ contact }: TeamContactCardProps) {
                 href={contact.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="team-profile__contact-link"
+                className={LINK_CLASS}
               >
-                <span className="team-profile__contact-icon">
+                <span className={ICON_CLASS}>
                   <FacebookIcon />
                 </span>
                 <span>Facebook</span>
@@ -70,8 +77,8 @@ function TeamContactCard({ contact }: TeamContactCardProps) {
           )}
           {contact.email && (
             <li>
-              <a href={contact.email} className="team-profile__contact-link">
-                <span className="team-profile__contact-icon">
+              <a href={contact.email} className={LINK_CLASS}>
+                <span className={ICON_CLASS}>
                   <EmailIcon />
                 </span>
                 <span>Email</span>
@@ -82,9 +89,9 @@ function TeamContactCard({ contact }: TeamContactCardProps) {
             <a
               href={contact.cvUrl ?? contact.email ?? '#contact'}
               download={Boolean(contact.cvUrl)}
-              className="team-profile__contact-link"
+              className={LINK_CLASS}
             >
-              <span className="team-profile__contact-icon">
+              <span className={ICON_CLASS}>
                 <DownloadIcon />
               </span>
               <span>{t.downloadCv}</span>
