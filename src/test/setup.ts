@@ -18,3 +18,9 @@ if (typeof window !== 'undefined' && !window.localStorage) {
     },
   })
 }
+
+// Los tests no salen a la red: toda petición queda pendiente.
+vi.mock('~/shared/http/axios', () => ({
+  baseURL: '/api',
+  SERVICE: { get: vi.fn(() => new Promise(() => {})) },
+}))

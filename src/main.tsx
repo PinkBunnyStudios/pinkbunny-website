@@ -1,12 +1,12 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+// El orden importa: primero el design system, después los estilos del sitio.
 import '@pinkbunny/design-system/styles.css'
+import '~/styles/index.css'
 import App from './App'
-import './styles/tailwind.css'
-import './styles/corporate_style.css'
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
     <App />
-  </React.StrictMode>,
+  </StrictMode>,
 )

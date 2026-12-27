@@ -1,0 +1,11 @@
+dist
+node_modules
+vendor
+public
+package-lock.json
+*.md
+.agents
+.github
+wrangler.jsonc
+docker-compose.yml
+.markdownlint.jsonc

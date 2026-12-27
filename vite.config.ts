@@ -1,26 +1,22 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vitest/config'
 
-// https://vitejs.dev/config/
+// SPA estática: `vite build` genera dist/, que es lo que publica
+// wrangler.jsonc (Cloudflare) y sirve nginx en Docker.
 export default defineConfig({
-  root: './src',
-  publicDir: '../public',
   plugins: [react(), tailwindcss()],
+  resolve: {
+    tsconfigPaths: true,
+  },
   server: {
     host: true,
     port: 5173,
-    watch: {
-      usePolling: true,
-    },
-  },
-  build: {
-    outDir: '../dist',
-    emptyOutDir: true,
+    watch: { usePolling: true },
   },
   test: {
     globals: true,
     environment: 'jsdom',
-    setupFiles: './test/setup.ts',
+    setupFiles: './src/test/setup.ts',
   },
 })

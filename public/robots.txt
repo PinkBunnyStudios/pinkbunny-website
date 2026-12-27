@@ -4,3 +4,5 @@ Disallow: /design-system/
 Disallow: /workspace/
 Disallow: /api/
 Disallow: /internal/
+
+Sitemap: https://pinkbunnystudios.org/sitemap.xml
