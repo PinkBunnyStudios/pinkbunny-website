@@ -13,13 +13,16 @@ const PortfolioModule = () => {
           {t.heading}
         </h2>
 
-        <Carousel
-          variant="hero"
-          elements={items}
-          actionLabel={t.actionLabel}
-          ariaLabel={t.ariaLabel}
-          onSelectElement={onSelect}
-        />
+        {/* Texto sobre foto: mismo velo oscuro en los dos temas. */}
+        <div data-theme="dark">
+          <Carousel
+            variant="hero"
+            elements={items}
+            actionLabel={t.actionLabel}
+            ariaLabel={t.ariaLabel}
+            onSelectElement={onSelect}
+          />
+        </div>
       </div>
 
       <Modal

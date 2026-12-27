@@ -1,4 +1,5 @@
 import { Configuration, useI18n, useTheme } from '@pinkbunny/design-system'
+import { useEffect } from 'react'
 import { Outlet, useLocation, useMatch, useNavigate } from 'react-router'
 import NotFoundModule from '~/features/not-found/pages/NotFoundModule'
 import { getTeamMemberBySlug } from '~/features/team/data/team.data'
@@ -27,6 +28,11 @@ const MainLayoutContent = ({ isProfileView }: { isProfileView: boolean }) => {
   const activePage = getActivePage(pathname)
 
   useDocumentTitle(t.titles[activePage])
+
+  // Cada página nueva empieza arriba, no donde quedó la anterior.
+  useEffect(() => {
+    document.documentElement.scrollTop = 0
+  }, [pathname])
 
   return (
     <div className="relative flex min-h-svh flex-col bg-[var(--color-bg)] md:flex-row">
@@ -68,7 +74,11 @@ const MainLayoutContent = ({ isProfileView }: { isProfileView: boolean }) => {
 }
 
 const MainLayout = () => {
-  const slug = useMatch(mapRoutes.teamProfile)?.params.slug
+  const profile = useMatch(mapRoutes.teamProfile)?.params.slug
+  const maker = useMatch(mapRoutes.teamMaker)?.params.slug
+  const match = profile ?? maker
+  // Slug antiguo: AppRoutes lo redirige.
+  const slug = match === 'hector-balam' ? 'hector-balan' : match
   const isProfileView = slug !== undefined
 
   // Un perfil inexistente muestra el 404 completo, sin layout.

@@ -30,7 +30,7 @@ export interface AboutCode {
 }
 
 export interface ExperienceEntry {
-  year: string
+  year?: string
   title: string
   company: string
   website?: string
@@ -84,4 +84,25 @@ export interface TeamMember {
   certifications?: CertificationEntry[]
   spokenLanguages?: SpokenLanguage[]
   contact: ContactInfo
+}
+
+/**
+ * Textos traducidos de un perfil. Las listas van en el mismo orden que en
+ * data/team.data.ts; los proyectos, por id.
+ */
+export interface TeamMemberTranslation {
+  role: string
+  statusLabel: string
+  headline: string
+  about: Pick<AboutCode, 'roles' | 'focus' | 'location' | 'status'>
+  projects: Record<
+    string,
+    Pick<ProjectItem, 'title' | 'description' | 'highlights'>
+  >
+  experience: (Partial<Pick<ExperienceEntry, 'company'>> &
+    Pick<ExperienceEntry, 'year' | 'title' | 'summary' | 'client'>)[]
+  education?: Pick<EducationEntry, 'degree' | 'period'>[]
+  certifications?: Pick<CertificationEntry, 'name' | 'date'>[]
+  spokenLanguages?: SpokenLanguage[]
+  languageSplit: string[]
 }

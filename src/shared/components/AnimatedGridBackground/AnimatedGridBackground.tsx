@@ -17,7 +17,7 @@ const AnimatedGridBackground: React.FC<AnimatedGridBackgroundProps> = ({
 
   return (
     <div
-      className={`pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[var(--color-bg,#0a0a0f)] light:bg-[#e4007c] ${className}`.trim()}
+      className={`pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[var(--color-bg,#0a0a0f)] light:bg-[#fff5f9] ${className}`.trim()}
       aria-hidden="true"
       data-testid="animated-grid-bg"
     >
@@ -27,7 +27,7 @@ const AnimatedGridBackground: React.FC<AnimatedGridBackgroundProps> = ({
       {/* Seamless upward-scrolling SVG grid layer */}
       <div className="absolute top-0 left-0 h-[calc(100%+160px)] w-full animate-grid-rise will-change-transform motion-reduce:animate-none">
         <svg
-          className="block size-full light:[&_path]:stroke-[rgba(255,255,255,0.65)] light:[&_pattern_circle]:fill-[rgba(255,255,255,0.85)] light:[&_pattern_rect]:fill-[rgba(255,255,255,0.9)] light:[&_pattern_rect]:stroke-white"
+          className="block size-full light:[&_path]:stroke-[rgba(173,20,87,0.10)] light:[&_pattern_circle]:fill-[rgba(173,20,87,0.18)] light:[&_pattern_rect]:fill-white light:[&_pattern_rect]:stroke-[rgba(173,20,87,0.25)]"
           xmlns="http://www.w3.org/2000/svg"
           width="100%"
           height="100%"

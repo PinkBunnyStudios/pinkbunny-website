@@ -81,7 +81,7 @@ function TeamContactCard({ contact }: TeamContactCardProps) {
                 <span className={ICON_CLASS}>
                   <EmailIcon />
                 </span>
-                <span>Email</span>
+                <span>{t.emailLabel}</span>
               </a>
             </li>
           )}

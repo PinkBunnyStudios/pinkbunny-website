@@ -1,3 +1,4 @@
+import { HECTOR_CONTRIBUTIONS, HECTOR_LANGUAGES } from './hector-github.data'
 import type { ContributionCell, TeamMember } from '../interfaces/team.interface'
 
 const TOTAL_WEEKS = 52
@@ -82,7 +83,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
           'Automated end-to-end release verification with containerized pytest suites',
         ],
         repoUrl: 'https://github.com/PinkBunnyStudios/pinkbunny-workspace',
-        liveUrl: 'https://pinkbunnystudios.com',
+        liveUrl: 'https://pinkbunnystudios.org',
       },
       {
         id: 'proj-gcp-ai-suite',
@@ -224,187 +225,378 @@ export const TEAM_MEMBERS: TeamMember[] = [
     },
   },
   {
-    id: 'member-hector-balam',
-    slug: 'hector-balam',
-    name: 'Hector Balam',
-    role: 'Frontend Sr',
+    id: 'member-hector-balan',
+    slug: 'hector-balan',
+    name: 'Hector Balan',
+    fullName: 'Hector Rafael Balan Huchin',
+    githubUsername: 'hector4like6gorillaz',
+    role: 'Full Stack & Mobile Engineer',
     statusLabel: 'Building at PinkBunny',
-    headline:
-      "Hey, I'm Hector. I craft fast, resilient, and accessible React interfaces.",
-    avatar: '/images/hector-balam.jpg',
+    headline: "Hey, I'm Hector. I build web, mobile and AI-powered products.",
+    avatar: '/images/team/HectorBalan.jpg',
     projects: [
       {
-        id: 'proj-pinkbunny-web',
-        title: 'PinkBunny Studio Portal',
+        id: 'proj-softhector',
+        title: 'Soft Hector (in development)',
         description:
-          'Flagship React 19 and Vite web application featuring interactive developer telemetry, dynamic routing, and 60fps transitions.',
-        techStack: ['React', 'TypeScript', 'Vite', 'CSS Modules', 'Vitest'],
-        highlights: [
-          'Architected zero-dependency SVG data visualizations for heatmaps and donut charts',
-          'Eliminated layout shifts with responsive CSS Grid tokens and strict aspect-ratio containers',
-          'Configured Vitest and Testing Library regression suites for core UI components',
+          'Full-stack business platform currently in development: server-rendered frontend, modular API and a one-command environment.',
+        techStack: [
+          'React Router 8',
+          'NestJS',
+          'PostgreSQL',
+          'Redux Toolkit',
+          'Docker',
         ],
-        repoUrl: 'https://github.com/PinkBunnyStudios/pinkbunny-website',
-        liveUrl: 'https://pinkbunnystudios.com',
+        highlights: [
+          'React Router SSR frontend with a BFF and httpOnly cookie sessions',
+          'Modular NestJS and PostgreSQL API with S3-compatible file storage',
+          'Docker Compose orchestration for local and production environments',
+        ],
       },
       {
-        id: 'proj-motion-kit',
-        title: 'Velvet Motion Kit',
+        id: 'proj-folio',
+        title: 'Folio: AI Documentation Workshop',
         description:
-          'Lightweight React animation and keyboard-navigation primitives built for dark-mode editorial interfaces.',
-        techStack: ['TypeScript', 'React', 'ARIA', 'CSS Custom Properties'],
+          'AI-powered workshop that turns the repositories of a finished system into complete technical and user documentation.',
+        techStack: ['Python', 'LLMs', 'Documentation', 'Diagrams'],
         highlights: [
-          'Implemented accessible focus-trap modals and reduced-motion media query fallbacks',
-          'Kept bundle footprint under 6 KB gzipped with tree-shakeable ESM exports',
-          'Documented interactive component stories for rapid studio prototyping',
+          'Technical manuals, user manuals and API reference',
+          'Architecture, data and flow diagrams',
+          'Acceptance test plans, training material and handover documents',
         ],
-        repoUrl: 'https://github.com/PinkBunnyStudios/velvet-motion-kit',
       },
       {
-        id: 'proj-edge-storefront',
-        title: 'Neon Commerce Storefront',
+        id: 'proj-ai-workspace',
+        title: 'AI Development Workspace',
         description:
-          'High-conversion headless storefront with optimistic cart state, instant search filtering, and edge-cached product pages.',
-        techStack: ['React', 'TypeScript', 'REST API', 'Tailwind CSS'],
+          'Ready-to-copy workspace for AI-assisted development on web, API, mobile or infrastructure projects.',
+        techStack: ['AI Agents', 'Shell', 'Git', 'DevFlow'],
         highlights: [
-          'Boosted Lighthouse performance score to 99 through route-level code splitting',
-          'Built resilient optimistic UI mutations with automatic rollback on network errors',
-          'Integrated WCAG AA contrast-verified theming across checkout flows',
+          'Role-based agents with verifiable quality gates',
+          'Explicit approval before every commit and push',
+          'Velocity tracking and safe parallel tasks',
+        ],
+        repoUrl: 'https://github.com/hector4like6gorillaz/ai-arch-template',
+      },
+      {
+        id: 'proj-templates',
+        title: 'Full Stack Templates',
+        description:
+          'Production-oriented frontend, backend and workspace templates that start a complete app with one command.',
+        techStack: [
+          'React Router 8',
+          'NestJS',
+          'PostgreSQL',
+          'MinIO',
+          'Docker',
+        ],
+        highlights: [
+          'SSR frontend with BFF pattern and httpOnly cookies',
+          'NestJS and PostgreSQL API with rotating refresh tokens',
+          'Event-driven FastAPI templates with decoupled workers',
+        ],
+        repoUrl:
+          'https://github.com/hector4like6gorillaz/workspace-fullstack-template',
+      },
+      {
+        id: 'proj-handsfree',
+        title: 'HandsFree Shopping',
+        description:
+          'Shopping mall service where pickers collect, store and deliver shoppers’ bags: two mobile apps, a backend and admin panels.',
+        techStack: [
+          'React Native',
+          'Expo',
+          'NestJS',
+          'PostgreSQL',
+          'Next.js',
+          'Stripe',
+          'AWS',
+        ],
+        highlights: [
+          'Shopper and Picker apps for iOS and Android; the Shopper app has more than 35 screens',
+          'Co-developed the NestJS and PostgreSQL API with Cognito authentication and AppSync real-time events',
+          'Stripe payment reliability, including double-charge prevention and webhooks',
+        ],
+      },
+      {
+        id: 'proj-claveteador',
+        title: 'Claveteador Masivo',
+        description:
+          'AI platform that identifies internal company codes from natural-language descriptions.',
+        techStack: [
+          'Vertex AI',
+          'FastAPI',
+          'Remix',
+          'Pub/Sub',
+          'PostgreSQL',
+          'Docker',
+        ],
+        highlights: [
+          'Automated a highly manual search and classification process',
+          'Decoupled frontend, API and asynchronous workers through Pub/Sub',
+        ],
+      },
+      {
+        id: 'proj-callcenter-ai',
+        title: 'Call Center AI',
+        description:
+          'Conversation intelligence platform that analyzes calls between advisors and potential customers.',
+        techStack: [
+          'Vertex AI',
+          'FastAPI',
+          'Remix',
+          'Pub/Sub',
+          'PostgreSQL',
+          'GCP',
+        ],
+        highlights: [
+          'Detects sales opportunities and complaints',
+          'Replaced a manual analysis process with event-driven workers and dashboards',
+        ],
+      },
+      {
+        id: 'proj-anabot',
+        title: 'Anabot',
+        description:
+          'Embeddable web widget for an AI agent platform, distributed as a JavaScript SDK.',
+        techStack: [
+          'Preact',
+          'Vite',
+          'Web Components',
+          'TypeScript',
+          'GCP',
+          'Nginx',
+        ],
+        highlights: [
+          'Integrates independently into external applications',
+          'Deployed through GCP as a CDN-ready resource',
+        ],
+      },
+      {
+        id: 'proj-uphill',
+        title: 'The Uphill Battle',
+        description:
+          'Subscription-based marketplace connecting professional service providers and clients.',
+        techStack: [
+          'React 19',
+          'TanStack Router',
+          'Supabase',
+          'PostgreSQL',
+          'Stripe',
+        ],
+        highlights: [
+          'Members’ Lobby with events, resources, partner offers, points and an admin console',
+          'Stripe subscription billing, discount codes and referral links',
+          'Integrated an AI support assistant through its chat API',
         ],
       },
     ],
-    contributions: generateContributions(88319, 0.95),
-    languageSplit: [
-      { name: 'TypeScript', percentage: 52, color: '#E4007C' },
-      { name: 'CSS & Tailwind', percentage: 26, color: '#B0005E' },
-      { name: 'JavaScript', percentage: 14, color: '#00E4C8' },
-      { name: 'HTML & ARIA', percentage: 8, color: '#7C00E4' },
-    ],
+    contributions: HECTOR_CONTRIBUTIONS,
+    languageSplit: HECTOR_LANGUAGES,
     about: {
       variableName: 'hector',
       studio: 'PinkBunnyStudios',
-      roles: ['Senior Frontend Engineer', 'Performance Specialist'],
-      focus: 'Component Architecture & Web Performance',
-      location: 'Mexico City, MX',
-      status: 'Shipping frontend experiences',
+      roles: ['Full Stack & Mobile Software Engineer', 'AI & LLM Applications'],
+      focus: 'React, React Native, FastAPI, NestJS & Vertex AI on GCP and AWS',
+      location: 'Mérida, Yucatán, MX',
+      status: '7 years building web, mobile and AI products',
     },
     experience: [
       {
-        year: '2024',
-        title: 'Senior Frontend Engineer',
-        company: 'PinkBunnyStudios',
+        year: '2021',
+        title: 'Software Engineer (Full Stack)',
+        company: 'Software Consultancy',
+        summary:
+          'Web, mobile and AI products at a software consultancy, from mobile and frontend to full stack and AI engineering.',
       },
       {
-        year: '2022',
-        title: 'Frontend Developer',
-        company: 'PixelForge Interactive',
+        year: '2026',
+        title: 'Full Stack & Mobile Engineer',
+        company: 'HandsFree Shopping',
+        summary:
+          'React Native apps, NestJS API, Stripe payments and Next.js admin panels.',
       },
       {
-        year: '2020',
-        title: 'UI Engineer',
-        company: 'WebCraft Studio',
+        year: '2026',
+        title: 'Full Stack Engineer',
+        company: 'The Uphill Battle',
+        summary:
+          'Members’ Lobby, subscription billing and an AI support assistant on Supabase.',
+      },
+      {
+        title: 'Full Stack Engineer',
+        company: 'Púrpura',
+        summary:
+          'Enterprise AI and automation platforms with Vertex AI, plus reusable templates.',
+      },
+      {
+        title: 'Software Engineer (Full Stack)',
+        company: 'Interprotección',
+        summary:
+          'HR platform migration with Gemini, PDF policy extraction, call audio analysis and Remix SSR on GCP.',
+      },
+      {
+        title: 'Software Engineer (Frontend)',
+        company: 'Monopolio',
+        summary:
+          'Mortgage calculation tool that cut the application process from weeks to minutes; Mapbox integration.',
+      },
+      {
+        title: 'Software Engineer (Frontend)',
+        company: 'DD3',
+        summary:
+          'Core components for a financial solutions platform using Clean Architecture.',
+      },
+      {
+        title: 'Software Engineer (Frontend)',
+        company: 'Ezetera',
+        summary:
+          'Catalog and table modules for a school supplies e-commerce, with a consistent design system.',
+      },
+      {
+        title: 'Mobile Application Developer',
+        company: 'Poball',
+        summary:
+          'Flutter social app for golfers, with more than 8 types of bets and payment integration.',
+      },
+      {
+        year: '2019–2021',
+        title: 'Freelance Software Developer',
+        company: 'Self-Employed',
+        summary:
+          'Independent software development before joining a software consultancy.',
       },
     ],
+    education: [
+      {
+        degree: 'Mechatronics Engineering Degree',
+        institution: 'Universidad Autónoma de Campeche',
+        period: '2011 – 2015',
+      },
+    ],
+    spokenLanguages: [
+      { language: 'Spanish', level: 'Native' },
+      { language: 'English', level: 'Intermediate' },
+    ],
     contact: {
-      github: 'https://github.com/PinkBunnyStudios',
-      linkedin: 'https://www.linkedin.com/company/pinkbunnystudios',
-      email: 'mailto:hector@pinkbunnystudios.com',
+      github: 'https://github.com/hector4like6gorillaz',
+      linkedin: 'https://www.linkedin.com/in/hector-soft-developer',
+      email: 'mailto:balan.huchin.3@gmail.com',
+      cvUrl: '/cv/CV_HECTOR.pdf',
     },
   },
   {
     id: 'member-sebastian-pineda',
     slug: 'sebastian-pineda',
     name: 'Sebastian Pineda',
-    role: 'UX/UI',
-    statusLabel: 'Designing Systems',
+    fullName: 'Andrés Sebastián Pineda Posadas',
+    role: 'UX/UI Designer',
+    statusLabel: 'Designing Experiences',
     headline:
-      "Hey, I'm Sebastian. I shape expressive design systems and intuitive user flows.",
-    avatar: '/images/sebastian-pineda.jpg',
+      "Hey, I'm Sebastian. I turn complex requirements into interfaces people enjoy using.",
+    avatar: '/images/team/SebastianPineda.jpg',
     projects: [
       {
-        id: 'proj-pinkbunny-ds',
-        title: 'PinkBunny Design System',
+        id: 'proj-enterprise-ux',
+        title: 'Enterprise Platforms, Redesigned',
         description:
-          'Unified pitch-black and hot-pink token library governing typography, elevation, contrast ratios, and component anatomy.',
-        techStack: ['Figma', 'Design Tokens', 'CSS Variables', 'WCAG 2.1'],
+          'Interfaces for business platforms that turn complex operational needs into clear, consistent and friendly experiences.',
+        techStack: ['Figma', 'HTML5', 'CSS', 'Design Systems'],
         highlights: [
-          'Standardized 40+ semantic color and spacing tokens with automated contrast audits',
-          'Designed responsive 3-column portfolio and telemetry card specifications',
-          'Authored interactive Figma prototypes synced directly to React component props',
-        ],
-        liveUrl: 'https://pinkbunnystudios.com',
-      },
-      {
-        id: 'proj-pulse-analytics-ux',
-        title: 'Pulse Analytics Workspace',
-        description:
-          'End-to-end UX overhaul for an engineering telemetry dashboard, turning dense log streams into scannable visual stories.',
-        techStack: [
-          'Figma',
-          'User Research',
-          'Information Architecture',
-          'Prototyping',
-        ],
-        highlights: [
-          'Cut task completion time by 35% in moderated usability testing sessions',
-          'Introduced progressive-disclosure case-study modals and keyboard shortcuts',
-          'Created unified iconographic language for status pills and commit heatmaps',
+          'Navigation flows and components that make daily work faster to understand',
+          'Shared components and visual guidelines that keep products consistent',
+          'Functional Figma prototypes that align design and development',
         ],
       },
       {
-        id: 'proj-studio-brand-kit',
-        title: 'PinkBunny Brand Identity',
+        id: 'proj-ai-interfaces',
+        title: 'Conversational AI Interfaces',
         description:
-          'Visual identity, editorial typography hierarchy, and art direction for PinkBunnyStudios digital touchpoints.',
+          'Interface design for AI solutions, where answers, tables and documents live in one natural conversation.',
+        techStack: ['Figma', 'Conversational UI', 'Dashboards'],
+        highlights: [
+          'Data tables and document management inside the chat experience',
+          'Complete interaction states, from empty to loading and error',
+          'Prototypes used to validate interactions before building',
+        ],
+      },
+      {
+        id: 'proj-digital-forms',
+        title: 'From Spreadsheets to Digital Forms',
+        description:
+          'Design and prototyping of digital forms that replace manual Excel-based data capture.',
+        techStack: ['Figma', 'UX Research', 'Forms'],
+        highlights: [
+          'Guided capture flows that reduce friction for users',
+          'Requirements translated into wireframes and functional prototypes',
+        ],
+      },
+      {
+        id: 'proj-brand-motion',
+        title: 'Brand Identity, Illustration & Motion',
+        description:
+          'Visual identities, characters and animation that give brands and startups a personality of their own.',
         techStack: [
-          'Brand Strategy',
-          'Typography',
-          'SVG Illustration',
-          'Motion',
+          'Illustrator',
+          'Photoshop',
+          'After Effects',
+          'Premiere Pro',
+          'Maya',
         ],
         highlights: [
-          'Crafted scalable monochrome vector marks and ambient glow treatment guidelines',
-          'Established editorial headline scales pairing Inter with JetBrains Mono',
-          'Delivered print-ready and web-optimized asset kits across all studio channels',
+          'Vector logos and complete visual identities',
+          'Original illustrations and characters for digital and promotional media',
+          'Animation produced with the Adobe Creative Suite and Maya',
         ],
       },
     ],
-    contributions: generateContributions(55193, 0.85),
+    contributions: [],
     languageSplit: [
-      { name: 'Design Tokens', percentage: 46, color: '#E4007C' },
-      { name: 'CSS & Motion', percentage: 28, color: '#B0005E' },
-      { name: 'TypeScript', percentage: 16, color: '#00E4C8' },
-      { name: 'SVG & Assets', percentage: 10, color: '#7C00E4' },
+      { name: 'UI Design', percentage: 40, color: '#E4007C' },
+      { name: 'UX & Prototyping', percentage: 30, color: '#B0005E' },
+      { name: 'Illustration & Brand', percentage: 20, color: '#00E4C8' },
+      { name: 'Motion & 3D', percentage: 10, color: '#7C00E4' },
     ],
     about: {
       variableName: 'sebastian',
       studio: 'PinkBunnyStudios',
-      roles: ['UX/UI Designer', 'Design Systems Lead'],
-      focus: 'Visual Storytelling & Accessible Interfaces',
+      roles: ['UX/UI Designer', 'Digital Illustrator & Animator'],
+      focus: 'Product Interfaces, Design Systems & AI Experiences',
       location: 'Mexico City, MX',
-      status: 'Crafting next-gen studio interfaces',
+      status: 'Designing clear, expressive digital products',
     },
     experience: [
       {
-        year: '2024',
+        year: '2025–Present',
         title: 'UX/UI Designer',
-        company: 'PinkBunnyStudios',
+        company: 'ANA Seguros',
+        summary:
+          'Enterprise platforms, digital forms and conversational AI interfaces, prototyped in Figma and built with development teams.',
       },
       {
-        year: '2022',
-        title: 'Product Designer',
-        company: 'Forma Digital',
+        year: '2024–2025',
+        title: 'Freelance Digital Designer & Animator',
+        company: 'Self-Employed',
+        summary:
+          'Visual identities, illustration, characters, vector logos and animation for brands and startups.',
       },
       {
-        year: '2020',
-        title: 'Visual & UI Designer',
-        company: 'Estudio Norte',
+        title: 'Sales Manager',
+        company: 'Gameplanet',
+        summary:
+          'Led staff and store operations, inventory and visual merchandising, staying close to what customers need.',
+      },
+    ],
+    education: [
+      {
+        degree: 'B.A. in Design, Animation & Digital Art',
+        institution: 'UNITEC',
+        period: 'May 2020 – Dec 2024',
       },
     ],
     contact: {
-      github: 'https://github.com/PinkBunnyStudios',
-      linkedin: 'https://www.linkedin.com/company/pinkbunnystudios',
-      email: 'mailto:sebastian@pinkbunnystudios.com',
+      email: 'mailto:andresspinedap@outlook.com',
+      cvUrl: '/cv/CV_SEBASTIAN.pdf',
     },
   },
 ]

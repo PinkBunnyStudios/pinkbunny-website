@@ -14,7 +14,7 @@ const TeamModule = () => {
     >
       <div className="m-0 w-full">
         <header className="mb-8 max-w-[680px] text-left">
-          <span className="mb-4 inline-flex items-center rounded-full border border-[rgba(228,0,124,0.4)] bg-[rgba(228,0,124,0.12)] px-3 py-[5px] font-mono text-[0.75rem] font-semibold tracking-[0.04em] text-[#e4007c]">
+          <span className="mb-4 inline-flex items-center rounded-full border border-[rgba(228,0,124,0.4)] bg-[rgba(228,0,124,0.12)] px-3 py-[5px] font-mono text-[0.75rem] font-semibold tracking-[0.04em] text-primary">
             {t.eyebrow}
           </span>
           <h1

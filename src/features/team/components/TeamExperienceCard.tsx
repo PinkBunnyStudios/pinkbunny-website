@@ -51,16 +51,18 @@ function TeamExperienceCard({ experience }: TeamExperienceCardProps) {
           <ol className="relative m-0 flex list-none flex-col gap-3 border-l border-primary-deep pl-5 xl:h-full xl:flex-[1_1_100%] xl:justify-between">
             {experience.map((entry) => (
               <li
-                key={`${entry.year}-${entry.title}`}
+                key={`${entry.company}-${entry.title}`}
                 className="relative flex flex-col gap-0.5"
               >
                 <span
                   aria-hidden="true"
                   className="absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full bg-primary shadow-[0_0_10px_rgba(228,0,124,0.5)]"
                 />
-                <span className="font-mono text-[11px] font-semibold text-primary">
-                  {entry.year}
-                </span>
+                {entry.year && (
+                  <span className="font-mono text-[11px] font-semibold text-primary">
+                    {entry.year}
+                  </span>
+                )}
                 <strong className="text-[13px] font-bold leading-snug text-text-primary">
                   {entry.title}
                 </strong>
@@ -87,7 +89,7 @@ function TeamExperienceCard({ experience }: TeamExperienceCardProps) {
                 </div>
                 {entry.client && (
                   <span className="font-mono text-[11px] text-secondary">
-                    Client: {entry.client}
+                    {t.clientLabel}: {entry.client}
                   </span>
                 )}
                 {entry.summary && (

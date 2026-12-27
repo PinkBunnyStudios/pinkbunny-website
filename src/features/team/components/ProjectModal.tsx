@@ -1,5 +1,6 @@
 import { Badge, Button, Modal } from '@pinkbunny/design-system'
 import type { ProjectItem } from '../interfaces/team.interface'
+import { projectCover } from '../utils/project-cover.utils'
 import useTranslations from '~/shared/hooks/useTranslations'
 
 export interface ProjectModalProps {
@@ -54,6 +55,11 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
     >
       {project && (
         <div className="font-mono text-text-secondary">
+          <img
+            src={projectCover(project.id)}
+            alt=""
+            className="mb-5 aspect-video max-h-60 w-full rounded-lg object-cover"
+          />
           <p className="m-0 mb-5 text-[0.95rem] leading-[1.6] text-text-secondary">
             {project.description}
           </p>

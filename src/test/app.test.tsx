@@ -1,21 +1,29 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
+import { MemoryRouter } from 'react-router'
 import App from '~/App'
 import HomeModule from '~/features/home/pages/HomeModule'
 
 describe('Home Component', () => {
   it('renders the title', () => {
-    render(<HomeModule />)
+    render(<HomeModule />, { wrapper: MemoryRouter })
     expect(
       screen.getAllByRole('img', { name: /PinkBunnyStudios/i }).length,
     ).toBeGreaterThanOrEqual(1)
   })
 
-  it('renders the tagline', () => {
-    render(<HomeModule />)
+  it('says what the studio does and links to contact', () => {
+    render(<HomeModule />, { wrapper: MemoryRouter })
     expect(
-      screen.getByText(/Innovation with a touch of Pink/i),
+      screen.getByRole('heading', { level: 1, name: /built to be used/i }),
     ).toBeInTheDocument()
+    for (const link of screen.getAllByRole('link', {
+      name: 'Tell us about your project',
+    })) {
+      expect(link).toHaveAttribute('href', '/contact')
+    }
+    expect(screen.getByText('Mission')).toBeInTheDocument()
+    expect(screen.getByText('Vision')).toBeInTheDocument()
   })
 
   it('renders reusable ErrorPage404 on unknown pathname', () => {
@@ -28,7 +36,7 @@ describe('Home Component', () => {
     window.history.pushState({}, '', '/')
   })
 
-  it('renders Contact Us EmptyState with CTA when navigating to contact', () => {
+  it('renders the contact form when navigating to contact', () => {
     window.history.pushState({}, '', '/')
     render(<App />)
     fireEvent.click(screen.getByRole('button', { name: /CONTACT US/i }))

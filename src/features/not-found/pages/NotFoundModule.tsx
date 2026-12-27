@@ -12,6 +12,8 @@ const NotFoundModule = () => {
 
   return (
     <ErrorPage404
+      title={t.notFound.title}
+      message={t.notFound.message}
       actionLabel={t.notFound.actionLabel}
       onAction={() => navigate(mapRoutes.home)}
     />

@@ -51,10 +51,9 @@
   );
   --background-image-grid-glow-light: linear-gradient(
     to bottom,
-    rgba(255, 138, 198, 0.94) 0%,
-    rgba(244, 63, 158, 0.92) 45%,
-    rgba(228, 0, 124, 0.96) 80%,
-    rgba(176, 0, 94, 1) 100%
+    #fffafc 0%,
+    #fff0f6 55%,
+    #ffdcea 100%
   );
   --background-image-grid-vignette: linear-gradient(
     to bottom,
@@ -81,8 +80,21 @@
   --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-secondary);
 }
 
+/*
+ * Tema claro, regla 60-30-10: fondo neutro apenas rosado (60), texto oscuro
+ * (30) y rosa de marca oscurecido como acento (10). Contraste WCAG AA.
+ */
 [data-theme='light'] {
-  --color-text-muted: #4b5563;
+  --color-bg: #fff5f9;
+  --color-bg-alt: #ffffff;
+  --color-surface: #ffffff;
+  --color-elevated: #fbe7f0;
+  --color-border: #e5bfd1;
+  --color-text-primary: #1f0a14;
+  --color-text-secondary: #3d2a33;
+  --color-primary: #ad1457;
+  --color-primary-hover: #880e4f;
+  --color-text-muted: #5b4651;
   --color-violet: #7c00e4;
   --color-cobalt: #007ce4;
 }

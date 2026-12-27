@@ -15,10 +15,10 @@ describe('Team & TeamProfile', () => {
     ).toBeInTheDocument()
     expect(screen.getByText('Alan Escudero')).toBeInTheDocument()
     expect(screen.getByText('Technical Lead')).toBeInTheDocument()
-    expect(screen.getByText('Hector Balam')).toBeInTheDocument()
-    expect(screen.getByText('Frontend Sr')).toBeInTheDocument()
+    expect(screen.getByText('Hector Balan')).toBeInTheDocument()
+    expect(screen.getByText('Full Stack & Mobile Engineer')).toBeInTheDocument()
     expect(screen.getByText('Sebastian Pineda')).toBeInTheDocument()
-    expect(screen.getByText('UX/UI')).toBeInTheDocument()
+    expect(screen.getByText('UX/UI Designer')).toBeInTheDocument()
   })
 
   it('opens TeamProfile with all sections when clicking a member', () => {
@@ -49,7 +49,7 @@ describe('Team & TeamProfile', () => {
   it('opens and closes ProjectModal, and returns to the Team grid via Back to The Team', () => {
     render(<App />)
 
-    fireEvent.click(screen.getByRole('button', { name: /Hector Balam/i }))
+    fireEvent.click(screen.getByRole('button', { name: /Hector Balan/i }))
 
     const viewProjectButtons = screen.getAllByRole('button', {
       name: /View Project/i,
@@ -165,5 +165,56 @@ describe('Team & TeamProfile', () => {
     expect(screen.getByText('Slide 2 / 2')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Previous projects' }))
     expect(screen.getByText('Slide 1 / 2')).toBeInTheDocument()
+  })
+
+  it('shows Hector Balan CV data and redirects the old misspelled URL', () => {
+    window.history.pushState({}, '', '/team/hector-balam')
+    render(<App />)
+
+    expect(window.location.pathname).toBe('/team/hector-balan')
+    expect(screen.getByText('Software Consultancy')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Download CV' })).toHaveAttribute(
+      'href',
+      '/cv/CV_HECTOR.pdf',
+    )
+    expect(screen.queryByText(/999 788/)).not.toBeInTheDocument()
+    expect(
+      screen.getByRole('region', { name: 'Language Split' }),
+    ).toHaveTextContent('49%')
+    expect(
+      screen.getByRole('region', { name: 'Year of Contributions' }),
+    ).toBeInTheDocument()
+  })
+
+  it('starts in English and translates the profiles to Spanish', () => {
+    window.history.pushState({}, '', '/team/hector-balan')
+    render(<App />)
+    expect(screen.getByText(/I build web, mobile and AI-powered/)).toBeVisible()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Open settings' }))
+    fireEvent.click(screen.getByRole('button', { name: 'es' }))
+
+    expect(screen.getByText(/Construyo productos web, móviles/)).toBeVisible()
+    expect(screen.getByText('Ingeniería Mecatrónica')).toBeVisible()
+    expect(screen.getByRole('link', { name: 'Correo' })).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: 'en' }))
+  })
+
+  it('opens the workshop page from the profile and comes back', () => {
+    window.history.pushState({}, '', '/team/hector-balan')
+    render(<App />)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Enter the workshop' }))
+    expect(window.location.pathname).toBe('/team/hector-balan/maker')
+    expect(screen.getByText('Stepper motors')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Back to profile' }))
+    expect(window.location.pathname).toBe('/team/hector-balan')
+  })
+
+  it('has no workshop for members without one', () => {
+    window.history.pushState({}, '', '/team/alan-escudero/maker')
+    render(<App />)
+    expect(window.location.pathname).toBe('/team')
   })
 })
