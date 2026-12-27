@@ -83,7 +83,7 @@ function ProjectsCarousel({
             <button
               type="button"
               onClick={() => onSelectProject(project)}
-              className="cursor-pointer self-start border-0 bg-transparent p-0 text-xs font-semibold text-primary hover:underline"
+              className="cursor-pointer self-start border-0 bg-transparent px-0 py-2 text-xs font-semibold text-primary hover:underline"
             >
               {t.viewProject}
             </button>
@@ -91,7 +91,7 @@ function ProjectsCarousel({
         ))}
       </div>
 
-      <div className="flex justify-center gap-2 pt-1">
+      <div className="flex justify-center pt-1">
         {Array.from({ length: pageCount }, (_, index) => (
           <button
             key={index}
@@ -99,8 +99,12 @@ function ProjectsCarousel({
             aria-label={`${t.projectsPage} ${index + 1}`}
             aria-current={index === page}
             onClick={() => onPage(index)}
-            className={`h-2 cursor-pointer rounded-full border-0 p-0 transition-all ${index === page ? 'w-6 bg-primary' : 'w-2 bg-border'}`}
-          />
+            className="flex h-8 min-w-8 cursor-pointer items-center justify-center border-0 bg-transparent p-0"
+          >
+            <span
+              className={`h-2 rounded-full transition-all ${index === page ? 'w-6 bg-primary' : 'w-2 bg-border'}`}
+            />
+          </button>
         ))}
       </div>
     </div>

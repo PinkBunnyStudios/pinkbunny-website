@@ -59,11 +59,11 @@ function TeamExperienceCard({ experience }: TeamExperienceCardProps) {
                   className="absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full bg-primary shadow-[0_0_10px_rgba(228,0,124,0.5)]"
                 />
                 {entry.year && (
-                  <span className="font-mono text-[11px] font-semibold text-primary">
+                  <span className="font-mono text-xs font-semibold text-primary xl:text-[11px]">
                     {entry.year}
                   </span>
                 )}
-                <strong className="text-[13px] font-bold leading-snug text-text-primary">
+                <strong className="text-sm font-bold leading-snug xl:text-[13px] text-text-primary">
                   {entry.title}
                 </strong>
                 <div className="flex items-center gap-1.5">
@@ -73,7 +73,7 @@ function TeamExperienceCard({ experience }: TeamExperienceCardProps) {
                       href={entry.website}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-text-secondary transition-colors hover:text-primary"
+                      className="inline-flex items-center gap-1 py-1 text-[13px] xl:py-0 xl:text-xs font-medium text-text-secondary transition-colors hover:text-primary"
                     >
                       <span>{entry.company}</span>
                       <ExternalLink
@@ -82,18 +82,18 @@ function TeamExperienceCard({ experience }: TeamExperienceCardProps) {
                       />
                     </a>
                   ) : (
-                    <span className="text-xs text-text-secondary">
+                    <span className="text-[13px] text-text-secondary xl:text-xs">
                       {entry.company}
                     </span>
                   )}
                 </div>
                 {entry.client && (
-                  <span className="font-mono text-[11px] text-secondary">
+                  <span className="font-mono text-xs text-secondary xl:text-[11px]">
                     {t.clientLabel}: {entry.client}
                   </span>
                 )}
                 {entry.summary && (
-                  <p className="m-0 text-[11px] leading-snug text-text-secondary/85">
+                  <p className="m-0 text-[13px] leading-snug xl:text-[11px] text-text-secondary/85">
                     {entry.summary}
                   </p>
                 )}

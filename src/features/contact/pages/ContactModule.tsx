@@ -63,7 +63,7 @@ const ContactModule = () => {
           </p>
           <a
             href={`mailto:${CONTACT_EMAIL}`}
-            className="font-bold break-all text-primary"
+            className="inline-block py-2 font-bold break-all text-primary"
           >
             {CONTACT_EMAIL}
           </a>

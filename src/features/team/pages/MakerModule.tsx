@@ -76,7 +76,7 @@ const MakerModule = () => {
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm font-semibold text-primary"
+                    className="inline-block py-2 text-sm font-semibold text-primary"
                   >
                     {maker.repoAction}
                   </a>

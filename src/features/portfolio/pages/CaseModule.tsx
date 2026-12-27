@@ -20,7 +20,7 @@ const CaseModule = () => {
     <article className="mx-auto flex w-full max-w-3xl flex-col gap-8 px-6 py-10 text-left">
       <Link
         to={mapRoutes.portfolio}
-        className="inline-flex items-center gap-2 self-start text-sm font-bold text-primary no-underline"
+        className="inline-flex items-center gap-2 self-start py-2 text-sm font-bold text-primary no-underline"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         {t.back}

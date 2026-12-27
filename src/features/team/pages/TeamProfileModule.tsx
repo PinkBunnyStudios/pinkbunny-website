@@ -53,19 +53,19 @@ const TeamProfileModule = () => {
           </aside>
 
           <section
-            className="order-1 mb-0 grid min-w-0 grid-cols-[65fr_35fr] items-center gap-[clamp(16px,3vw,40px)] max-lg:mb-16 max-lg:grid-cols-1 max-lg:gap-8 xl:order-none xl:col-start-2 xl:row-start-1"
+            className="order-1 mb-0 grid min-w-0 grid-cols-[65fr_35fr] items-center gap-[clamp(16px,3vw,40px)] max-lg:mb-4 max-lg:grid-cols-1 max-lg:gap-8 xl:order-none xl:col-start-2 xl:row-start-1"
             aria-label={t.overviewAria}
           >
             <div className="flex flex-col items-start gap-5">
               <Badge variant="status" size="sm">
                 {member.statusLabel}
               </Badge>
-              <h1 className="m-0 text-left font-title text-[length:clamp(1.25rem,min(2vw,3svh),2.05rem)] leading-[1.15] font-extrabold tracking-[-0.02em] text-text-primary normal-case max-md:text-[2.25rem]">
+              <h1 className="m-0 text-left font-title text-[length:clamp(1.25rem,min(2vw,3svh),2.05rem)] max-xl:text-[length:clamp(1.5rem,5vw,2.25rem)]! leading-[1.15] font-extrabold tracking-[-0.02em] text-text-primary normal-case max-md:text-[2.25rem]">
                 {member.headline}
               </h1>
             </div>
 
-            <div className="flex justify-end max-lg:justify-start xl:[&>div]:size-[clamp(132px,16svh,176px)]!">
+            <div className="flex justify-end max-lg:order-first max-lg:justify-start xl:[&>div]:size-[clamp(132px,16svh,176px)]!">
               <Avatar
                 src={member.avatar}
                 alt={`${member.name} ${t.portraitAlt}`}
