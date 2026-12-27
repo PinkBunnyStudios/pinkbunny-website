@@ -83,4 +83,23 @@ describe('Home Component', () => {
     fireEvent.click(screen.getByRole('switch'))
     fireEvent.click(screen.getByRole('button', { name: 'en' }))
   })
+
+  it('opens a case study from the portfolio and links to contact', () => {
+    window.history.pushState({}, '', '/portfolio')
+    render(<App />)
+    fireEvent.click(screen.getByRole('link', { name: /Condor/ }))
+    expect(window.location.pathname).toBe('/portfolio/condor')
+    expect(document.title).toBe('PinkBunnyStudios | Condor')
+    expect(
+      screen.getByRole('link', { name: 'I want something like this' }),
+    ).toHaveAttribute('href', '/contact')
+    window.history.pushState({}, '', '/')
+  })
+
+  it('sends unknown case studies back to the portfolio', () => {
+    window.history.pushState({}, '', '/portfolio/nope')
+    render(<App />)
+    expect(window.location.pathname).toBe('/portfolio')
+    window.history.pushState({}, '', '/')
+  })
 })

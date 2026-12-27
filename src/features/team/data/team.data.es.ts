@@ -6,7 +6,7 @@ export const TEAM_TRANSLATIONS_ES: Record<
 > = {
   'alan-escudero': {
     role: 'Líder Técnico',
-    statusLabel: 'Abierto a oportunidades',
+    statusLabel: 'Construyendo en PinkBunny',
     headline:
       'Hola, soy Alan. Construyo productos digitales confiables y de alto impacto.',
     about: {
@@ -14,7 +14,7 @@ export const TEAM_TRANSLATIONS_ES: Record<
       focus:
         'IA en Google Cloud, blockchain con Solidity y sistemas escalables',
       location: 'Ciudad de México, MX',
-      status: 'Disponible para oportunidades selectas',
+      status: 'Liderando la tecnología en PinkBunny',
     },
     projects: {
       'proj-pinkbunny-platform': {
@@ -133,14 +133,14 @@ export const TEAM_TRANSLATIONS_ES: Record<
       status: '7 años construyendo productos web, móviles y de IA',
     },
     projects: {
-      'proj-softhector': {
-        title: 'Soft Hector (en desarrollo)',
+      'proj-mesaviva': {
+        title: 'Mesaviva',
         description:
-          'Plataforma de negocio full stack en desarrollo: frontend con renderizado en servidor, API modular y un entorno que se levanta con un comando.',
+          'Sistema de gestión para restaurantes: comandas, cocina y caja trabajando juntas. Iniciativa privada.',
         highlights: [
-          'Frontend React Router SSR con BFF y sesiones en cookie httpOnly',
-          'API modular en NestJS y PostgreSQL con almacenamiento de archivos compatible con S3',
-          'Orquestación con Docker Compose para local y producción',
+          'Comandas por mesa enviadas a cocina',
+          'Menú, ventas y corte de caja',
+          'Inventario y reportes para decidir',
         ],
       },
       'proj-folio': {
@@ -195,10 +195,12 @@ export const TEAM_TRANSLATIONS_ES: Record<
       'proj-callcenter-ai': {
         title: 'Call Center AI',
         description:
-          'Plataforma de inteligencia conversacional que analiza las llamadas entre asesores y clientes potenciales.',
+          'La IA revisa cada llamada de un call center de seguros y avisa a la persona indicada cuando un caso puede escalar.',
         highlights: [
-          'Detecta oportunidades de venta y quejas',
-          'Reemplazo de un proceso de análisis manual con workers orientados a eventos y dashboards',
+          'Revisión de calidad de todas las llamadas, no de una muestra',
+          'Alertas inmediatas antes de que una queja termine en demanda',
+          'Oportunidades de venta que se habrían perdido',
+          'Resúmenes y dashboards en lugar de horas de escucha',
         ],
       },
       'proj-anabot': {

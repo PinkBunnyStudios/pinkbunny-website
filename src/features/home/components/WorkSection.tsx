@@ -1,5 +1,14 @@
+import { Link } from 'react-router'
 import useTranslations from '~/shared/hooks/useTranslations'
-import { CARD, CARD_TITLE, HEADING, SECTION, TEXT } from './home.styles'
+import { mapRoutes } from '~/shared/routes/routesMap'
+import {
+  CARD,
+  CARD_TITLE,
+  HEADING,
+  SECONDARY_LINK,
+  SECTION,
+  TEXT,
+} from './home.styles'
 
 const WorkSection = () => {
   const t = useTranslations().home
@@ -24,6 +33,11 @@ const WorkSection = () => {
             </dl>
           </article>
         ))}
+      </div>
+      <div className="mt-6 text-center">
+        <Link to={mapRoutes.portfolio} className={SECONDARY_LINK}>
+          {t.workLink}
+        </Link>
       </div>
     </section>
   )

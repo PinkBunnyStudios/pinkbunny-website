@@ -8,8 +8,6 @@ export interface SiteTranslations {
     contact: string
     ariaLabel: string
     configuration: string
-    collapseSidebar: string
-    expandSidebar: string
   }
   titles: {
     home: string
@@ -32,6 +30,7 @@ export interface SiteTranslations {
     }[]
     workHeading: string
     workNote: string
+    workLink: string
     labels: {
       problem: string
       solution: string
@@ -62,15 +61,27 @@ export interface SiteTranslations {
   }
   portfolio: {
     heading: string
-    actionLabel: string
-    ariaLabel: string
-    closeLabel: string
-    projects: {
-      id: string
-      title: string
-      subtitle: string
-      summary: string
-    }[]
+    productsHeading: string
+    productsNote: string
+    experienceHeading: string
+    experienceNote: string
+    status: {
+      live: string
+      development: string
+      template: string
+      experience: string
+      private: string
+    }
+    back: string
+    problemHeading: string
+    solutionHeading: string
+    featuresHeading: string
+    stepsHeading: string
+    exampleHeading: string
+    techHeading: string
+    repoLabel: string
+    ctaText: string
+    ctaLabel: string
   }
   team: {
     eyebrow: string
@@ -149,8 +160,6 @@ export const SITE_TRANSLATIONS: Record<Locale, SiteTranslations> = {
       contact: 'Contact Us',
       ariaLabel: 'Primary navigation',
       configuration: 'Settings',
-      collapseSidebar: 'Minimize navigation',
-      expandSidebar: 'Expand navigation',
     },
     titles: {
       home: 'PinkBunnyStudios | Home',
@@ -200,6 +209,7 @@ export const SITE_TRANSLATIONS: Record<Locale, SiteTranslations> = {
       ],
       workHeading: 'Built by us',
       workNote: 'Our own projects, so you can judge the craft for yourself.',
+      workLink: 'See all projects',
       labels: {
         problem: 'Problem',
         solution: 'What we built',
@@ -290,39 +300,28 @@ export const SITE_TRANSLATIONS: Record<Locale, SiteTranslations> = {
     },
     portfolio: {
       heading: 'Projects Portfolio',
-      actionLabel: 'Inspect Project →',
-      ariaLabel: 'Projects Portfolio Hero Carousel',
-      closeLabel: 'Close',
-      projects: [
-        {
-          id: 'creative-workspace',
-          title: 'Creative Workspace',
-          subtitle: 'Interactive Studio Environment',
-          summary:
-            'Interactive creative studio workspace environment built with modular React primitives and real-time telemetry.',
-        },
-        {
-          id: 'developer-workstation',
-          title: 'Developer Workstation',
-          subtitle: 'High-Performance Cockpit',
-          summary:
-            'High-performance multi-screen coding cockpit engineered for rapid prototyping and full-stack delivery.',
-        },
-        {
-          id: 'cyberpunk-game',
-          title: 'Cyberpunk Game Project',
-          subtitle: 'Real-Time 3D & Shaders',
-          summary:
-            'Real-time Unreal Engine integration, custom neon shaders, and responsive web companion tooling.',
-        },
-        {
-          id: 'brand-system',
-          title: 'Pink Bunny Brand System',
-          subtitle: 'Design Tokens & UI Kit',
-          summary:
-            'WCAG 2.1 AA design tokens, bilingual EN/ES support, and corporate styling architecture.',
-        },
-      ],
+      productsHeading: 'Our own products',
+      productsNote: 'What we build for ourselves, so you can see how we work.',
+      experienceHeading: 'Team experience',
+      experienceNote:
+        'Problems our team has solved in professional roles, described without client names or data.',
+      status: {
+        live: 'In use',
+        development: 'In development',
+        template: 'Open template',
+        experience: 'Experience',
+        private: 'Private project',
+      },
+      back: 'All projects',
+      problemHeading: 'The problem',
+      solutionHeading: 'What was built',
+      featuresHeading: 'What it does',
+      stepsHeading: 'How it works',
+      exampleHeading: 'An example',
+      techHeading: 'Technology',
+      repoLabel: 'View repository',
+      ctaText: 'Do you have a similar challenge?',
+      ctaLabel: 'I want something like this',
     },
     team: {
       eyebrow: 'PinkBunnyStudios',
@@ -406,8 +405,6 @@ export const SITE_TRANSLATIONS: Record<Locale, SiteTranslations> = {
       contact: 'Contáctanos',
       ariaLabel: 'Navegación principal',
       configuration: 'Configuración',
-      collapseSidebar: 'Minimizar navegación',
-      expandSidebar: 'Expandir navegación',
     },
     titles: {
       home: 'PinkBunnyStudios | Inicio',
@@ -458,6 +455,7 @@ export const SITE_TRANSLATIONS: Record<Locale, SiteTranslations> = {
       ],
       workHeading: 'Hecho por nosotros',
       workNote: 'Proyectos propios, para que juzgues el oficio por ti mismo.',
+      workLink: 'Ver todos los proyectos',
       labels: {
         problem: 'Problema',
         solution: 'Lo que hicimos',
@@ -546,40 +544,30 @@ export const SITE_TRANSLATIONS: Record<Locale, SiteTranslations> = {
         'Cuéntanoslo. La primera plática es para entender si podemos ayudarte.',
     },
     portfolio: {
-      heading: 'Portafolio de Proyectos',
-      actionLabel: 'Ver Proyecto →',
-      ariaLabel: 'Carrusel Principal de Portafolio',
-      closeLabel: 'Cerrar',
-      projects: [
-        {
-          id: 'creative-workspace',
-          title: 'Espacio Creativo',
-          subtitle: 'Entorno de Estudio Interactivo',
-          summary:
-            'Entorno de estudio creativo interactivo construido con primitivas modulares de React y telemetría en tiempo real.',
-        },
-        {
-          id: 'developer-workstation',
-          title: 'Estación de Desarrollo',
-          subtitle: 'Cabina de Alto Rendimiento',
-          summary:
-            'Cabina de programación multipantalla diseñada para prototipado rápido y entrega full-stack.',
-        },
-        {
-          id: 'cyberpunk-game',
-          title: 'Proyecto Cyberpunk',
-          subtitle: '3D en Tiempo Real y Shaders',
-          summary:
-            'Integración en tiempo real con Unreal Engine, shaders neón personalizados y herramientas web.',
-        },
-        {
-          id: 'brand-system',
-          title: 'Sistema de Marca Pink Bunny',
-          subtitle: 'Tokens de Diseño y UI Kit',
-          summary:
-            'Tokens WCAG 2.1 AA, soporte bilingüe EN/ES y arquitectura de estilos corporativos.',
-        },
-      ],
+      heading: 'Portafolio de proyectos',
+      productsHeading: 'Productos propios',
+      productsNote:
+        'Lo que construimos para nosotros, para que veas cómo trabajamos.',
+      experienceHeading: 'Experiencia del equipo',
+      experienceNote:
+        'Problemas que nuestro equipo ha resuelto en su trayectoria, descritos sin nombres ni datos de clientes.',
+      status: {
+        live: 'En uso',
+        development: 'En desarrollo',
+        template: 'Plantilla abierta',
+        experience: 'Experiencia',
+        private: 'Proyecto privado',
+      },
+      back: 'Todos los proyectos',
+      problemHeading: 'El problema',
+      solutionHeading: 'Lo que se construyó',
+      featuresHeading: 'Qué hace',
+      stepsHeading: 'Cómo funciona',
+      exampleHeading: 'Un ejemplo',
+      techHeading: 'Tecnología',
+      repoLabel: 'Ver repositorio',
+      ctaText: '¿Tienes un reto parecido?',
+      ctaLabel: 'Quiero algo así',
     },
     team: {
       eyebrow: 'PinkBunnyStudios',

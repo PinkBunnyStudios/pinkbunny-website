@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import useTranslations from '~/shared/hooks/useTranslations'
 import useProjectPages from '../hooks/useProjectPages'
 import type { ProjectItem } from '../interfaces/team.interface'
-import { projectCover } from '../utils/project-cover.utils'
+import { projectCover } from '~/shared/utils/project-cover.utils'
 
 export interface ProjectsCarouselProps {
   projects: ProjectItem[]

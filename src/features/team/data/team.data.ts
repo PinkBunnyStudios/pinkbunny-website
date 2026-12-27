@@ -67,7 +67,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     fullName: 'Alan Enrique Escudero Caporal',
     githubUsername: 'Genzan',
     role: 'Technical Lead',
-    statusLabel: 'Open to Opportunities',
+    statusLabel: 'Building at PinkBunny',
     headline: "Hey, I'm Alan. I build reliable, high-impact digital products.",
     avatar: '/images/team/AlanEscudero.jpg',
     projects: [
@@ -123,7 +123,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
       roles: ['Tech Lead - R&D', 'Blockchain & AI Architect'],
       focus: 'Google Cloud AI, Solidity Blockchain & Scalable Systems',
       location: 'Mexico City, MX',
-      status: 'Available for select opportunities',
+      status: 'Leading technology at PinkBunny',
     },
     experience: [
       {
@@ -236,10 +236,10 @@ export const TEAM_MEMBERS: TeamMember[] = [
     avatar: '/images/team/HectorBalan.jpg',
     projects: [
       {
-        id: 'proj-softhector',
-        title: 'Soft Hector (in development)',
+        id: 'proj-mesaviva',
+        title: 'Mesaviva',
         description:
-          'Full-stack business platform currently in development: server-rendered frontend, modular API and a one-command environment.',
+          'Restaurant management system: orders, kitchen and cash register working together. A private initiative.',
         techStack: [
           'React Router 8',
           'NestJS',
@@ -248,9 +248,9 @@ export const TEAM_MEMBERS: TeamMember[] = [
           'Docker',
         ],
         highlights: [
-          'React Router SSR frontend with a BFF and httpOnly cookie sessions',
-          'Modular NestJS and PostgreSQL API with S3-compatible file storage',
-          'Docker Compose orchestration for local and production environments',
+          'Table orders sent to the kitchen',
+          'Menu, sales and cash close',
+          'Inventory and reports to make decisions',
         ],
       },
       {
@@ -340,7 +340,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
         id: 'proj-callcenter-ai',
         title: 'Call Center AI',
         description:
-          'Conversation intelligence platform that analyzes calls between advisors and potential customers.',
+          'AI reviews every call of an insurance call center and warns the right person when a case can escalate.',
         techStack: [
           'Vertex AI',
           'FastAPI',
@@ -350,8 +350,10 @@ export const TEAM_MEMBERS: TeamMember[] = [
           'GCP',
         ],
         highlights: [
-          'Detects sales opportunities and complaints',
-          'Replaced a manual analysis process with event-driven workers and dashboards',
+          'Quality review of every call, not just a sample',
+          'Immediate alerts before a complaint becomes a lawsuit',
+          'Sales opportunities that would otherwise be lost',
+          'Summaries and dashboards instead of hours of listening',
         ],
       },
       {

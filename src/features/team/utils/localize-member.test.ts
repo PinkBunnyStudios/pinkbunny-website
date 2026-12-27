@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { TEAM_TRANSLATIONS_ES } from '../data/team.data.es'
 import { TEAM_MEMBERS } from '../data/team.data'
-import { projectCover } from './project-cover.utils'
+import { projectCover } from '~/shared/utils/project-cover.utils'
 
 // Las listas traducidas se emparejan por posición: si cambia un perfil en
 // inglés, este test obliga a actualizar la traducción.

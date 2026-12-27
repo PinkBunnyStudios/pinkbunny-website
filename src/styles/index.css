@@ -45,9 +45,9 @@
     to bottom,
     rgba(10, 10, 15, 0.96) 0%,
     rgba(16, 10, 24, 0.85) 45%,
-    rgba(92, 18, 148, 0.42) 76%,
-    rgba(168, 48, 245, 0.68) 92%,
-    rgba(210, 118, 255, 0.85) 100%
+    rgba(46, 12, 74, 0.6) 76%,
+    rgba(78, 20, 116, 0.55) 92%,
+    rgba(104, 30, 148, 0.55) 100%
   );
   --background-image-grid-glow-light: linear-gradient(
     to bottom,

@@ -1,6 +1,6 @@
 import { Badge, Button, Modal } from '@pinkbunny/design-system'
 import type { ProjectItem } from '../interfaces/team.interface'
-import { projectCover } from '../utils/project-cover.utils'
+import { projectCover } from '~/shared/utils/project-cover.utils'
 import useTranslations from '~/shared/hooks/useTranslations'
 
 export interface ProjectModalProps {
